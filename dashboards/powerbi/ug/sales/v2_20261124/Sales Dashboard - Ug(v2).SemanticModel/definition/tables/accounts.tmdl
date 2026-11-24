@@ -1,0 +1,494 @@
+table accounts
+	lineageTag: 83b613fe-d3b1-4f35-9f15-96bc1ba46d06
+
+	measure '# Accounts' =
+			CALCULATE(
+			    DISTINCTCOUNTNOBLANK(accounts[account_id]),
+			    NOT(ISBLANK(accounts[sale_date]))
+			)
+		formatString: 0
+		lineageTag: c9502ab0-e22e-4454-8004-eb1bd00e2fb5
+
+		changedProperty = IsHidden
+
+	measure '# Customers' = ```
+			CALCULATE(
+			    DISTINCTCOUNTNOBLANK(accounts[customer_id]),
+			    NOT(ISBLANK(accounts[sale_date])) /*&& 
+			    IF(
+			        accounts[sc_account_type] = "PAYG" && accounts[creditCheck]="Positive",
+			        TRUE(),
+			        accounts[sc_account_type]  = "CASH"
+			    )&&
+			    NOT(accounts[product] IN {"UG Extra Items","TSR Uganda"}) */
+			)
+			```
+		formatString: 0
+		lineageTag: ac335e00-f301-4441-b113-020c9d51e12b
+
+		changedProperty = IsHidden
+
+	measure '# Products' = CALCULATE(DISTINCTCOUNTNOBLANK(accounts[product]))
+		formatString: 0
+		lineageTag: 7a8184a1-f3ba-4739-8bf7-421270522751
+
+		changedProperty = IsHidden
+
+	measure '# Selling Agents' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(accounts[employee_id]),
+			    FILTER(
+			        accounts,
+			        NOT(ISBLANK(accounts[sale_date]))
+			    )
+			)
+		formatString: 0
+		lineageTag: 43946b92-0cbc-42a9-b41f-f6c6548f3bd0
+
+		changedProperty = IsHidden
+
+	measure '# tSales' = CALCULATE(SUM('accounts'[units]))
+		formatString: 0
+		lineageTag: 4fa522f4-06cc-4748-ae28-0b64d56d9adf
+
+		changedProperty = IsHidden
+
+	measure 'Total selling agents' =
+			
+			CALCULATE(
+				DISTINCTCOUNT('accounts'[employee_id]),
+				NOT(ISBLANK('accounts'[sale_date]))
+			)
+		formatString: 0
+		lineageTag: c9c47c49-dc6a-4684-a192-87d61f757605
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "FilteredMeasure"
+				}
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	column identification_number
+		dataType: string
+		lineageTag: c173d913-9f6f-47b7-8ddc-4bb4d758968a
+		summarizeBy: none
+		sourceColumn: identification_number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product
+		dataType: string
+		lineageTag: 3cab23c0-8dc0-405a-8008-2a7145dbad96
+		summarizeBy: none
+		sourceColumn: product
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: a677e08d-7552-4f78-9db5-5183f7593e28
+		summarizeBy: none
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_id
+		dataType: string
+		lineageTag: bb3bb01e-7b42-478c-8b32-b9fed760fb8e
+		summarizeBy: none
+		sourceColumn: account_id
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date = DATEVALUE(accounts[sale_date])
+		formatString: General Date
+		lineageTag: 6d195fc3-91f0-44bf-b958-07f2f07b233a
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column units =
+			
+			
+			var f=if(accounts[product_units]<0||isblank(accounts[product_units]),1,accounts[product_units])
+			return
+			f
+		formatString: 0
+		lineageTag: 852eae3c-a466-4898-9f1e-8cd3ff6b89a4
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 5c8643f7-47e4-4f62-882d-7ecc057a65c4
+		summarizeBy: none
+		sourceColumn: gender
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column jsfDate
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 95003fcf-b95e-4ba6-8b5a-fc82dfb20f0f
+		summarizeBy: none
+		sourceColumn: jsfDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Customer_Region = accounts[Region]
+		lineageTag: 6063456b-b374-460c-968b-e6491a7ac4b1
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_District = accounts[District]
+		lineageTag: 9bf08bbc-ebc2-4421-9a07-0eea1559a2d9
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department_name
+		dataType: string
+		lineageTag: 385fd575-91f4-4d36-90ce-a3ad5c01d069
+		summarizeBy: none
+		sourceColumn: Department_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Full_Deposit_Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0e493d8d-5c70-45af-b8e3-73ed9ebcb5bf
+		summarizeBy: none
+		sourceColumn: Full_Deposit_Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column LeadSource
+		dataType: string
+		lineageTag: e183bbb2-da7d-4cfc-ad4a-349505d3d005
+		summarizeBy: none
+		sourceColumn: LeadSource
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RSM
+		dataType: string
+		lineageTag: b8ef80d3-7b85-4654-a15c-690500534b99
+		summarizeBy: none
+		sourceColumn: RSM
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Paid
+		dataType: int64
+		lineageTag: 426d70e0-fb5b-46c1-b0ea-859634c5747c
+		summarizeBy: sum
+		sourceColumn: Total_Paid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column account_ref
+		dataType: string
+		lineageTag: b3a75d5e-7aa7-4107-846c-3e64c9550461
+		summarizeBy: none
+		sourceColumn: account_ref
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sc_account_type
+		dataType: string
+		lineageTag: 79af8c5f-ff6c-409e-b91e-9bbd5f6a83da
+		summarizeBy: none
+		sourceColumn: sc_account_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column creditCheck
+		dataType: string
+		lineageTag: 72395734-a2d0-4861-8979-b8d904ccd8d1
+		summarizeBy: none
+		sourceColumn: creditCheck
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 652e8a15-5fc8-4f16-9365-83cddd8cb579
+		summarizeBy: sum
+		sourceColumn: customer_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerType
+		dataType: string
+		lineageTag: ad144a36-c77b-46f4-8089-1327e773bb88
+		summarizeBy: none
+		sourceColumn: customerType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: ff7394fb-27af-4008-9b94-cff817fe5820
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column discountAmount
+		dataType: double
+		lineageTag: 000b6833-2ddb-4073-9922-ad73fc221e0c
+		summarizeBy: sum
+		sourceColumn: discountAmount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dispatchDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9f9b6a71-78ca-48e3-abc0-3dc99af3f7c7
+		summarizeBy: none
+		sourceColumn: dispatchDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c06caf69-afc2-4c31-bce3-4037e716a52b
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_name
+		dataType: string
+		lineageTag: 84f84e16-3470-4048-a516-c736ee607d67
+		summarizeBy: none
+		sourceColumn: employee_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column phoneNumber
+		dataType: string
+		lineageTag: af7dd992-e28a-4e30-840b-4044e592adb9
+		summarizeBy: none
+		sourceColumn: phoneNumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ffd45bf-d3b2-4b1f-8242-a62162a4c16d
+		summarizeBy: sum
+		sourceColumn: product_units
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: cf5d1426-8623-4ac4-b732-7436d9855162
+		summarizeBy: none
+		sourceColumn: sale_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column supervisor_name
+		dataType: string
+		lineageTag: 72c546a1-b45e-4ee7-9b9f-65a3f4f786c4
+		summarizeBy: none
+		sourceColumn: supervisor_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Paid' = accounts[Total_Paid]-accounts[discountAmount]
+		formatString: 0
+		lineageTag: 460728f6-163f-4ae7-b13a-9ce984d912c0
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pump_Category =
+			
+			SWITCH (
+			    TRUE(),
+			    CONTAINSSTRING ( 'accounts'[product], "Refurb" ), "Refurbished",
+			    "New"
+			)
+		lineageTag: dbe6a5e5-9501-4164-a6ea-50ab1bceb8c4
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column District
+		dataType: string
+		lineageTag: 52ac7fee-7662-4e51-8bb8-6ed45a19e1db
+		summarizeBy: none
+		sourceColumn: District
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 2457c1e9-9440-472b-be7f-9516a705eee5
+		summarizeBy: none
+		sourceColumn: Region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column referralType
+		dataType: string
+		lineageTag: 6f35a998-3485-4e21-9884-4204c9701caf
+		summarizeBy: none
+		sourceColumn: referralType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column jsf_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d03571ab-173b-4b61-8659-800cf0b63cac
+		summarizeBy: none
+		sourceColumn: jsf_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Refresh_Time
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: acd17811-8ab3-42d9-b20f-005f75b5ae6b
+		summarizeBy: none
+		sourceColumn: Refresh_Time
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition accounts-c4f72a4a-2e2a-44e3-8bdb-dc1ec05aeaef = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"e6f716db-6042-41b8-b4b1-633806e1dd39" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="e6f716db-6042-41b8-b4b1-633806e1dd39"]}[Data],
+				    Table = #"e6f716db-6042-41b8-b4b1-633806e1dd39"{[entity="accounts_mv",version=""]}[Data],
+				    #"Added Conditional Column" = Table.AddColumn(Table, "nithio_account_status", each if [status] = "Full Deposit" then "Enabled" else if [status] = "Repossession" then "Repossessed" else if [status] = "Current" then "Enabled" else if [status] = "Partial Deposit" then "Enabled" else if [status] = "Complete" then "Unlocked" else if [status] = "Complete - Over Paid" then "Unlocked" else if [status] = "Write Off" then "Written Off" else if [status] = "Arrears" then "Disabled" else if [status] = "Pending Repossession On" then "Disabled" else if [status] = "Advance" then "Enabled" else if [status] = "No Deposit" then "Disabled" else if [status] = "Complete Overpaid" then "Unlocked" else if [status] = "Partial Refunded" then "Disabled" else if [status] = "On Hold" then "Disabled" else if [status] = "Convert To Cash" then "Enabled" else if [status] = "ADDON" then "Enabled" else null),
+				    #"Filtered Rows" = Table.SelectRows(#"Added Conditional Column", each ([companyRegion] = "uganda")),
+				    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows", {"account_id"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"accountRef", "account_ref"}, {"customerId", "customer_id"}, {"productQty", "product_units"}, {"accountType", "sc_account_type"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Refresh_Time", each DateTimeZone.SwitchZone(DateTimeZone.FixedUtcNow(), 3)),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"sale_date", type date}, {"createdAt", type date}, {"RefundDate", type date}, {"Total_Paid", Int64.Type},  {"Full_Deposit_Date", type date}, {"account_id", Int64.Type}, {"Refresh_Time", type date}, {"nithio_account_status", type text}}),
+				  #"Filtered rows 1" = Table.SelectRows(#"Changed Type", each ([product] <> "Insurance UG" and [product] <> "TSR Uganda" and [product] <> "UG AfterSales" and [product] <> "UG Extra Items")),
+				    #"Kept used columns" = Table.SelectColumns(#"Filtered rows 1", {"identification_number", "product", "status", "account_id", "gender", "jsfDate", "Department_name", "Full_Deposit_Date", "LeadSource", "RSM", "Total_Paid", "account_ref", "sc_account_type", "creditCheck", "customer_id", "customerType", "customer_name", "discountAmount", "dispatchDate", "employee_id", "employee_name", "phoneNumber", "product_units", "sale_date", "supervisor_name", "District", "Region", "referralType", "jsf_date", "Refresh_Time"})
+				in
+				    #"Kept used columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

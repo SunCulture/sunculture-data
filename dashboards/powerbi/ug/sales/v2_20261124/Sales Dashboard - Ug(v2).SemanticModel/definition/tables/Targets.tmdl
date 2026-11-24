@@ -1,0 +1,38 @@
+table Targets
+	lineageTag: 6cb01041-8ba3-4af6-b487-2ef8ccf42d35
+
+	column period
+		dataType: string
+		lineageTag: d069d02a-50b3-452a-b9bc-ab6ce78b1678
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column target
+		dataType: int64
+		formatString: 0
+		lineageTag: 30b615cd-b946-4f08-b22f-6c4dc6cc4aff
+		summarizeBy: sum
+		sourceColumn: target
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Targets = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"4bb06ba8-c8b6-4267-9934-cff58c3431b2" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="4bb06ba8-c8b6-4267-9934-cff58c3431b2"]}[Data],
+				    Sheet1_ = #"4bb06ba8-c8b6-4267-9934-cff58c3431b2"{[entity="Sheet1",version=""]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Sheet1_,{{"id", Int64.Type}, {"target", Int64.Type}}),
+				    #"Kept used columns" = Table.SelectColumns(#"Changed Type", {"period", "target"})
+				in
+				    #"Kept used columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

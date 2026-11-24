@@ -1,0 +1,286 @@
+table SupervisorsNew
+	lineageTag: 678bb61c-6149-4b92-94fc-4a4383abf3de
+
+	measure 'Selling Agents' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(SupervisorsNew[employee_id]),
+			    FILTER(
+			        SupervisorsNew, 
+			        [SalesInSelectedMonth] <> BLANK()
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: a5876304-edcc-4c60-8108-3259cc4c0b14
+
+	measure 'Working Agents' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(SupervisorsNew[employee_id]),
+			    FILTER(
+			        SupervisorsNew, 
+			        [LeadsInSelectedMonth] <> BLANK()
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: 21c96770-5c50-4d64-8dd7-bcaec4f90f01
+
+	measure 'Total FSA''s' = [Working Agents]+[Selling Agents]
+		formatString: 0
+		lineageTag: 506c9fb4-c7d9-4b26-83bc-8278e1aa8031
+
+	measure 'leads Supervisors' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(SupervisorsNew[supervisor_name]),
+			    FILTER(
+			        SupervisorsNew, 
+			        [LeadsInSelectedMonth] <> BLANK()
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: dd4ba768-a868-4ef3-adf4-3e62299d83c0
+
+	measure 'Sales Supervisors' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(SupervisorsNew[employee_supervisor_id]),
+			    FILTER(
+			        SupervisorsNew, 
+			        [SalesInSelectedMonth] <> BLANK()
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: 71ce1fdb-2df8-48cf-a2b7-afaab2dad7bd
+
+	column supervisor_name
+		dataType: string
+		lineageTag: 5f6cff60-cbae-4d72-aa92-206cebdd7215
+		summarizeBy: none
+		sourceColumn: supervisor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region = ```
+			
+			SWITCH(
+			    TRUE(),
+			    SupervisorsNew[Supervisor ID] in {9994,5811,13791,10649,11709,6712},"Northern",
+			    SupervisorsNew[Supervisor ID] in {13258,11695,7395,13180,13070},"Western",
+			    SupervisorsNew[Supervisor ID] in {13845,12278,13068},"Central",
+			    SupervisorsNew[Supervisor ID] in {10220,9360,10316,12963,13693},"Eastern", 	
+			    BLANK())
+			```
+		lineageTag: f9988f83-8394-49ae-a922-4190451060bb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agent_status =
+			IF(
+			    ISBLANK(SupervisorsNew[employee_end_date]),
+			    "Active","Deactivated"
+			)
+		lineageTag: 650c202b-4e53-45f2-8764-7f9ec5381dcf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column STL =
+			SWITCH(TRUE(),
+			SupervisorsNew[employee_id]=6269,"Richard Itraru",
+			SupervisorsNew[employee_id]=6270,"Lodrick Okello",
+			SupervisorsNew[employee_id]=6273,"Emmanuel Okaka",
+			SupervisorsNew[employee_id]=6740,"Charles Orach",
+			SupervisorsNew[employee_id]=8879,"Richard Itraru",
+			SupervisorsNew[employee_id]=8880,"Alioni Joseph",
+			SupervisorsNew[employee_id]=9851,"Emmanuel Okaka",SupervisorsNew[supervisor_name])
+		lineageTag: 41f57c5f-067d-431d-afff-68c2bb52f869
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supervisor ID' =
+			SWITCH(TRUE(),
+			SupervisorsNew[employee_id]=6269,10649,
+			SupervisorsNew[employee_id]=6270,11709,
+			SupervisorsNew[employee_id]=6273,12582,
+			SupervisorsNew[employee_id]=6740,9360,
+			SupervisorsNew[employee_id]=8879,10649,
+			SupervisorsNew[employee_id]=8880,5811,
+			SupervisorsNew[employee_id]=9851,12582,SupervisorsNew[employee_supervisor_id])
+		formatString: 0
+		lineageTag: c2e5d9ab-eec9-413c-9dd2-7d3471154f40
+		summarizeBy: count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SA supervisor' =
+			SWITCH(TRUE(),
+			SupervisorsNew[employee_id] IN {7640,9718,10195},"Charles Orach",
+			SupervisorsNew[employee_id] = 10818,"Alex Kyami",
+			SupervisorsNew[employee_id] = 9109,"Ibrahim Kalamu",
+			SupervisorsNew[employee_id] IN {9929,7903,8734,8741,7905},"Alioni Joseph",
+			SupervisorsNew[employee_id] IN {5798,7803,8721,7715,11645},"Colline Akello",
+			SupervisorsNew[supervisor_name])
+		lineageTag: 4bf9fd3d-2c60-401d-9098-e4a3f118add3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LGA Supervisor' =
+			SWITCH(TRUE(),
+			SupervisorsNew[employee_id] IN {12421,12359,12675,10585,6265,12848,12874,10272,13562,8774,10939,12293,9725,10683,9870,12930,9780,9726},"Andrew Mugerwa",
+			SupervisorsNew[employee_id] IN {12471,12470,13239},"EDITH AYUMO",
+			SupervisorsNew[employee_id] IN {12485,12486,12719},"Kia Hygenus",
+			SupervisorsNew[employee_id] IN {11906,13083,11588,13614},"Hajalah Nayiga",
+			SupervisorsNew[employee_id] IN {12863,12864,13232},"Eger Basil",
+			SupervisorsNew[employee_id] IN {12712,12743,12909,13238,12913},"Teddy Namataka",
+			SupervisorsNew[employee_id] IN {12822,12905,12906,12907},"Tonny Kirya",
+			SupervisorsNew[employee_id] IN {12955,13191},"Queen Sofi",
+			SupervisorsNew[employee_id] = 12898,"Aryatuha Edicate",
+			SupervisorsNew[employee_id] = 13172,"Debrah Kiconco",
+			SupervisorsNew[employee_id] IN {13594,12900,12823},"Acema Siraj Umar",
+			SupervisorsNew[employee_id] IN {13260,14010,14306},"Esther Nambi",
+			SupervisorsNew[employee_names])
+		lineageTag: f4687bc9-ce1b-41da-a123-5ae8307224a4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LGA Supervisor ID' =
+			SWITCH(TRUE(),
+			SupervisorsNew[employee_id] IN {12421,12359,12675,10585,6265,12848,12874,10272,13562,8774,10939,12293,9725,10683,9870,12930,9780,9726},9995,
+			SupervisorsNew[employee_id] IN {12471,12470,13239},6040,
+			SupervisorsNew[employee_id] IN {12485,12486,12719},6205,
+			SupervisorsNew[employee_id] IN {11906,13083,11588,13614},11106,
+			SupervisorsNew[employee_id] IN {12863,12864,13232},6059,
+			SupervisorsNew[employee_id] IN {12712,12743,12909,13238,12913},12029,
+			SupervisorsNew[employee_id] IN {12822,12905,12906,12907},6091,
+			SupervisorsNew[employee_id] IN {12955,13191},7758,
+			SupervisorsNew[employee_id] = 12898,5847,
+			SupervisorsNew[employee_id] = 13172,13069,
+			SupervisorsNew[employee_id] IN {13594,12900,12823},7757,
+			SupervisorsNew[employee_id] IN {13260,14010,14306},13697,
+			SupervisorsNew[employee_id])
+		formatString: 0
+		lineageTag: e327c735-b245-42eb-9d9a-648db1a7eb2d
+		summarizeBy: count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SCA RSM' =
+			SWITCH(TRUE(),
+			SupervisorsNew[LGA Supervisor ID] IN {11106,5847,13069,14429},"Emmanuel Agwer",
+			SupervisorsNew[LGA Supervisor ID] IN {6091,9995,13697},"Oscar Ogole",
+			SupervisorsNew[LGA Supervisor ID] IN {6205,7757,6059,7758,14157},"Colline Akello",
+			SupervisorsNew[LGA Supervisor ID] IN {6040,12029},"Richard Ngobi",
+			SupervisorsNew[supervisor_name])
+		lineageTag: c36ceea4-3895-4cbd-aa34-fd45c08c61ed
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TSA field agents' =
+			SWITCH(TRUE(),
+			SupervisorsNew[employee_id] IN {13250,13523,13620},"Beatrice Kizza",
+			SupervisorsNew[employee_id] IN {13027,13256},"Jacinta Kengonzi",
+			SupervisorsNew[employee_id] = 13252,"Mashur Cherotich",
+			SupervisorsNew[employee_id] IN {13253,13254},"Ronnie Ewanyi",
+			SupervisorsNew[employee_id] IN {12973,13251},"Sabano Caroline",
+			SupervisorsNew[employee_id] IN {13249,13255},"Samson Ogwang",
+			SupervisorsNew[employee_names])
+		lineageTag: 9070bceb-5095-4cf9-8bf5-647410e70ff5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f9004b0-959a-4d5f-be82-8e94251a6406
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2ff5c6f1-b797-4f19-bfd5-a11cb8c58905
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column department_name
+		dataType: string
+		lineageTag: 775e0bb4-5638-434e-89a7-8118ebf44224
+		summarizeBy: none
+		sourceColumn: department_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aecad79f-9d06-4d8c-9d1e-595be31812a2
+		summarizeBy: none
+		sourceColumn: employee_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column gender
+		dataType: string
+		lineageTag: 1c80e028-30d3-4d19-bb6d-42ad72c3c4a5
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_names
+		dataType: string
+		lineageTag: 38ce83d2-1deb-4693-b9c3-fd922dfcae4f
+		summarizeBy: none
+		sourceColumn: employee_names
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_supervisor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 57c66e1e-4b06-4ae5-9357-bb329be31a9f
+		summarizeBy: sum
+		sourceColumn: employee_supervisor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SupervisorsNew = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"bb5dc705-9080-4b0e-9632-2578517a380d" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="bb5dc705-9080-4b0e-9632-2578517a380d"]}[Data],
+				    vw_employees_ = #"bb5dc705-9080-4b0e-9632-2578517a380d"{[entity="vw_employees",version=""]}[Data],
+				    #"Renamed Columns1" = Table.RenameColumns(vw_employees_,{{"employee_identification_number", "identification_number"}, {"employee_phone_number", "phone_number"}, {"employee_amt_id", "employee_id"}, {"employee_created_date", "created_at"}, {"employee_name", "employee_names"}, {"employee_updated_date", "updatedAt"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns1",{{"created_at", type date}, {"updatedAt", type date}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each Text.StartsWith([phone_number], "256")),
+				    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows",{{"employee_gender", "gender"}, {"employee_department", "department_name"}}),
+				    #"Kept used columns" = Table.SelectColumns(#"Renamed Columns", {"supervisor_name", "employee_id", "created_at", "department_name", "employee_end_date", "gender", "employee_names", "employee_supervisor_id"})
+				in
+				    #"Kept used columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

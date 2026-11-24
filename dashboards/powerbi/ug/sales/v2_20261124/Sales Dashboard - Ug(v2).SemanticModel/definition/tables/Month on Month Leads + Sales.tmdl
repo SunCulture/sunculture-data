@@ -1,0 +1,100 @@
+table 'Month on Month Leads + Sales'
+	lineageTag: 8acbfd11-6200-4729-aac3-211741dc326b
+
+	measure 'Cumulative working agents' =
+			
+			VAR MinMonth =
+			    MINX(
+			        ALLSELECTED('Calendar L&S'),
+			        'Calendar L&S'[Year Month Sort]
+			    )
+			VAR MaxMonth =
+			    MAXX(
+			        ALLSELECTED('Calendar L&S'),
+			        'Calendar L&S'[Year Month Sort]
+			    )
+			RETURN
+			CALCULATE(
+			    SUM('Month on Month Leads + Sales'[Leads]),
+			    FILTER(
+			        'Month on Month Leads + Sales',
+			        'Month on Month Leads + Sales'[Year Month Sort] >= MinMonth &&
+			        'Month on Month Leads + Sales'[Year Month Sort] <= MaxMonth
+			    )
+			)
+		formatString: 0
+		lineageTag: 88e820a4-be4a-4bca-bc5d-a7c31a6cbf2f
+
+	measure 'Cumulative selling agents' =
+			
+			VAR MinMonth =
+			    MINX(
+			        ALLSELECTED('Calendar L&S'),
+			        'Calendar L&S'[Year Month Sort]
+			    )
+			VAR MaxMonth =
+			    MAXX(
+			        ALLSELECTED('Calendar L&S'),
+			        'Calendar L&S'[Year Month Sort]
+			    )
+			RETURN
+			CALCULATE(
+			    SUM('Month on Month Leads + Sales'[Sales]),
+			    FILTER(
+			        'Month on Month Leads + Sales',
+			        'Month on Month Leads + Sales'[Year Month Sort] >= MinMonth &&
+			        'Month on Month Leads + Sales'[Year Month Sort] <= MaxMonth
+			    )
+			)
+		formatString: 0
+		lineageTag: 791b0aa8-1c87-4801-9f7d-49b0deb01a79
+
+	column 'Year Month'
+		lineageTag: f0a8e912-a1f8-4f63-989e-fb2332ed06f8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Calendar L&S[Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month Sort'
+		formatString: 0
+		lineageTag: e71142d4-88f4-4ce1-b7a0-7fd143e35266
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Calendar L&S[Year Month Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Leads
+		formatString: 0
+		lineageTag: b8dacc80-e718-4c86-adfb-d178f77043d8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Leads]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		formatString: 0
+		lineageTag: 46ab1270-79c4-4fda-b07f-ae1a50d8a310
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sales]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Month on Month Leads + Sales' = calculated
+		mode: import
+		source =
+				
+				SUMMARIZE(
+				    'Calendar L&S',
+				    'Calendar L&S'[Year Month],
+				    'Calendar L&S'[Year Month Sort],
+				    "Leads", CALCULATE(DISTINCTCOUNT(leads_validation[agentId])),
+				    "Sales", CALCULATE(DISTINCTCOUNT(accounts[employee_id]))
+				)
+
+	annotation PBI_Id = f46738b227e746d2a7d70c2b51a4c115
+

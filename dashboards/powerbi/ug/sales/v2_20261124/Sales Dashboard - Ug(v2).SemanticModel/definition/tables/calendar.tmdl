@@ -1,0 +1,164 @@
+table calendar
+	lineageTag: a4f515d0-780e-4a4e-9ce5-f36f9b9c1704
+
+	column Date
+		formatString: dd/mm/yyyy
+		lineageTag: fe308ef1-cbac-47a9-a11e-66f6674db932
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: b392b422-4741-4fec-87df-6007fc000d40
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo
+		formatString: 0
+		lineageTag: fc296d09-6760-49a3-8bc4-945c220e4c3a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MonthNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: e1f2e3f4-c75b-4a34-9ca8-1936d66e73ee
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 637befb9-bebe-49ad-8449-dc600eb0551e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear
+		lineageTag: b50517c3-a632-4fdb-b656-970b3555569a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayNo
+		formatString: 0
+		lineageTag: 9438cd6e-ffe9-4b4d-b20a-790bc46775e0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [WeekdayNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: adb62bd7-c6a5-4124-aef1-f05c3e857c4d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNo
+		formatString: 0
+		lineageTag: 4f4accc5-8137-49b7-aeb5-cb462e646602
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [WeekNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		lineageTag: 594f3d5b-efe2-4144-aa2a-0a9290445b62
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekInMonth
+		lineageTag: 00ef5fff-20ed-4c37-98f2-552f5bdecd67
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [WeekInMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartofMonth
+		formatString: General Date
+		lineageTag: 2d40a66a-3a36-47de-8cb7-07cfb9a1a78d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StartofMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndofMonth
+		formatString: General Date
+		lineageTag: b26554ea-2e7a-4d37-9350-37cecd8f828e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [EndofMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearWeekNo
+		dataType: int64
+		formatString: 0
+		lineageTag: f041824c-4c18-4290-bb61-e4b3df2220ba
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [YearWeekNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 03273e6e-aa96-4abd-b9ed-c29cf2b21b5b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [YearMonthNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calendar-031e2a3f-7c10-42a4-991e-cde364f40960 = calculated
+		mode: import
+		source = ```
+				ADDCOLUMNS (CALENDAR(COALESCE(MIN('accounts'[Full_Deposit_Date]), DATE(2020, 1, 1)),TODAY()),
+				    "Year", FORMAT([Date], "yyyy"), 
+				    "MonthNo", MONTH([Date]), 
+				    "Month", FORMAT([Date],"MMM"),
+				    "Quarter", FORMAT([Date],"\QQ"),
+				    "MonthYear", FORMAT([Date],"MMM-YYYY"), 
+				    "WeekdayNo", WEEKDAY([Date],2), //1-Sun..Sat, 2-Mon..Sat
+				    "Weekday", FORMAT([Date],"ddd"), 
+				    "WeekNo", WEEKNUM([Date], 2),
+				    "Week", "Week " & WEEKNUM([Date], 2),
+				    "WeekInMonth","Week " &ROUNDUP(DIVIDE(DAY([Date]), 7), 0),
+				    "YearMonthNo", FORMAT([Date],"YYYYMM"),
+				    "YearWeekNo",FORMAT([Date],"YYYY")&""&WEEKNUM([Date],2),
+				    "StartofMonth",EOMONTH([Date],-1)+1,
+				    "EndofMonth",EOMONTH([Date],0))
+				```
+
+	annotation PBI_Id = 76ab17a5f2cb483badccf5b0a4b4f5ac
+
