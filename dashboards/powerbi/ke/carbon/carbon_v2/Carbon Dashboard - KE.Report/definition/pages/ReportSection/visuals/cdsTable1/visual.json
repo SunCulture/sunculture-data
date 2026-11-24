@@ -3,9 +3,9 @@
   "name": "cdsTable1",
   "position": {
     "x": 224,
-    "y": 552,
+    "y": 364,
     "z": 6000,
-    "height": 560,
+    "height": 344,
     "width": 1032
   },
   "visual": {

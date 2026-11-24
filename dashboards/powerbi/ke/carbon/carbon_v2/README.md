@@ -13,7 +13,7 @@ What every number means: [METRIC_GUIDE.md](METRIC_GUIDE.md).
 
 ## Pages
 
-Every page is 1280 wide with the SunCulture sidebar (`nav.json`), header and filter pane. **Filter Here →** opens the pane over the header band (the score cards stay visible); the number next to it counts active filters; **Reset Filters** puts every filter back to its default (Country = Kenya on Contracts Overview, everything else cleared). Pages 2–5 are hidden from the page tabs; use the sidebar.
+Every page is 1280 × 720 (Fit to page, no scrolling) with the SunCulture sidebar (`nav.json`), header and filter pane. **Filter Here →** opens the pane over the header band (the score cards stay visible); the number next to it counts active filters; **Reset Filters** puts every filter back to its default (Country = Kenya on Contracts Overview, everything else cleared). Pages 2–5 are hidden from the page tabs; use the sidebar.
 
 | Section | Page | What it shows |
 |---|---|---|

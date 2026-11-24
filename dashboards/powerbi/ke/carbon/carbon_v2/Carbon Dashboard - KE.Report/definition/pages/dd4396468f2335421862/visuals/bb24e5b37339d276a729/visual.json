@@ -3,9 +3,9 @@
   "name": "bb24e5b37339d276a729",
   "position": {
     "x": 923,
-    "y": 216,
+    "y": 196,
     "z": 19000,
-    "height": 300,
+    "height": 250,
     "width": 333,
     "tabOrder": 19000
   },
@@ -156,6 +156,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "20L"
+                }
+              }
+            },
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }

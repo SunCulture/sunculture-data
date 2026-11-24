@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "ReportSection",
   "displayName": "Carbon Credit CDS",
-  "displayOption": "FitToWidth",
-  "height": 1136,
+  "displayOption": "FitToPage",
+  "height": 720,
   "width": 1280,
   "objects": {
     "outspacePane": [

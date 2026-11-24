@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-24
+
+- **Changed** every page to 1280 × 720, Fit to page, so no page scrolls: score cards 88 → 80 high, and charts, maps and tables shortened to fit (bar charts keep every category visible without scrolling).
+- **Removed** the *Number of Customers* score card from Carbon Credit CDS; the pump-type chart and CDS customer table move up.
+
 ## 2026-11-19
 
 - **Changed** every chart and table title to bold, italic and underlined, and every score-card label to bold.
