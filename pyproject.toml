@@ -1,0 +1,45 @@
+[project]
+name = "sunculture-data"
+version = "1.1.1"
+description = "SunCulture data analysis, data science and reporting scripts."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Data & analysis
+    "pandas>=2.3.3,<3",
+    "numpy>=2.4.6",
+    "scipy>=1.17.1",
+    "scikit-learn>=1.9.1",
+    "matplotlib>=3.11.2",
+    "seaborn>=0.13.2",
+    "pyarrow>=26.0.1",
+    "tqdm>=4.70.1",
+    # File formats & reports
+    "openpyxl>=3.1.5",
+    "python-docx>=1.2.0",
+    # Databases & data sources
+    "psycopg2>=2.9.13",
+    "pymysql>=1.2.4",
+    "mysql-connector>=2.2.9",
+    "clickhouse-connect>=1.13.0",
+    "boto3>=1.44.12",
+    "gspread>=6.2.1",
+    "simple-salesforce>=1.12.11",
+    "salesforce-bulk>=2.2.0",
+    # Utilities
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+]
+
+[dependency-groups]
+# Jupyter for notebooks: installed by default, skip with `uv sync --no-group notebooks`.
+notebooks = [
+    "ipython>=9.19.1",
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+]
+
+[tool.uv]
+# Scripts and notebooks, not an installable package.
+package = false
+default-groups = ["notebooks"]

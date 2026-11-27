@@ -41,11 +41,11 @@ There are two reports:
 
 ## How to run the analysis
 
-Run every command from the repo root with the project virtual environment. The examples use the Battery vs. Direct report (`analysis_v2`). The product view (`analysis`) takes the same options, except `--docx`.
+Run every command from the repo root with `uv run`, which uses the project environment (`.venv`). The examples use the Battery vs. Direct report (`analysis_v2`). The product view (`analysis`) takes the same options, except `--docx`.
 
 ### Setup (once)
 
-1. Install the packages: `.\sd-venv\Scripts\python.exe -m pip install -r requirements.txt`.
+1. Install the packages: `uv sync` (see the repo-root `README.md` for installing uv).
 2. Fresh pulls need the ClickHouse credentials in the repo-root `.env`: `SC_CH_DB_HOST`, `SC_CH_DB_PORT`, `SC_CH_DB_USER` and `SC_CH_DB_PASSWORD`. Runs on saved data don't need them.
 
 ### Run on the saved (static) data
@@ -53,9 +53,9 @@ Run every command from the repo root with the project virtual environment. The e
 Use this when you're changing the report (wording, tables, layout) and want the figures to stay the same between runs. With no options, the script uses the latest pull in `output/data/`:
 
 ```powershell
-.\sd-venv\Scripts\python.exe analysis/03_refurbs_vs_new/analysis_v2/builder.py
-.\sd-venv\Scripts\python.exe analysis/03_refurbs_vs_new/analysis_v2/builder.py --docx              # also write the Word version
-.\sd-venv\Scripts\python.exe analysis/03_refurbs_vs_new/analysis_v2/builder.py --country uganda
+uv run python analysis/03_refurbs_vs_new/analysis_v2/builder.py
+uv run python analysis/03_refurbs_vs_new/analysis_v2/builder.py --docx              # also write the Word version
+uv run python analysis/03_refurbs_vs_new/analysis_v2/builder.py --country uganda
 ```
 
 If `output/data/` is empty (for example on a new machine), the script pulls fresh data first, so the first run always works.
@@ -65,7 +65,7 @@ If `output/data/` is empty (for example on a new machine), the script pulls fres
 Use this for a new reporting period (e.g. the monthly update), or when the source data has changed. `--fresh` (or `--refresh`) runs both queries, saves the results to `output/data/` with the time of the pull, then builds the report on them:
 
 ```powershell
-.\sd-venv\Scripts\python.exe analysis/03_refurbs_vs_new/analysis_v2/builder.py --fresh --docx
+uv run python analysis/03_refurbs_vs_new/analysis_v2/builder.py --fresh --docx
 ```
 
 Each pull is saved as a pair of files with the same stamp (`YYYYMMDDHHMM`), and later runs without `--fresh` reuse it:
@@ -80,9 +80,9 @@ output/data/products_refurb_202610271841.csv
 To re-run a report on the exact data behind an earlier version, list the saved pulls and pass one with `--snapshot`. It accepts either the stamp or one of the pull's file names:
 
 ```powershell
-.\sd-venv\Scripts\python.exe analysis/03_refurbs_vs_new/analysis_v2/builder.py --list-snapshots
-.\sd-venv\Scripts\python.exe analysis/03_refurbs_vs_new/analysis_v2/builder.py --snapshot 202610271841
-.\sd-venv\Scripts\python.exe analysis/03_refurbs_vs_new/analysis_v2/builder.py --snapshot sales_and_refunds_accounts_202610271841.csv
+uv run python analysis/03_refurbs_vs_new/analysis_v2/builder.py --list-snapshots
+uv run python analysis/03_refurbs_vs_new/analysis_v2/builder.py --snapshot 202610271841
+uv run python analysis/03_refurbs_vs_new/analysis_v2/builder.py --snapshot sales_and_refunds_accounts_202610271841.csv
 ```
 
 A pull is usable only when both of its files are in `output/data/`.
