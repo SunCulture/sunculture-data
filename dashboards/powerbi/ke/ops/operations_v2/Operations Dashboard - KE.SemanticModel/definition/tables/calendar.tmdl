@@ -8,6 +8,11 @@ table calendar
 		isNameInferred
 		sourceColumn: [Date]
 
+		variation Variation
+			isDefault
+			relationship: 03a95d42-1315-4761-a822-f2645ea39914
+			defaultHierarchy: LocalDateTable_559dd0a4-9184-4480-9734-bac2cba6c2b3.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 	column Year

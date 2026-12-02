@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-02 (later)
+
+Publishing v2 broke reports that read this model (Raw Data Dashboard: "Error fetching data"; SLT Dashboard). Restored from the model as published on 1 Dec 2026 and republished.
+
+- **Added back** 44 `basic` measures (SLT and aftersales), 24 `points` columns (Raw Data Dashboard, SLT, Clasp; incl. `fullDepositDate`), tables `Funnel Stages`, `Metrics`, `Matrix Header`, `refunds`, `vw_refunds`, `customer_survey_mv`, `days_to_fail_index`, the `calendar[Date]` and `points[jsf_date1]` Year / Month hierarchies, and their relationships. Auto date/time hierarchies on the restored date columns were left out (no report uses them).
+- **Fixed** `points[cds_score]`: a calculated column, as in the published model (v2 had dropped its definition, so `cds_done` failed).
+- **Fixed** *Engineer SLA* table conditional formatting pointed at `vw_jsf` instead of `_Measures`.
+- **Checked** on the live model after publishing: 78 restored measures / tables and the 61 `points` fields the Raw Data Dashboard reads are identical to the 1 Dec model (also through the Raw Data Dashboard's own dataset); all 22 Sales Funnel stages identical (e.g. Dispatch Pending 278, Installation Pending 874); all Sales Funnel (233) and Operations (201) visuals run; 19 of 22 SLT visuals run (the other 3 were already broken).
+- **Not restored:** `vw_jsf[# of jsfs]` (name taken by a v2 measure; archived reports only).
+
 ## 2026-12-02
 
 Published over the live "Operations Dashboard - KE"; the Sales Funnel now reads this model.

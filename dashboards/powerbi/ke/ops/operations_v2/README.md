@@ -66,7 +66,7 @@ What every number on ALL JSFs and the aftersales pages means: [METRIC_GUIDE.md](
 | # Sales | `points[units]` (product quantity, at least 1) with a sale date, `Category` = Unit (pump kits; add-ons, financial services and TSR excluded), not Refunded / Rejected. Same definition as the Sales Funnel (13 Nov 2026: 31 units on 12 Nov, 339 in November, 26,896 since 1 Jan 2025 in both). When the page Date filter is set, only sales whose sale date is inside that range count |
 | # Shipped | Sold units with a dispatch date or an Installed JSF |
 | # Installed | Sold units whose account has an Installed JSF |
-| Pending columns | Sales − Shipped / Installed; blank for months with no sales |
+| Pending dispatch / installation | Units whose Sales Funnel status (`points[funnel_status]`) is Dispatch Pending / Installation Pending, with a sale date; same as the Sales Funnel cards |
 
 Rows are sale months; Installed means units from that month's sales installed by now, whenever that happened.
 
@@ -83,7 +83,22 @@ Failure tickets start in October 2025 (`Confirmation Window Start` never goes ea
 
 ## Customer data
 
-The report shows customer names and account references, not phone numbers, GPS locations or national IDs. `points[gps]` is not loaded; `points[identification_number]` and `Sundesk Tickets[nationalid]` are hidden and used only to link SunDesk tickets to accounts. `points[phoneNumber]`, `points[employee_phoneNumber]` and `leads_tunda[mobilePhone]` are loaded again (2 Dec 2026) because the published Sales Funnel live-connects to this model and uses them; they are hidden and no Operations page shows them. The model has no row-level security.
+The report pages show customer names and account references, not phone numbers, GPS locations or national IDs. The model itself holds more, because other reports read it (see *Reports that depend on this model*): `points[phoneNumber]`, `[employee_phoneNumber]`, `[employee_identificationNumber]`, `[gps]`, `[Referral_Phone_Number__c]`, `leads_tunda[mobilePhone]` and the `customer_survey_mv` table. They are hidden or unused on the Operations pages. `points[identification_number]` and `Sundesk Tickets[nationalid]` are hidden join keys. The model has no row-level security.
+
+
+## Reports that depend on this model
+
+Publishing replaces the semantic model these reports read. Before removing or renaming any table, column or measure, check them all (on 2 Dec 2026 v2 first dropped fields these reports used and broke the Raw Data Dashboard and the SLT Dashboard; everything was restored the same day).
+
+| Report | Workspace | Connection | Uses |
+|---|---|---|---|
+| Operations Dashboard - KE | SunCulture Dashboard - Ke | this model | everything |
+| Sales Funnel | SunCulture Dashboard - Ke | live | `basic[count_sales_funnel]`, `[count_funnel]`, `[active_sales_funnel]`, `points` funnel columns, `leads_tunda`, `Home3`, `dispatch_date` hierarchy |
+| Raw Data Dashboard - Ke | Data Extracts | composite (DirectQuery to this model) | 61 `points` columns, incl. Gender, gps, Referral fields, creditCheck, customerId, refund_amount, relationship_manager, Days since Selling, device_id_jsf, cds_score |
+| SLT Dashboard | SunCulture Global | live | `basic` sales / dispatch / installed / repossessed measures, `Funnel Stages`, `Metrics`, `Matrix Header`, `refunds`, `calendar[Date]` hierarchy. Its three Active PAYG tables need `schedule`, `cum` and `credit`, which were already missing on 1 Dec 2026 |
+| Raw Data Dashboard - Ke (dev copies), Aftersale (SalesForce) x2, Clasp Dashboard - Ops | Dev - Austin, dev-katumbi, Archived Dashboards | live / composite | not maintained; most Aftersale fields were already missing before v2 |
+
+Kept only for those reports (not used on the Operations pages): 44 `basic` measures, 24 `points` columns, tables `Funnel Stages`, `Metrics`, `Matrix Header`, `refunds`, `vw_refunds`, `customer_survey_mv`, `days_to_fail_index`. 36 of the `basic` aftersales ticket measures refer to `cases_joined` / `fresh_desk`, which no longer exist; they were already broken in the published model and are kept as they were.
 
 ## Formatting
 

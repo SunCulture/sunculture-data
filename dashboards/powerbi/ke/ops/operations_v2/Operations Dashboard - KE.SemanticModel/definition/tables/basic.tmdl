@@ -29,6 +29,471 @@ table basic
 		formatString: #,0
 		lineageTag: d4c34472-eeb0-4d87-93f0-d06616f83916
 
+	measure units_total =
+			
+			var date_s=IF(FORMAT(MAX('calendar'[Date]),"yyyymm")=FORMAT(TODAY(),"yyyymm"),TODAY(),MAX('calendar'[Date]))
+			var month2=CALCULATE(COUNT(points[account_id]),
+			             USERELATIONSHIP(points[jsf_date],'calendar'[Date]),
+			                       FILTER(ALLSELECTED('calendar'),'calendar'[Date]<=date_s))
+			
+			var month=CALCULATE(sum(points[units]),
+			             USERELATIONSHIP(points[installation_date],'calendar'[Date]),
+			                 FILTER(ALLSELECTED('calendar'),'calendar'[Date]<=date_s))
+			return
+			month
+		formatString: #,0
+		lineageTag: d266200b-d856-4b4d-8fef-2a386d88679f
+
+		changedProperty = FormatString
+
+	measure repossessed =
+			CALCULATE(SUM(points[units]),
+			                       USERELATIONSHIP('calendar'[Date],points[repossession_date]),
+			                            NOT(ISBLANK(points[repossession_date])),
+			                                NOT(points[status] in {"refunded","rejected"})
+			                                                        )
+		formatString: #,0
+		displayFolder: investor_reporting\units
+		lineageTag: f7b51ef5-e5bb-4581-8898-f0db53f77b19
+
+		changedProperty = FormatString
+
+	measure sales_ir =
+			
+			CALCULATE(SUM(points[units]),
+			                        NOT(ISBLANK(points[sale_date])),
+			                                NOT(points[status] in {"refunded","rejected"}))
+		formatString: #,0
+		displayFolder: investor_reporting\units
+		lineageTag: da3e33b5-5f91-4afc-9fa3-0343eb725874
+
+		changedProperty = FormatString
+
+	measure dispatch_direct = ```
+			
+			//var dispatch_date=DATEVALUE(VALUES(dispatches[dispatch_date]))
+			var c=CALCULATE(SUM(points[units]),USERELATIONSHIP(points[dispatchdate],'calendar'[Date]),
+			                    NOT(ISBLANK(points[dispatchdate])),
+			                                NOT(points[status] in {"refunded","rejected"}))
+			
+			return
+			c
+			
+			```
+		formatString: #,0
+		displayFolder: investor_reporting\units
+		lineageTag: 878fc837-c33e-4cc2-bac6-e2ba31eab649
+
+		changedProperty = FormatString
+
+	measure installed =
+			
+			VAR i =
+			    CALCULATE(
+			        SUM(points[units]),
+			        USERELATIONSHIP('calendar'[Date], points[jsf_date]),
+			        NOT(ISBLANK(points[jsf_date])),
+			        NOT(points[status] IN {"refunded", "rejected"}),
+			        points[Engineer_Recommendation] = "Installed"
+			    )
+			RETURN
+			    i
+		formatString: #,0
+		displayFolder: investor_reporting\units
+		lineageTag: 3c9831e6-1379-4d57-8618-d7ec1a5c61ab
+
+		changedProperty = FormatString
+
+	measure refunded =
+			
+			VAR a =
+			    CALCULATE(
+			        COUNT(points[account_id]),
+			        USERELATIONSHIP(
+			            points[RefundDate],
+			            'calendar'[Date]
+			        ),
+			        refunds[full_refund_sale_date] <> BLANK()
+			    )
+			RETURN
+			    a
+		formatString: 0
+		displayFolder: investor_reporting\units
+		lineageTag: 909ea34a-1553-444c-a994-f28e8666046a
+
+		changedProperty = FormatString
+
+	measure freshdesk_tickets =
+			
+			var month=CALCULATE(COUNT(fresh_desk[frsh_id]),
+			         USERELATIONSHIP(fresh_desk[date],'calendar'[Date]),REMOVEFILTERS(points[sale_date],points[product],points[status]))
+			return
+			month
+		formatString: #,0
+		displayFolder: freshdesk
+		lineageTag: b415a3f1-0046-41d1-b7c5-d798c9f97565
+
+		changedProperty = FormatString
+
+	measure sales_ir2 =
+			CALCULATE(SUM(points[units]),
+			                    filter(all(points),points[Total_Paid]>=points[downpayment_amount]),
+			                        NOT(ISBLANK(points[sale_date])),
+			                                NOT(points[status] in {"refunded","rejected"}))
+		formatString: 0
+		lineageTag: d2653ee8-fa7c-4d2a-892e-a381cd9a57da
+
+	measure customer_frequency =
+			
+			//var month=CALCULATE(COUNT(aftersale_jsf[aftersale_jsf_survey_id]),
+			//                            USERELATIONSHIP(aftersale_jsf[aftersale_jsf_date],'calendar'[Date]))
+			var month=CALCULATE(COUNT(vw_jsf[account_id]), vw_jsf[jsf_type]="aftersale",
+			                    USERELATIONSHIP(vw_jsf[jsf_date],'calendar'[Date])
+			                            )
+			return
+			month
+		formatString: #,0
+		lineageTag: a6297e07-91d1-4c38-825d-dfbd955bcf7b
+
+	measure #tickets = CALCULATE(COUNT(cases_joined[Case Number]))
+		formatString: #,0
+		displayFolder: AS KPIs
+		lineageTag: 1105563e-d1fa-4b71-b2d4-6d5bf1cb53ea
+
+	measure installations =
+			
+			CALCULATE(SUM(points[units]),USERELATIONSHIP('calendar'[Date],points[jsf_date]),
+			                                 NOT(points[status] in {"refunded","rejected"}),
+			                                     NOT(ISBLANK(points[jsf_date])))
+		formatString: #,0
+		displayFolder: AS KPIs
+		lineageTag: ec91f8f7-4701-4898-98fe-148caa12341c
+
+	measure installations_within_sla =
+			
+			CALCULATE(SUM(points[units]),USERELATIONSHIP('calendar'[Date],points[jsf_date]),
+			                        NOT(ISBLANK(points[sale_date])),
+			                                NOT(points[status] in {"refunded","rejected"}),
+			                                         NOT(ISBLANK(points[jsf_date])),
+			                                            points[days_to_install_courier]>=0&&points[days_to_install_courier]<=5)
+		formatString: #,0
+		displayFolder: AS KPIs
+		lineageTag: 785456f5-90a4-4889-8038-c02f6ffb7cc3
+
+	measure #tickets_within_sla = CALCULATE(COUNT(cases_joined[Case Number]),NOT(ISBLANK(cases_joined[Closed Date])),cases_joined[tat_aftersales_tickets]>=0&&cases_joined[tat_aftersales_tickets]<=2)
+		formatString: #,0
+		displayFolder: AS KPIs
+		lineageTag: f968f19d-5dc2-4fd6-94a9-d0dd8b9c83c1
+
+	measure '%tickets SLA' = DIVIDE([#tickets_within_sla],[#tickets])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: AS KPIs
+		lineageTag: 5855bbed-2a4d-44ee-a655-be27abee0a4c
+
+	measure '%installation SLA' = DIVIDE([installations_within_sla],[installations])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: AS KPIs
+		lineageTag: 454de13d-9a7c-4232-941a-693e27a99c1d
+
+	measure #tickets_beyond_sla = CALCULATE(COUNT(cases_joined[Case Number]),NOT(ISBLANK(cases_joined[Closed Date])),cases_joined[tat_aftersales_tickets]>2)
+		formatString: #,0
+		displayFolder: AS KPIs
+		lineageTag: 6173b072-77ae-4a19-a430-c1b104f3063c
+
+	measure installations_beyond_sla =
+			
+			CALCULATE(SUM(points[units]),USERELATIONSHIP('calendar'[Date],points[jsf_date]),
+			                        NOT(ISBLANK(points[sale_date])),
+			                                NOT(points[status] in {"refunded","rejected"}),
+			                                         NOT(ISBLANK(points[jsf_date])),
+			                                            points[days_to_install_courier]>5)
+		formatString: #,0
+		displayFolder: AS KPIs
+		lineageTag: 1706b7da-543f-401f-b0d1-7b49f185f601
+
+	measure %installation_beyond_sla = DIVIDE([installations_beyond_sla],[installations])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: AS KPIs
+		lineageTag: 0270c63a-b8f9-419e-b599-854dae3196df
+
+	measure %tickets_beyond_sla = DIVIDE([#tickets_beyond_sla],[#tickets])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: AS KPIs
+		lineageTag: 439a6dff-fe55-4a75-80fc-4b956c507e1f
+
+	measure sales_revenue =
+			CALCULATE(SUM(points[Total_Paid]),
+			                       USERELATIONSHIP('calendar'[Date],points[date]),
+			                            NOT(ISBLANK(points[sale_date])),
+			                                NOT(points[status] in {"refunded","rejected"})
+			                                                        )
+		formatString: #,0
+		displayFolder: investor_reporting\value
+		lineageTag: b271576c-53ca-4e0f-9242-45a528c63037
+
+	measure %_tickets_installations = ```
+			
+			                  
+			 var a=[#tickets_jsf_date]
+			 var b=[installations]
+			 return
+			 DIVIDE(a,b)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: AS KPIs\product_failure
+		lineageTag: beaf6c9a-79c4-4386-b1f1-233cf80d43f1
+
+	measure #tickets_jsf_date = ```
+			
+			 var date_s=IF(FORMAT(MAX('calendar'[Date]),"yyyymm")=FORMAT(TODAY(),"yyyymm"),TODAY(),MAX('calendar'[Date]))
+			var dt2=CALCULATE(COUNT(cases_joined[created_date]),
+			                           FILTER(ALLSELECTED('calendar'),'calendar'[Date]<=date_s))
+			 var dt3=CALCULATE(COUNTX(DISTINCT(cases_joined[AMT Account ID]), FIRSTNONBLANK(cases_joined[created_date], 0)),USERELATIONSHIP(cases_joined[jsf_date],'calendar'[Date]))
+			 RETURN
+			 dt3
+			```
+		formatString: 0
+		displayFolder: AS KPIs\product_failure
+		lineageTag: cf61c8b4-44f9-40ae-a690-4376aeb3d54a
+
+	measure installations_cum = ```
+			
+			 var date_s=IF(FORMAT(MAX('calendar'[Date]),"yyyymm")=FORMAT(TODAY(),"yyyymm"),TODAY(),MAX('calendar'[Date]))
+			 var installations_cum=CALCULATE([installations],
+			                    FILTER(ALLSELECTED('calendar'),'calendar'[Date]<=date_s))                   
+			 
+			 return
+			installations_cum
+			```
+		formatString: 0
+		displayFolder: AS KPIs
+		lineageTag: 854d10a0-9f47-4239-8cec-3f6f26b420a2
+
+	measure #jsf_not_installed = CALCULATE(COUNT(vw_jsf[jsf_id]), vw_jsf[engineer_recommendation] in {"not installed"},USERELATIONSHIP(vw_jsf[jsf_date],'calendar'[Date]))
+		formatString: #,0
+		displayFolder: AS KPIs\product_failure
+		lineageTag: 6f129c1e-2b7c-4080-ba24-1f314390224e
+
+	measure %jsf_not_installed =
+			
+			
+			DIVIDE([#jsf_not_installed],[#jsf_fma])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: AS KPIs\product_failure
+		lineageTag: e1cc4884-1750-4009-88c4-f332237f05b4
+
+	measure #jsf_fma = CALCULATE(COUNT(vw_jsf[jsf_id]),USERELATIONSHIP(vw_jsf[jsf_date],'calendar'[Date]),REMOVEFILTERS(vw_jsf[engineer_recommendation],vw_jsf[outcome_reason]))
+		formatString: #,0
+		displayFolder: AS KPIs\product_failure
+		lineageTag: 272c4380-a964-4c58-a96b-4d3cbca41c07
+
+	measure %_failure_rate_fail_category = ```
+			
+			var a=CALCULATE(SUM(cases_joined[failure_rate]))
+			var b= FORMAT(a,"#,0%") 
+			return
+			a/100
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: AS KPIs\product_failure
+		lineageTag: ca5497ea-9eca-40a1-80c5-a2b2fa11188f
+
+	measure %_failure_rate_fail_category_cum =
+			
+			var a=[#tickets_all]
+			var b=[units_cum]
+			var c=DIVIDE(a,b)
+			return
+			c
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: AS KPIs\product_failure
+		lineageTag: de68a07a-4918-404c-b30e-1a5ed71219bf
+
+	measure #tickets_all = CALCULATE(COUNT(cases_joined[Case Number]))
+		formatString: #,0
+		displayFolder: AS KPIs\product_failure
+		lineageTag: fffed73a-9f69-4248-ac60-48b7fe70a157
+
+	measure units_cum =
+			
+			var d=CALCULATE([installations_cum])
+			return
+			d
+		formatString: #,0
+		displayFolder: AS KPIs\product_failure
+		lineageTag: 49a87645-a69a-4239-a624-0fde9c7e04a6
+
+	measure total_costs_aftersales =
+			
+			var a=CALCULATE(SUM(cases_joined[Component Cost]))
+			var b=CALCULATE(SUM(cases_joined[Logistics Cost]))
+			var c=a+b
+			RETURN
+			c
+		formatString: #,0.00
+		lineageTag: 11ea65ef-a56a-45fe-a7cf-2d693f981168
+
+	measure #tickets_jsf_date_refurb = ```
+			
+			 var date_s=IF(FORMAT(MAX('calendar'[Date]),"yyyymm")=FORMAT(TODAY(),"yyyymm"),TODAY(),MAX('calendar'[Date]))
+			var dt2=CALCULATE(COUNT(cases_joined[created_date]),
+			                           FILTER(ALLSELECTED('calendar'),'calendar'[Date]<=date_s))
+			 var dt3=CALCULATE(COUNTX(DISTINCT(cases_joined[AMT Account ID]), FIRSTNONBLANK(cases_joined[created_date], 0)),USERELATIONSHIP(cases_joined[jsf_date],'calendar'[Date]),CONTAINSSTRING(cases_joined[Main Product Type],"refurb"))
+			 RETURN
+			 dt3
+			```
+		formatString: #,0
+		displayFolder: AS KPIs\product_failure\refurb
+		lineageTag: 16477751-07e6-448f-9e72-0ce0c517911b
+
+	measure installations_refurb =
+			
+			CALCULATE([installations],CONTAINSSTRING(points[product],"refurb"))
+		formatString: #,0
+		displayFolder: AS KPIs\product_failure\refurb
+		lineageTag: a50208b2-5472-4e55-a4a1-3732c87c547a
+
+	measure %_tickets_installations_refurb = ```
+			
+			                  
+			 var a=[#tickets_jsf_date_refurb]
+			 var b=[installations_refurb]
+			 return
+			 DIVIDE(a,b)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: AS KPIs\product_failure\refurb
+		lineageTag: 5554db0b-dc73-4261-ba1f-6b8c857c0397
+
+	measure installations_cum_refurb = ```
+			
+			 var date_s=IF(FORMAT(MAX('calendar'[Date]),"yyyymm")=FORMAT(TODAY(),"yyyymm"),TODAY(),MAX('calendar'[Date]))
+			 var installations_cum=CALCULATE([installations_refurb],
+			                    FILTER(ALLSELECTED('calendar'),'calendar'[Date]<=date_s))                   
+			 
+			 return
+			installations_cum
+			```
+		formatString: #,0
+		displayFolder: AS KPIs\product_failure\refurb
+		lineageTag: 1261d988-e0e4-4b78-8a16-5d87fe519d57
+
+	measure #tickets_refurb = CALCULATE(COUNT(cases_joined[Case Number]),CONTAINSSTRING(cases_joined[Main Product Type],"refurb"))
+		formatString: #,0
+		displayFolder: AS KPIs\product_failure\refurb
+		lineageTag: 01be7eb0-4b4a-44f0-9336-9a9898975398
+
+	measure %_failure_rate_fail_category_cum_refurb =
+			
+			var a=[#tickets_refurb]
+			var b=[installations_cum_refurb]
+			var c=DIVIDE(a,b)
+			return
+			c
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: AS KPIs\product_failure\refurb
+		lineageTag: e5221912-d72f-4e3a-b186-dae18e15122a
+
+	measure #tickets_distinct_client = CALCULATE(DISTINCTCOUNT(cases_joined[customer_id]))
+		formatString: 0
+		displayFolder: AS KPIs
+		lineageTag: c5623c86-c284-48ee-9580-6a3efbfee6ba
+
+	measure %_of_sales_after_sales = DIVIDE([#tickets_distinct_client],[sales_ir2])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: AS KPIs
+		lineageTag: b0ef8d7c-f067-4d39-91bb-094f193ce9ef
+
+	measure 'Gross sales' = [sales_ir]+basic[refunded]
+		formatString: #,0
+		displayFolder: investor_reporting\units
+		lineageTag: 2ba2d2b8-b16d-4bc2-bfd1-92ca529fe275
+
+	measure '# Customers' = CALCULATE(DISTINCTCOUNTNOBLANK(points[customerId]))
+		formatString: #,0
+		lineageTag: 9a666964-3dbe-4b4d-8b54-3729aee3ab1f
+
+	measure 'Sale Target' = ```
+			300000
+			
+			```
+		formatString: 0
+		lineageTag: 9e763eea-985a-40e7-983e-596b5741c402
+
+	measure 'Selected Metric Value' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Metrics[Metric]),
+			
+			    "Installations", [installed],
+			    "Gross Sales", [Gross sales],
+			    "Net Sales", [sales_ir],
+			    "Refunded", [refunded],
+			    "Dispatches", [dispatch_direct]
+			)
+		formatString: 0
+		lineageTag: 785d3d0d-408c-4566-be18-f54060b3ebeb
+
+	measure 'Matrix Value' =
+			
+			VAR HeaderType =
+			    SELECTEDVALUE('Matrix Header'[Type])
+			
+			VAR MonthIndex =
+			    SELECTEDVALUE('Matrix Header'[MonthIndex])
+			
+			RETURN
+			SWITCH(
+			    HeaderType,
+			
+			    //---------------------------------
+			    // Previous Year Total (ignores date slicer)
+			    //---------------------------------
+			    "Annual",
+			    CALCULATE(
+			        [Selected Metric Value],
+			        FILTER(
+			            ALL('calendar'),
+			            YEAR('calendar'[Date]) = YEAR(TODAY()) - 1
+			        )
+			    ),
+			
+			    //---------------------------------
+			    // Current Year YTD (ignores date slicer)
+			    //---------------------------------
+			    "YTD",
+			    CALCULATE(
+			        [Selected Metric Value],
+			        REMOVEFILTERS('calendar'),
+			        DATESYTD('calendar'[Date])
+			    ),
+			
+			    //---------------------------------
+			    // Current Quarter-to-Date (ignores date slicer)
+			    //---------------------------------
+			    "Quarterly",
+			    CALCULATE(
+			        [Selected Metric Value],
+			        REMOVEFILTERS('calendar'),
+			        DATESQTD('calendar'[Date])
+			    ),
+			
+			    //---------------------------------
+			    // Monthly (respects date slicer)
+			    //---------------------------------
+			    "Month",
+			    CALCULATE(
+			        [Selected Metric Value],
+			        KEEPFILTERS(
+			            'calendar'[MonthIndex] = MonthIndex
+			        )
+			    )
+			)
+		formatString: #,0
+		lineageTag: b956657f-b020-4a0f-a0dc-89756922e57a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
 	column Value
 		dataType: int64
 		isHidden

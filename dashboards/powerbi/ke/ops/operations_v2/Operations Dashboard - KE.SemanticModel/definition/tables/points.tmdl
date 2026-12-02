@@ -1,6 +1,11 @@
 table points
 	lineageTag: 266a8c80-79d7-416a-a592-8d6cbaaf6278
 
+	measure Measure = CALCULATE(AVERAGE(points[days_to_install_courier]),USERELATIONSHIP('calendar'[Date],points[jsf_date]))
+		lineageTag: 27792c6a-f748-4016-bd24-4da50f49ece1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column status
 		dataType: string
 		lineageTag: e3d6718b-7578-4c63-ae7e-5ed2aadb37d3
@@ -115,6 +120,11 @@ table points
 		formatString: dd/mm/yyyy
 		lineageTag: 59a79deb-5b5b-4366-9d97-118363ca55c7
 		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 0006a51f-eea6-44ae-839f-daf51db9cb20
+			defaultHierarchy: LocalDateTable_7da05610-ecdf-4a32-98a7-4a8f702c6663.'Date Hierarchy'
 
 		changedProperty = FormatString
 
@@ -759,6 +769,217 @@ table points
 
 		annotation SummarizationSetBy = Automatic
 
+	column cds_score =
+			
+			var a=CALCULATE(MIN(customer_survey_mv[Credit_Score__c]),FILTER(ALL(customer_survey_mv),customer_survey_mv[AMT_Customer_Id__c]=points[customerId]))
+			//VAR r=CALCULATE(MIN(Customer[Credit_Score__c]),USERELATIONSHIP('Customer Data Survey'[customer_id],points[customer_id]))
+			
+			//var t=IF(r=0,BLANK(),r)
+			return
+			a
+		lineageTag: 17a98929-3ab1-46a7-832e-6dc69b627f61
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column department_redone =
+			
+			IF(points[department_name]="STL"||points[department_name]="Trainees"||points[department_name]="Trainers"||points[department_name]="Field Sales"||points[department_name]="ASR","Field Sales",
+			IF(points[department_name]="Sales"||points[department_name]="I.T"||points[department_name]="SE"||points[department_name]="Accounts"||points[department_name]="PAYG"||points[department_name]="Engineers"||points[department_name]="Schedular"||points[department_name]="After sales"||points[department_name]="R & D"||points[department_name]=BLANK(),"HQ Tele sales",
+			points[department_name]))
+		lineageTag: 0712b8af-b458-4fb9-9b6d-29e73436e934
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_amount = points[refundAmount]
+		lineageTag: 1cbe7b8c-0b14-4322-936d-eea4d79442f8
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 15_days_from_jsf = IF(ISBLANK(points[jsf_date]),BLANK(),points[jsf_date] + 15)
+		formatString: dd/mm/yyyy
+		lineageTag: 569a5218-ba39-4817-b1e8-43269b26bbc3
+		summarizeBy: none
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 25_days_from_jsf = IF(ISBLANK(points[jsf_date]),BLANK(),points[jsf_date]+25)
+		formatString: General Date
+		lineageTag: a9b2fb76-f97d-496b-a728-41a91abf882b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_id_jsf =
+			
+			var jsf_device_id = CALCULATE(MAX(vw_jsf[rm_2_device_id]),FILTER(ALL(vw_jsf),vw_jsf[jsf_id]=points[job_status_form_id]&&vw_jsf[account_id]=points[account_id]))
+			
+			return
+			jsf_device_id
+		lineageTag: 80dc468d-2922-4c03-b6f6-7236b7e86b5f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column refundAmount
+		dataType: double
+		lineageTag: b715290f-e4a5-41ab-9b7d-ce41ec28d775
+		summarizeBy: sum
+		sourceColumn: refundAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column creditCheck
+		dataType: string
+		lineageTag: fcd6dd65-9b4a-431e-a61e-8dd9c4027a34
+		summarizeBy: none
+		sourceColumn: creditCheck
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days since Selling' =
+			IF(points[Engineer_Recommendation] IN {"Installed","N/A"}&& NOT(ISBLANK(points[jsf_date]))||ISBLANK(points[sale_date]),BLANK(),
+			DATEDIFF(points[sale_date],TODAY(),DAY))
+		formatString: 0
+		lineageTag: bf53451c-6e3b-410e-b71a-39f0cb1a1899
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Referral_ID__c
+		dataType: string
+		lineageTag: 89099638-9c81-4477-a5e6-f3833879bab3
+		summarizeBy: none
+		sourceColumn: Referral_ID__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Referral_Name__c
+		dataType: string
+		lineageTag: e0aec7e1-6486-4a85-84fa-214dac7947a8
+		summarizeBy: none
+		sourceColumn: Referral_Name__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Referral_Phone_Number__c
+		dataType: string
+		lineageTag: 1eb97a2f-3931-435d-b7ab-9313db848a1a
+		summarizeBy: none
+		sourceColumn: Referral_Phone_Number__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerId
+		dataType: string
+		lineageTag: e0bbcd72-e720-4a93-a620-3d69e61d30b3
+		summarizeBy: none
+		sourceColumn: customerId
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_identificationNumber
+		dataType: string
+		lineageTag: cb91f380-a21e-42eb-8b76-2f1f9dde945d
+		summarizeBy: none
+		sourceColumn: employee_identificationNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_payment_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 487d7dd2-481e-4c94-a07c-c7b193f2dd41
+		summarizeBy: none
+		sourceColumn: last_payment_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column payg_contract_number
+		dataType: string
+		lineageTag: 0cdafc1f-4aea-48a7-932e-265072b68484
+		summarizeBy: none
+		sourceColumn: payg_contract_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column relationship_manager
+		dataType: string
+		lineageTag: 758e6599-8949-4ed9-96dd-9c3aa1e7518e
+		summarizeBy: none
+		sourceColumn: relationship_manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column externalId
+		dataType: string
+		lineageTag: fa01ee53-1016-42d2-9646-418bbaec139d
+		summarizeBy: none
+		sourceColumn: externalId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 16d5ea92-b99f-41d3-be19-94c9c9d8a087
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Category' =
+			
+			IF(
+			    'points'[customerType] = "Distributor",
+			    "Distributor",
+			    "Direct"
+			)
+		lineageTag: c0046541-f46b-4fab-8ee0-9d2ebb33517a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column gps
+		dataType: string
+		lineageTag: 00a163bc-195d-4951-91f3-8a1b27161a3d
+		summarizeBy: none
+		sourceColumn: gps
+
+		annotation SummarizationSetBy = Automatic
+
+	column payg_contract1
+		dataType: string
+		lineageTag: 3d2142e7-aa75-4723-8778-6e97a377c385
+		summarizeBy: none
+		sourceColumn: payg_contract1
+
+		annotation SummarizationSetBy = Automatic
+
+	column fullDepositDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f0a82c60-cc38-4d4a-9926-66c41776ae28
+		summarizeBy: none
+		sourceColumn: fullDepositDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition points-c744424c-50c1-4000-a740-33934ffc2b9c = m
 		mode: import
 		source =
@@ -775,7 +996,7 @@ table points
 				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Duplicates",{{"gender", "Gender"}, {"sale_date_clickhouse", "sale_date"}, {"category", "Category"}, {"Region", "county"}, {"region 1", "region"}, {"customer_preferred_date", "customer_preferred_date"}, {"customer_preferred_schedule_type", "customer_preferred_schedule_type"}, {"customer_preferred_status", "customer_preferred_status_pp"}, {"engineer_recommendation", "Engineer_Recommendation"}, {"funnel_status", "funnel_status"}, {"jsf_date", "jsf_date"}, {"jsf_engineer", "jsf_engineer"}, {"jsf_status", "jsf_status"}, {"outcome_reason", "Outcome_Reason"}}),
 				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns2",{{"jsf_date", type date}}),
 				    // Only the columns this report uses
-				    #"Kept Columns" = Table.SelectColumns(#"Changed Type1", {"Category", "Department_name", "LeadSource", "RefundDate", "accountRef", "accountType", "account_id", "cds2_date", "companyRegion", "county", "customerType", "customer_name", "customer_preferred_date", "deviceId", "dispatch_date", "downpayment_amount", "employee_id", "employee_name", "funnel_status", "identification_number", "installment_amount", "installment_date", "jsf_date", "jsf_engineer", "payplan_name", "product", "productQty", "region", "sale_date", "status", "total_number_payments", "town", "warranty_expiry_date", "Engineer_Recommendation", "Outcome_Reason", "Repossession_created_at", "Total_Paid", "Total_Price", "employee_phoneNumber", "jsf_status", "leadId", "phoneNumber", "supervisor_name", "repossessions_reason", "cds1_date", "cds_score"}, MissingField.Ignore)
+				    #"Kept Columns" = Table.SelectColumns(#"Changed Type1", {"Category", "Department_name", "LeadSource", "RefundDate", "accountRef", "accountType", "account_id", "cds2_date", "companyRegion", "county", "customerType", "customer_name", "customer_preferred_date", "deviceId", "dispatch_date", "downpayment_amount", "employee_id", "employee_name", "funnel_status", "identification_number", "installment_amount", "installment_date", "jsf_date", "jsf_engineer", "payplan_name", "product", "productQty", "region", "sale_date", "status", "total_number_payments", "town", "warranty_expiry_date", "Engineer_Recommendation", "Outcome_Reason", "Repossession_created_at", "Total_Paid", "Total_Price", "employee_phoneNumber", "jsf_status", "leadId", "phoneNumber", "supervisor_name", "repossessions_reason", "cds1_date", "refundAmount", "creditCheck", "Referral_ID__c", "Referral_Name__c", "Referral_Phone_Number__c", "customerId", "employee_identificationNumber", "last_payment_date", "payg_contract_number", "relationship_manager", "externalId", "Gender", "gps", "payg_contract1", "fullDepositDate"}, MissingField.Ignore)
 				in
 				    #"Kept Columns"
 

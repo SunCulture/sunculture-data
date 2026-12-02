@@ -107,3 +107,28 @@ relationship b49c25f9-cf49-41ee-a591-ff69d55bf92e
 	fromColumn: points.dispatch_date
 	toColumn: LocalDateTable_597964f5-c1e2-4a65-98e7-8911ac2c1ea3.Date
 
+relationship 03a95d42-1315-4761-a822-f2645ea39914
+	joinOnDateBehavior: datePartOnly
+	fromColumn: calendar.Date
+	toColumn: LocalDateTable_559dd0a4-9184-4480-9734-bac2cba6c2b3.Date
+
+relationship d3d11d4e-7aaa-ad6f-a8cd-f91314265bf1
+	fromColumn: points.identification_number
+	toColumn: customer_survey_mv.idNumber
+
+relationship 18c3ea52-bb6b-7c64-42bb-5db8dcfdaf7b
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: refunds.customer_id
+	toColumn: points.customerId
+
+relationship 811487d8-83bd-9600-1a39-1cfd1c1bc5fa
+	isActive: false
+	fromColumn: refunds.refundDate
+	toColumn: calendar.Date
+
+relationship 0006a51f-eea6-44ae-839f-daf51db9cb20
+	joinOnDateBehavior: datePartOnly
+	fromColumn: points.jsf_date1
+	toColumn: LocalDateTable_7da05610-ecdf-4a32-98a7-4a8f702c6663.Date
+

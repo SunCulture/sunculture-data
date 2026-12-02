@@ -345,7 +345,7 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "vw_jsf"
+                                          "Entity": "_Measures"
                                         }
                                       },
                                       "Property": "Installation SLA %"
@@ -363,7 +363,7 @@
                                                     "Measure": {
                                                       "Expression": {
                                                         "SourceRef": {
-                                                          "Entity": "vw_jsf"
+                                                          "Entity": "_Measures"
                                                         }
                                                       },
                                                       "Property": "Installation SLA %"
@@ -392,7 +392,7 @@
                                                     "Measure": {
                                                       "Expression": {
                                                         "SourceRef": {
-                                                          "Entity": "vw_jsf"
+                                                          "Entity": "_Measures"
                                                         }
                                                       },
                                                       "Property": "Installation SLA %"
@@ -423,7 +423,7 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "vw_jsf"
+                                          "Entity": "_Measures"
                                         }
                                       },
                                       "Property": "Installation SLA %"
@@ -454,7 +454,7 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "vw_jsf"
+                                          "Entity": "_Measures"
                                         }
                                       },
                                       "Property": "Installation SLA %"
@@ -472,7 +472,7 @@
                                                     "Measure": {
                                                       "Expression": {
                                                         "SourceRef": {
-                                                          "Entity": "vw_jsf"
+                                                          "Entity": "_Measures"
                                                         }
                                                       },
                                                       "Property": "Installation SLA %"
@@ -501,7 +501,7 @@
                                                     "Measure": {
                                                       "Expression": {
                                                         "SourceRef": {
-                                                          "Entity": "vw_jsf"
+                                                          "Entity": "_Measures"
                                                         }
                                                       },
                                                       "Property": "Installation SLA %"
@@ -532,7 +532,7 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "vw_jsf"
+                                          "Entity": "_Measures"
                                         }
                                       },
                                       "Property": "Installation SLA %"
@@ -561,7 +561,7 @@
                                 "Measure": {
                                   "Expression": {
                                     "SourceRef": {
-                                      "Entity": "vw_jsf"
+                                      "Entity": "_Measures"
                                     }
                                   },
                                   "Property": "Installation SLA %"
@@ -616,7 +616,7 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "vw_jsf"
+                                          "Entity": "_Measures"
                                         }
                                       },
                                       "Property": "Aftersale SLA %"
@@ -634,7 +634,7 @@
                                                     "Measure": {
                                                       "Expression": {
                                                         "SourceRef": {
-                                                          "Entity": "vw_jsf"
+                                                          "Entity": "_Measures"
                                                         }
                                                       },
                                                       "Property": "Aftersale SLA %"
@@ -663,7 +663,7 @@
                                                     "Measure": {
                                                       "Expression": {
                                                         "SourceRef": {
-                                                          "Entity": "vw_jsf"
+                                                          "Entity": "_Measures"
                                                         }
                                                       },
                                                       "Property": "Aftersale SLA %"
@@ -694,7 +694,7 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "vw_jsf"
+                                          "Entity": "_Measures"
                                         }
                                       },
                                       "Property": "Aftersale SLA %"
@@ -725,7 +725,7 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "vw_jsf"
+                                          "Entity": "_Measures"
                                         }
                                       },
                                       "Property": "Aftersale SLA %"
@@ -743,7 +743,7 @@
                                                     "Measure": {
                                                       "Expression": {
                                                         "SourceRef": {
-                                                          "Entity": "vw_jsf"
+                                                          "Entity": "_Measures"
                                                         }
                                                       },
                                                       "Property": "Aftersale SLA %"
@@ -772,7 +772,7 @@
                                                     "Measure": {
                                                       "Expression": {
                                                         "SourceRef": {
-                                                          "Entity": "vw_jsf"
+                                                          "Entity": "_Measures"
                                                         }
                                                       },
                                                       "Property": "Aftersale SLA %"
@@ -803,7 +803,7 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "vw_jsf"
+                                          "Entity": "_Measures"
                                         }
                                       },
                                       "Property": "Aftersale SLA %"
@@ -832,7 +832,7 @@
                                 "Measure": {
                                   "Expression": {
                                     "SourceRef": {
-                                      "Entity": "vw_jsf"
+                                      "Entity": "_Measures"
                                     }
                                   },
                                   "Property": "Aftersale SLA %"
@@ -887,7 +887,7 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "vw_jsf"
+                                          "Entity": "_Measures"
                                         }
                                       },
                                       "Property": "Overall SLA %"
@@ -905,7 +905,7 @@
                                                     "Measure": {
                                                       "Expression": {
                                                         "SourceRef": {
-                                                          "Entity": "vw_jsf"
+                                                          "Entity": "_Measures"
                                                         }
                                                       },
                                                       "Property": "Overall SLA %"
@@ -934,7 +934,7 @@
                                                     "Measure": {
                                                       "Expression": {
                                                         "SourceRef": {
-                                                          "Entity": "vw_jsf"
+                                                          "Entity": "_Measures"
                                                         }
                                                       },
                                                       "Property": "Overall SLA %"
@@ -965,7 +965,7 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "vw_jsf"
+                                          "Entity": "_Measures"
                                         }
                                       },
                                       "Property": "Overall SLA %"
@@ -996,7 +996,7 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "vw_jsf"
+                                          "Entity": "_Measures"
                                         }
                                       },
                                       "Property": "Overall SLA %"
@@ -1014,7 +1014,7 @@
                                                     "Measure": {
                                                       "Expression": {
                                                         "SourceRef": {
-                                                          "Entity": "vw_jsf"
+                                                          "Entity": "_Measures"
                                                         }
                                                       },
                                                       "Property": "Overall SLA %"
@@ -1043,7 +1043,7 @@
                                                     "Measure": {
                                                       "Expression": {
                                                         "SourceRef": {
-                                                          "Entity": "vw_jsf"
+                                                          "Entity": "_Measures"
                                                         }
                                                       },
                                                       "Property": "Overall SLA %"
@@ -1074,7 +1074,7 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "vw_jsf"
+                                          "Entity": "_Measures"
                                         }
                                       },
                                       "Property": "Overall SLA %"
@@ -1103,7 +1103,7 @@
                                 "Measure": {
                                   "Expression": {
                                     "SourceRef": {
-                                      "Entity": "vw_jsf"
+                                      "Entity": "_Measures"
                                     }
                                   },
                                   "Property": "Overall SLA %"
