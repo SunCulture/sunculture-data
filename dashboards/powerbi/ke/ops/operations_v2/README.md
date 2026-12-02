@@ -83,7 +83,7 @@ Failure tickets start in October 2025 (`Confirmation Window Start` never goes ea
 
 ## Customer data
 
-The report shows customer names and account references, not phone numbers, GPS locations or national IDs. `points[phoneNumber]` and `points[gps]` are not loaded; `points[identification_number]` and `Sundesk Tickets[nationalid]` are hidden and used only to link SunDesk tickets to accounts. The model has no row-level security.
+The report shows customer names and account references, not phone numbers, GPS locations or national IDs. `points[gps]` is not loaded; `points[identification_number]` and `Sundesk Tickets[nationalid]` are hidden and used only to link SunDesk tickets to accounts. `points[phoneNumber]`, `points[employee_phoneNumber]` and `leads_tunda[mobilePhone]` are loaded again (2 Dec 2026) because the published Sales Funnel live-connects to this model and uses them; they are hidden and no Operations page shows them. The model has no row-level security.
 
 ## Formatting
 
@@ -91,7 +91,7 @@ Follows `_templates/BRAND.md` with one exception: the report uses **Segoe UI** (
 
 ## Open questions
 
-- **Do not publish over the current "Operations Dashboard - KE" yet.** The published Sales Funnel live-connects to that model and uses `basic[count_sales_funnel]`, `[count_funnel]`, `[active_sales_funnel]`, 13 `points` columns (incl. `cds_done`, `schedule_status`, `Engineer_Name`), `vw_jsf[customer_preferred_status]` and `leads_tunda`, which v2 does not have. Restore them (brings back customer and staff phone numbers) or repoint the Sales Funnel first. v2 is published to a personal workspace for review.
+- **Published over "Operations Dashboard - KE" on 2 Dec 2026.** The Sales Funnel live-connects to this model. Everything it uses was restored with the original definitions: `basic` (`count_sales_funnel`, `count_funnel`, `active_sales_funnel`), the `points` columns (incl. `cds_done`, `schedule_status`, `Engineer_Name`, `late_engineer_assignment`, `Repo Reason`), `vw_jsf[customer_preferred_status]`, `leads_tunda`, `Home3` and the `dispatch_date` Year / Month hierarchy. Before publishing, all 233 Sales Funnel visuals ran against v2 without errors, and every funnel status count matched the published model (e.g. Dispatch Pending 278, Installation Pending 874). `points[account_type]`, `points[customer_type]` and `points[dispatch_courier_date]` are used by the Sales Funnel but were missing from the original model too. Do not remove these restored fields without checking the Sales Funnel.
 - **Sales Dashboard alignment:** its Sales Overview counts every category except TSR (369 in Nov 2026 vs 339 here). Decide whether it switches to Unit only (`basic[# Sales Units]`).
 - **Date default on open:** Power BI Desktop does not apply the JSF Date slicer's saved 1 Jan 2025 selection when the file opens, so the page opens on all history; click **Reset Filters**. Check the behaviour in the Service after publishing.
 - **Kit assumptions:** RainMaker 2.0 is treated as RM2S (1 panel). Climate Smart Direct kits (about 13,800 units) have no pump in the product name and are counted as 1 panel. Needs confirmation from aftersales.

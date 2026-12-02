@@ -92,3 +92,18 @@ relationship TicketDate_Closed
 	fromColumn: 'Sundesk Tickets'.'Closed Date'
 	toColumn: 'Ticket Date'.Date
 
+relationship 6db65b78-4f95-4264-9f3a-24cde2e390f7
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: points.phoneNumber
+	toColumn: leads_tunda.mobilePhone
+
+relationship baa91bbc-499d-4e89-a6bc-c3f9b0e61a45
+	fromColumn: points.identification_number
+	toColumn: Home3.ID
+
+relationship b49c25f9-cf49-41ee-a591-ff69d55bf92e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: points.dispatch_date
+	toColumn: LocalDateTable_597964f5-c1e2-4a65-98e7-8911ac2c1ea3.Date
+

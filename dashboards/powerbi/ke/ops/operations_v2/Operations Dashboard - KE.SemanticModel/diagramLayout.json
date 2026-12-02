@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 34672.857142857145,
-        "y": 330
+        "x": 34673.141741071428,
+        "y": 330.28570992606029
       },
       "nodes": [
         {
@@ -198,6 +198,46 @@
           "nodeLineageTag": "99de40e4-9439-4d59-820e-c5c2f4e6683d",
           "size": {
             "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "basic",
+          "nodeLineageTag": "56adeb5c-e720-4f37-9e15-82f5228ed045",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "Home3",
+          "nodeLineageTag": "86f7af40-ad74-4710-8bfc-9a7cd22738ca",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "leads_tunda",
+          "nodeLineageTag": "9c129fdb-f00b-4792-99b7-47af1093269f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "Unit Parts",
+          "nodeLineageTag": "87a6244d-af96-4f63-8878-630e403ad62e",
+          "size": {
+            "height": 128,
             "width": 234
           },
           "zIndex": 0

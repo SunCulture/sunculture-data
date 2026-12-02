@@ -5,8 +5,8 @@
     "x": 8,
     "y": 4,
     "z": 9100,
-    "height": 96,
-    "width": 216,
+    "height": 100,
+    "width": 176,
     "tabOrder": 9100
   },
   "visual": {
@@ -42,17 +42,17 @@
       "data": [
         {
           "properties": {
-            "startDate": {
-              "expr": {
-                "Literal": {
-                  "Value": "datetime'2025-01-01T00:00:00'"
-                }
-              }
-            },
             "mode": {
               "expr": {
                 "Literal": {
                   "Value": "'Between'"
+                }
+              }
+            },
+            "startDate": {
+              "expr": {
+                "Literal": {
+                  "Value": "datetime'2025-01-01T00:00:00'"
                 }
               }
             }

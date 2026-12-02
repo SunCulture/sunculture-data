@@ -793,6 +793,10 @@ table _Measures
 			+ INT ( ISFILTERED ( vw_jsf[schedule_type] ) )
 			+ INT ( ISFILTERED ( vw_jsf[engineer_recommendation] ) )
 			+ INT ( ISFILTERED ( points[accountRef] ) )
+			+ INT ( ISFILTERED ( vw_jsf[Jsf Account Type] ) )
+			+ INT ( ISFILTERED ( vw_jsf[Engineer Role] ) )
+			+ INT ( ISFILTERED ( vw_jsf[Install Failure Reason] ) )
+			+ INT ( ISFILTERED ( points[product] ) )
 		formatString: 0
 		displayFolder: Aftersales\0 Slicer Pane
 		lineageTag: 8bf17c6b-1a97-4892-91e6-ce01f36a209f
@@ -897,8 +901,18 @@ table _Measures
 		displayFolder: Overview
 		lineageTag: 5c856c97-cc1e-455f-8684-4e3faefeb2c1
 
-	/// Units sold, not yet dispatched or installed.
-	measure '# Pending Dispatch' = IF ( ISBLANK ( [# Sales] ), BLANK (), [# Sales] - COALESCE ( [# Shipped], 0 ) )
+	/// Units whose funnel status is Dispatch Pending (same rule as the Sales Funnel card), by sale date.
+	measure '# Pending Dispatch' =
+			VAR _dated = ISFILTERED ( vw_jsf[jsf_date] )
+			VAR _from = CALCULATE ( MIN ( vw_jsf[jsf_date] ), ALLSELECTED ( vw_jsf ) )
+			VAR _to = CALCULATE ( MAX ( vw_jsf[jsf_date] ), ALLSELECTED ( vw_jsf ) )
+			RETURN
+			    CALCULATE (
+			        SUM ( points[units] ),
+			        NOT ISBLANK ( points[sale_date] ),
+			        points[funnel_status] = "Dispatch Pending",
+			        FILTER ( ALL ( points[sale_date] ), NOT _dated || ( points[sale_date] >= _from && points[sale_date] < _to + 1 ) )
+			    )
 		formatString: #,0
 		displayFolder: Overview
 		lineageTag: 3e7cf693-dff4-408a-a0f7-15e36e7a62dd
@@ -909,8 +923,18 @@ table _Measures
 		displayFolder: Overview
 		lineageTag: 6168a5c5-a7cd-4a53-9238-ade52dd0517f
 
-	/// Units sold, not yet installed.
-	measure '# Pending Installation' = IF ( ISBLANK ( [# Sales] ), BLANK (), [# Sales] - COALESCE ( [# Installed], 0 ) )
+	/// Units whose funnel status is Installation Pending (same rule as the Sales Funnel card), by sale date.
+	measure '# Pending Installation' =
+			VAR _dated = ISFILTERED ( vw_jsf[jsf_date] )
+			VAR _from = CALCULATE ( MIN ( vw_jsf[jsf_date] ), ALLSELECTED ( vw_jsf ) )
+			VAR _to = CALCULATE ( MAX ( vw_jsf[jsf_date] ), ALLSELECTED ( vw_jsf ) )
+			RETURN
+			    CALCULATE (
+			        SUM ( points[units] ),
+			        NOT ISBLANK ( points[sale_date] ),
+			        points[funnel_status] = "Installation Pending",
+			        FILTER ( ALL ( points[sale_date] ), NOT _dated || ( points[sale_date] >= _from && points[sale_date] < _to + 1 ) )
+			    )
 		formatString: #,0
 		displayFolder: Overview
 		lineageTag: 5b34002c-57c7-48cc-a5ef-46c00816fc0e

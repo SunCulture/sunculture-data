@@ -59,8 +59,8 @@ table points
 
 	/// Customer national ID: hidden join key for linking SunDesk tickets to accounts; not for display.
 	column identification_number
-		isHidden
 		dataType: string
+		isHidden
 		lineageTag: 3f6746c2-f988-4724-ad4d-09b7c6548605
 		summarizeBy: none
 		sourceColumn: identification_number
@@ -428,6 +428,11 @@ table points
 		summarizeBy: none
 		sourceColumn: dispatch_date
 
+		variation Variation
+			isDefault
+			relationship: b49c25f9-cf49-41ee-a591-ff69d55bf92e
+			defaultHierarchy: LocalDateTable_597964f5-c1e2-4a65-98e7-8911ac2c1ea3.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -441,7 +446,6 @@ table points
 		sourceColumn: employee_name
 
 		annotation SummarizationSetBy = Automatic
-
 
 	column productQty
 		dataType: int64
@@ -503,7 +507,6 @@ table points
 		sourceColumn: county
 
 		annotation SummarizationSetBy = Automatic
-
 
 	column region
 		dataType: string
@@ -589,6 +592,173 @@ table points
 
 		annotation SummarizationSetBy = Automatic
 
+	column Engineer_Recommendation
+		dataType: string
+		lineageTag: 5318928a-0f90-4c64-a3ef-bbec0a874499
+		summarizeBy: none
+		sourceColumn: Engineer_Recommendation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outcome_Reason
+		dataType: string
+		lineageTag: 1604d40b-480a-4340-8322-173c5d8c04d7
+		summarizeBy: none
+		sourceColumn: Outcome_Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column Repossession_created_at
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f4214f6a-7fa4-456a-8054-cbbb879ccc10
+		summarizeBy: none
+		sourceColumn: Repossession_created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Paid
+		dataType: double
+		formatString: #,0
+		lineageTag: 833bf8f3-fb67-4258-baea-80eed31b4593
+		summarizeBy: none
+		sourceColumn: Total_Paid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Price
+		dataType: double
+		formatString: #,0
+		lineageTag: 465a21d9-0cac-4cc7-88ec-d63bec1abbc5
+		summarizeBy: none
+		sourceColumn: Total_Price
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sales Funnel report (live connection to this model).
+	column employee_phoneNumber
+		dataType: string
+		isHidden
+		lineageTag: 5c4f7574-a0ba-47ab-a5b1-93391fb2fbc3
+		summarizeBy: none
+		sourceColumn: employee_phoneNumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column jsf_status
+		dataType: string
+		lineageTag: 1bd00561-6829-4826-9295-e8bb5bc80bee
+		summarizeBy: none
+		sourceColumn: jsf_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadId
+		dataType: string
+		lineageTag: 8501fd80-4313-4275-b97f-51e895a43c46
+		summarizeBy: none
+		sourceColumn: leadId
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sales Funnel report (live connection to this model).
+	column phoneNumber
+		dataType: string
+		isHidden
+		lineageTag: 99d96b5f-b03b-4151-bf4b-98b788f2263a
+		summarizeBy: none
+		sourceColumn: phoneNumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column supervisor_name
+		dataType: string
+		lineageTag: 2d9ef367-798a-4672-bab7-76ef85570a6f
+		summarizeBy: none
+		sourceColumn: supervisor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column repossessions_reason
+		dataType: string
+		lineageTag: 5cdee02e-1cf3-44bb-a654-c801e921eab8
+		summarizeBy: none
+		sourceColumn: repossessions_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column cds1_date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 136c6825-9927-4edd-b65f-fc7680c47427
+		summarizeBy: none
+		sourceColumn: cds1_date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Engineer on the account's JSF (Sales Funnel; same rule as the original model).
+	column Engineer_Name = CALCULATE ( MAX ( vw_jsf[jsf_engineer] ), FILTER ( ALL ( vw_jsf ), vw_jsf[jsf_id] = points[job_status_form_id] ) )
+		dataType: string
+		lineageTag: 9d59c20e-be15-4073-a341-de87d747d09a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Repossession reason (Sales Funnel).
+	column 'Repo Reason' = points[repossessions_reason]
+		dataType: string
+		lineageTag: 987c9767-8fb3-40b4-b0ca-04bc9ca31257
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 when a PAYG account has both CDS1 and CDS2 dates (Sales Funnel).
+	column cds_done = IF ( points[accountType] = "payg" && NOT ISBLANK ( points[cds1_date] ) && NOT ISBLANK ( points[cds2_date] ), 1, 0 )
+		dataType: int64
+		formatString: 0
+		lineageTag: 107cec19-38f9-4865-889a-b459b5c05758
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 when the account is waiting for an engineer more than 24 hours after the sale / CDS2 (Sales Funnel; original rule).
+	column late_engineer_assignment =
+			IF (
+			    ( points[accountType] IN { "Cash" } ) || ( points[product] IN { "multi KW Pump", "TV" } )
+			        || ( points[Department_name] IN { "business development" } ) || ( points[customerType] IN { "Through partner" } )
+			        || points[sale_date] < DATE ( 2020, 07, 01 ) || ( points[status] IN { "refunded", "rejected", "on hold" } ),
+			    0,
+			    IF (
+			        points[accountType] = "cash" && ISBLANK ( points[customer_preferred_engineer] ) && DATEDIFF ( points[sale_date], TODAY (), HOUR ) > 24
+			            && NOT ISBLANK ( points[sale_date] ) && ISBLANK ( points[jsf_date] ),
+			        1,
+			        IF (
+			            DATEDIFF ( points[cds2_date], TODAY (), HOUR ) > 24 && NOT ISBLANK ( points[cds_score] ) && NOT ISBLANK ( points[sale_date] )
+			                && ISBLANK ( points[customer_preferred_engineer] ) && ISBLANK ( points[jsf_date] ),
+			            1,
+			            0
+			        )
+			    )
+			)
+		dataType: int64
+		formatString: 0
+		lineageTag: b6bbd94d-b630-44cf-a740-3854f010cfdd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Schedule status of the JSF assigned on the account's assignment date (Sales Funnel; original rule).
+	column schedule_status = CALCULATE ( MAX ( vw_jsf[customer_preferred_status] ), FILTER ( ALL ( vw_jsf ), DATEVALUE ( vw_jsf[assignment_date] ) = DATEVALUE ( points[Assign_date] ) && vw_jsf[account_id] = points[account_id] ) )
+		dataType: string
+		lineageTag: 5fa87434-55ad-41ae-a58a-d365ff8774bb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition points-c744424c-50c1-4000-a740-33934ffc2b9c = m
 		mode: import
 		source =
@@ -605,7 +775,7 @@ table points
 				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Duplicates",{{"gender", "Gender"}, {"sale_date_clickhouse", "sale_date"}, {"category", "Category"}, {"Region", "county"}, {"region 1", "region"}, {"customer_preferred_date", "customer_preferred_date"}, {"customer_preferred_schedule_type", "customer_preferred_schedule_type"}, {"customer_preferred_status", "customer_preferred_status_pp"}, {"engineer_recommendation", "Engineer_Recommendation"}, {"funnel_status", "funnel_status"}, {"jsf_date", "jsf_date"}, {"jsf_engineer", "jsf_engineer"}, {"jsf_status", "jsf_status"}, {"outcome_reason", "Outcome_Reason"}}),
 				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns2",{{"jsf_date", type date}}),
 				    // Only the columns this report uses
-				    #"Kept Columns" = Table.SelectColumns(#"Changed Type1", {"Category", "Department_name", "LeadSource", "RefundDate", "accountRef", "accountType", "account_id", "cds2_date", "companyRegion", "county", "customerType", "customer_name", "customer_preferred_date", "deviceId", "dispatch_date", "downpayment_amount", "employee_id", "employee_name", "funnel_status", "identification_number", "installment_amount", "installment_date", "jsf_date", "jsf_engineer", "payplan_name", "product", "productQty", "region", "sale_date", "status", "total_number_payments", "town", "warranty_expiry_date"}, MissingField.Ignore)
+				    #"Kept Columns" = Table.SelectColumns(#"Changed Type1", {"Category", "Department_name", "LeadSource", "RefundDate", "accountRef", "accountType", "account_id", "cds2_date", "companyRegion", "county", "customerType", "customer_name", "customer_preferred_date", "deviceId", "dispatch_date", "downpayment_amount", "employee_id", "employee_name", "funnel_status", "identification_number", "installment_amount", "installment_date", "jsf_date", "jsf_engineer", "payplan_name", "product", "productQty", "region", "sale_date", "status", "total_number_payments", "town", "warranty_expiry_date", "Engineer_Recommendation", "Outcome_Reason", "Repossession_created_at", "Total_Paid", "Total_Price", "employee_phoneNumber", "jsf_status", "leadId", "phoneNumber", "supervisor_name", "repossessions_reason", "cds1_date", "cds_score"}, MissingField.Ignore)
 				in
 				    #"Kept Columns"
 

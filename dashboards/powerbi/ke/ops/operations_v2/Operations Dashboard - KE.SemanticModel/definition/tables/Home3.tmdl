@@ -1,0 +1,41 @@
+/// Master Data comments for the Sales Funnel report; linked to points on the ID number, as in the original model.
+table Home3
+	lineageTag: 86f7af40-ad74-4710-8bfc-9a7cd22738ca
+
+	column ID
+		dataType: string
+		isHidden
+		lineageTag: 9f763f98-0ad4-4be8-b0ce-e40ffb3a6e50
+		summarizeBy: none
+		sourceColumn: ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comments
+		dataType: string
+		lineageTag: dfde9943-051d-423d-b323-afab5b93ac29
+		summarizeBy: none
+		sourceColumn: Comments
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Home3 = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"bbf3416c-7b08-41df-974a-c5d1a0b06fdb" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="bbf3416c-7b08-41df-974a-c5d1a0b06fdb"]}[Data],
+				    #"Master Data_" = #"bbf3416c-7b08-41df-974a-c5d1a0b06fdb"{[entity="Master Data",version=""]}[Data],
+				    // Only the columns the Sales Funnel report uses
+				    #"Kept Columns" = Table.SelectColumns(#"Master Data_", {"ID", "Comments"})
+				in
+				    #"Kept Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

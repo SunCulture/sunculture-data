@@ -12,7 +12,19 @@ cultureInfo en-US
 			          "ConceptualProperty": "Jsf Account Type"
 			        }
 			      },
-			      "State": "Generated"
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Account Type": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    },
 			    "vw_jsf.jsf_date": {
 			      "Definition": {
@@ -271,7 +283,19 @@ cultureInfo en-US
 			          "ConceptualProperty": "Engineer Role"
 			        }
 			      },
-			      "State": "Generated"
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Employee Role": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    },
 			    "vw_jsf.install_failure_reason": {
 			      "Definition": {
@@ -602,19 +626,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "phoneNumber"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Phone Number": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "points.accounttype": {
 			      "Definition": {

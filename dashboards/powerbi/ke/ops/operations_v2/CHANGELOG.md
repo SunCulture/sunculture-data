@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-02
+
+Published over the live "Operations Dashboard - KE"; the Sales Funnel now reads this model.
+
+- **Added** the fields the Sales Funnel uses, with the original definitions: table `basic` (`count_sales_funnel`, `count_funnel`, `active_sales_funnel`), tables `leads_tunda` and `Home3`, 16 `points` columns from the dataflow, calculated columns `Engineer_Name`, `Repo Reason`, `cds_done`, `late_engineer_assignment`, `schedule_status`, `vw_jsf[customer_preferred_status]`, and the Year / Month hierarchy on `points[dispatch_date]`. Brings back customer and staff phone numbers (hidden, not on any Operations page).
+- **Changed** *ALL JSFs* Tables 1–2: *Pending dispatch* and *Pending installation* count units by Sales Funnel status (Dispatch Pending / Installation Pending) instead of Total − Shipped and Total − Installed, so they match the Sales Funnel cards (with the Date filter cleared).
+- **Added** *ALL JSFs* filters from the original page: Account Type, Employee Role, Outcome Reason, Product; included in Reset / Hide and the active-filter count.
+- **Changed** *ALL JSFs* slicer pane: two rows across the full page width (108 px), so the score cards stay visible while filtering.
+- **Changed** seven pages hidden as tabs in view mode (reached from the sidebar); *Cash Release Reconciliation* page background.
+
 ## 2026-11-15
 
 PR #16 review fixes.

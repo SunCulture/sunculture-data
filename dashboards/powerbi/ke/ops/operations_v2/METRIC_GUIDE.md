@@ -73,9 +73,9 @@ These three tables follow units from **sale** to **dispatch** to **installation*
 |---|---|---|
 | **Total / Total sales** | Units sold that month | Units on Unit-category accounts with a sale date, not Refunded or Rejected. |
 | **Shipped / Dispatches** | Units that have left the warehouse | Sold units that have a dispatch date **or** whose account already has an Installed JSF. An installed unit must have been shipped, even if nobody recorded the dispatch date. |
-| **Pending dispatch** | Units sold but not yet shipped | Total − Shipped. |
+| **Pending dispatch** | Units waiting to be dispatched | Units whose Sales Funnel status is **Dispatch Pending** (`points[funnel_status]`), with a sale date. Same number as the Sales Funnel card. |
 | **Installed / Installations** | Units installed | Sold units whose account has a completed Kenya installation JSF marked Installed. |
-| **Pending installation** | Units sold but not yet installed | Total − Installed. |
+| **Pending installation** | Units waiting to be installed | Units whose Sales Funnel status is **Installation Pending**, with a sale date. Same number as the Sales Funnel card. |
 | **Pending Installation After Dispatch** | Units shipped but not yet installed | Shipped − Installed. |
 | **% dispatched vs sales** | | Shipped ÷ Total. |
 | **% installed vs dispatch** | | Installed ÷ Shipped. |
@@ -87,7 +87,8 @@ Good to know:
 
 - **Checked against the Sales Funnel on 13 Nov 2026:** 31 units sold on 12 Nov, 339 in November to date and 26,896 since 1 Jan 2025, the same in both. The Sales Dashboard's Sales Overview counts every category except TSR, so it shows more (369 in November).
 - **Checked against ClickHouse on 12 Nov 2026** (before the Unit-only rule): for all sales from Jan 2025, all regions and products, the model and ClickHouse agreed exactly (37,020 sold, 30,966 shipped).
-- **Distributor bulk orders inflate Pending dispatch.** About 2,960 of the 4,715 pending units are five distributor orders with no dispatch date in AMT (March 2025 and June 2026). This is why those two months stand out.
+- **Pending dispatch and Pending installation match the Sales Funnel cards** when the Date filter is cleared (2 Dec 2026: 278 and 874 in both the published model and the Sales Funnel). With the default Date filter (from 1 Jan 2025) they are lower, because older sales drop out. They follow the funnel status, so Total − Shipped and Total − Installed no longer add up to them.
+- **Distributor bulk orders inflate Shipped vs Total (before 2 Dec 2026 they inflated Pending dispatch).** About 2,960 of the 4,715 pending units are five distributor orders with no dispatch date in AMT (March 2025 and June 2026). This is why those two months stand out.
 - **Installation is checked per account, not per unit.** If one unit on an account is installed, every unit on that account counts as installed.
 - **Refunded and Rejected sales are removed**, so they never show as pending.
 

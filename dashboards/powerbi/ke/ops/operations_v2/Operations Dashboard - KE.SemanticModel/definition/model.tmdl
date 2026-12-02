@@ -10,7 +10,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["points","status_change","engineers","vw_jsf","vw_employees","Sundesk Tickets","Last Refresh"]
+annotation PBI_QueryOrder = ["points","status_change","engineers","vw_jsf","vw_employees","Sundesk Tickets","Last Refresh","leads_tunda","Home3"]
 
 annotation PBI_ProTooling = ["DaxQueryView_Desktop","MCP-PBIModeling","DevMode"]
 
@@ -32,6 +32,10 @@ ref table 'Fail Age Bands'
 ref table 'Ticket Date'
 ref table 'Last Refresh'
 ref table 'Unit Parts'
+ref table basic
+ref table leads_tunda
+ref table Home3
+ref table LocalDateTable_597964f5-c1e2-4a65-98e7-8911ac2c1ea3
 
 ref cultureInfo en-US
 

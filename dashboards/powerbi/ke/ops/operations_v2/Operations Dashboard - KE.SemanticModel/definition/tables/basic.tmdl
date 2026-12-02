@@ -1,0 +1,49 @@
+/// Sales Funnel measures (the Sales Funnel report connects live to this model). Definitions as in the original model.
+table basic
+	lineageTag: 56adeb5c-e720-4f37-9e15-82f5228ed045
+
+	/// Units on accounts with a sale date (respects the visual's filters, e.g. funnel_status).
+	measure count_sales_funnel =
+			IF (
+			    ISBLANK ( CALCULATE ( SUM ( points[units] ), FILTER ( ALLSELECTED ( points ), NOT ( ISBLANK ( points[sale_date] ) ) ) ) ),
+			    0,
+			    CALCULATE ( SUM ( points[units] ), FILTER ( ALLSELECTED ( points ), NOT ( ISBLANK ( points[sale_date] ) ) ) )
+			)
+		formatString: #,0
+		lineageTag: b4c71496-1c10-4f7c-9c10-0e1db11e90d6
+
+	/// Units in the current filter context; 0 instead of blank.
+	measure count_funnel = IF ( ISBLANK ( CALCULATE ( SUM ( points[units] ) ) ), 0, CALCULATE ( SUM ( points[units] ) ) )
+		formatString: #,0
+		lineageTag: c8dbd221-1887-4ce4-a07c-782a6e8a85cc
+
+	/// Active units of the main products: Cash accounts with a JSF date plus PAYG accounts with an instalment date.
+	measure active_sales_funnel =
+			VAR _products = { "Rainmaker", "Drip", "Mist Kit", "SP-300", "RainMaker 2.0", "Multi KW Pump", "AC Pump", "RainMaker 2 + TV", "RainMaker 2C kubwa", "TV", "Climate Smart Direct", "Direct Drip", "RM2 + Direct Drip", "RainMaker 2 + Direct Drip + TV", "CS + TV" }
+			VAR csh =
+			    CALCULATE ( [count_sales_funnel], FILTER ( ALLSELECTED ( points ), points[product] IN _products && NOT ( points[status] = "Refunded" || points[status] = "Rejected" ) && points[accountType] IN { "Cash" } && NOT ISBLANK ( points[jsf_date] ) && NOT ISBLANK ( points[sale_date] ) ) )
+			VAR payg =
+			    CALCULATE ( [count_sales_funnel], FILTER ( ALLSELECTED ( points ), points[product] IN _products && NOT ( points[status] = "Refunded" || points[status] = "Rejected" ) && points[accountType] IN { "PAYG" } && NOT ISBLANK ( points[installment_date] ) && NOT ISBLANK ( points[sale_date] ) ) )
+			RETURN
+			    csh + payg
+		formatString: #,0
+		lineageTag: d4c34472-eeb0-4d87-93f0-d06616f83916
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ede8a86c-f0d9-40d9-bca5-976e26369d72
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition basic = calculated
+		mode: import
+		source = ROW ( "Value", 0 )
+
+	annotation PBI_Id = 1e172bed4a9a4e9c8feb5e4ffa53caf4
+

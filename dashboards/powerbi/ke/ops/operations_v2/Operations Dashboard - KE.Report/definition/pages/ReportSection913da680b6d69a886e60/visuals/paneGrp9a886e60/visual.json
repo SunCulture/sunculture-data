@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "paneGrp9a886e60",
   "position": {
-    "x": 224,
+    "x": 216,
     "y": 0,
     "z": 9000,
-    "height": 104,
-    "width": 1032,
+    "height": 108,
+    "width": 1056,
     "tabOrder": 9000
   },
   "visualGroup": {

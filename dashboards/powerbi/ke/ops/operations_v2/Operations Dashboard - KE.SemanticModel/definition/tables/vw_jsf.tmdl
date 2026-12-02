@@ -463,6 +463,15 @@ table vw_jsf
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Used by points[schedule_status] (Sales Funnel).
+	column customer_preferred_status
+		dataType: string
+		lineageTag: 7451893b-61db-4fa0-b93c-cd2aebf79d85
+		summarizeBy: none
+		sourceColumn: customer_preferred_status
+
+		annotation SummarizationSetBy = Automatic
+
 	partition vw_jsf = m
 		mode: import
 		source =
@@ -476,7 +485,7 @@ table vw_jsf
 				    #"Changed Type2" = Table.TransformColumnTypes(#"Removed Duplicates",{{"created_at", type date}, {"transport_costs", Int64.Type}, {"costings", Int64.Type}, {"casual_pay", Int64.Type}, {"accommodation_cost", Int64.Type}, {"meal_costings", Int64.Type}, {"account_id", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type2",{{"jsf_engineer", "jsf_engineer2"}}),
 				    // Only the columns this report uses
-				    #"Kept Columns" = Table.SelectColumns(#"Renamed Columns", {"accommodation_cost", "account_id", "assignment_date", "casual_pay", "comment", "costings", "customer_preferred_schedule_type", "engineer_id", "engineer_recommendation", "installation_id", "jsf_completed_date", "jsf_date", "jsf_engineer2", "jsf_id", "jsf_status", "jsf_type", "meal_costings", "outcome_reason", "rm_2_device_id", "ticket_number", "transport_costs"}, MissingField.Ignore)
+				    #"Kept Columns" = Table.SelectColumns(#"Renamed Columns", {"accommodation_cost", "account_id", "assignment_date", "casual_pay", "comment", "costings", "customer_preferred_schedule_type", "engineer_id", "engineer_recommendation", "installation_id", "jsf_completed_date", "jsf_date", "jsf_engineer2", "jsf_id", "jsf_status", "jsf_type", "meal_costings", "outcome_reason", "rm_2_device_id", "ticket_number", "transport_costs", "customer_preferred_status"}, MissingField.Ignore)
 				in
 				    #"Kept Columns"
 

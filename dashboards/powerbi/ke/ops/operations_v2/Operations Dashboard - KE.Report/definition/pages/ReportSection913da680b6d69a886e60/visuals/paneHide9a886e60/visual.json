@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "paneHide9a886e60",
   "position": {
-    "x": 904,
-    "y": 54,
+    "x": 942,
+    "y": 56,
     "z": 9201,
-    "height": 46,
-    "width": 120,
+    "height": 48,
+    "width": 106,
     "tabOrder": 9201
   },
   "visual": {

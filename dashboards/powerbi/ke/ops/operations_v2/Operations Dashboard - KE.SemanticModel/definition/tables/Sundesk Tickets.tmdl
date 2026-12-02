@@ -61,8 +61,8 @@ table 'Sundesk Tickets'
 
 	/// Customer national ID from SunDesk: hidden join key to points[identification_number]; not for display.
 	column nationalid
-		isHidden
 		dataType: string
+		isHidden
 		lineageTag: fc87f5d2-9cc2-4601-9c89-3b9d632ee31d
 		summarizeBy: none
 		sourceColumn: nationalid
