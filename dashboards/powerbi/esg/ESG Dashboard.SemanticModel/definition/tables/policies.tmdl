@@ -39,28 +39,23 @@ table policies
 				    Workspaces = Source{[Id="Workspaces"]}[Data],
 				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
 				    #"ad0b1dd8-fab7-4e5e-8bd5-a380f89cf63d" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="ad0b1dd8-fab7-4e5e-8bd5-a380f89cf63d"]}[Data],
-				    policies_ = #"ad0b1dd8-fab7-4e5e-8bd5-a380f89cf63d"{[entity="policies",version=""]}[Data],
-				    // Only the columns needed to place each person's cover
-				    #"Kept Columns" = Table.SelectColumns ( policies_, {"idNumber", "productId", "status", "createdAt", "dateActivated"} ),
+				    mart_insurance_ = #"ad0b1dd8-fab7-4e5e-8bd5-a380f89cf63d"{[entity="mart_insurance",version=""]}[Data],
+				    // Only the columns needed to place each person's cover (mart_insurance: one row per policy, latest version)
+				    #"Kept Columns" = Table.SelectColumns ( mart_insurance_, {"customerIdNumber", "productName", "policyStatus", "policyCreatedAt", "dateActivated"} ),
 				    // The dashboard only counts ACTIVE cover
-				    #"Active Only" = Table.SelectRows ( #"Kept Columns", each [status] <> null and Text.Upper ( Text.Trim ( [status] ) ) = "ACTIVE" ),
-				    // Cover type from the product name (was a DAX column worked out row by row)
-				    // Read products from the same dataflow here (referencing the products query trips the Formula.Firewall)
-				    ProductNames = Table.Buffer ( Table.TransformColumns ( Table.SelectColumns ( #"ad0b1dd8-fab7-4e5e-8bd5-a380f89cf63d"{[entity="products",version=""]}[Data], {"id", "name"} ), {{"id", each if _ = null then null else Text.Trim ( Text.From ( _ ) ), type nullable text}} ) ),
-				    #"With Key" = Table.AddColumn ( #"Active Only", "pid", each if [productId] = null then null else Text.Trim ( Text.From ( [productId] ) ), type nullable text ),
-				    #"With Product" = Table.NestedJoin ( #"With Key", {"pid"}, ProductNames, {"id"}, "p", JoinKind.LeftOuter ),
-				    #"With Name" = Table.ExpandTableColumn ( #"With Product", "p", {"name"}, {"productName"} ),
-				    #"With Cover" = Table.AddColumn ( #"With Name", "Cover Type", each
+				    #"Active Only" = Table.SelectRows ( #"Kept Columns", each [policyStatus] <> null and Text.Upper ( Text.Trim ( [policyStatus] ) ) = "ACTIVE" ),
+				    // Cover type from the product name
+				    #"With Cover" = Table.AddColumn ( #"Active Only", "Cover Type", each
 				        if [productName] = null then "Unmatched"
 				        else if Text.Contains ( [productName], "Family Care", Comparer.OrdinalIgnoreCase ) then "Hospicash"
 				        else if Text.Contains ( [productName], "Credit Linked", Comparer.OrdinalIgnoreCase ) then "Life"
 				        else if Text.Contains ( [productName], "Gadget", Comparer.OrdinalIgnoreCase ) then "Device"
 				        else if Text.Contains ( [productName], "Climate", Comparer.OrdinalIgnoreCase ) then "Climate"
 				        else "Other", type text ),
-				    #"With Start" = Table.AddColumn ( #"With Cover", "start", each if [dateActivated] <> null then [dateActivated] else [createdAt] ),
+				    #"With Start" = Table.AddColumn ( #"With Cover", "start", each if [dateActivated] <> null then [dateActivated] else [policyCreatedAt] ),
+				    #"Renamed Id" = Table.RenameColumns ( #"With Start", {{"customerIdNumber", "idNumber"}} ),
 				    // One row per person and cover type, dated from the first start (renewals and repeat products collapse)
-				    #"One Row per Person and Cover" = Table.Group ( #"With Start", {"idNumber", "Cover Type"}, {{"Policy Date", each List.Min ( [start] )}} ),
-				    // Same conversion as before (the dates can arrive as text): first to date-time, then to date
+				    #"One Row per Person and Cover" = Table.Group ( #"Renamed Id", {"idNumber", "Cover Type"}, {{"Policy Date", each List.Min ( [start] )}} ),
 				    #"As DateTime" = Table.TransformColumnTypes ( #"One Row per Person and Cover", {{"idNumber", type text}, {"Cover Type", type text}, {"Policy Date", type datetime}} ),
 				    #"Typed" = Table.TransformColumnTypes ( #"As DateTime", {{"Policy Date", type date}} )
 				in

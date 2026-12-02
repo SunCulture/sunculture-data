@@ -8,7 +8,7 @@ SunCulture's KPIs against the UN Sustainable Development Goals: one table with a
 | Built from | the *SDG Summary* page of `SDG Dashboard.pbix` |
 | Owner | Austin (BI) |
 | Audience | ESG team, management, impact reporting |
-| Data sources | Power BI dataflows in workspace `6b82f3d7…`: `accounts_mv`, `mart_cds_responses`, `vw_employees`, `device_daily_usage`, and `customers`, `policies`, `products` (SunCulture Protect) |
+| Data sources | Power BI dataflows in workspace `6b82f3d7…`: `accounts_mv`, `mart_cds_responses`, `vw_employees`, `device_daily_usage`, and `mart_insurance` (Climate Insurance dataflow, one row per policy, latest version) for `customers` and `policies` |
 | Refresh | TBC |
 | Workspace | not published |
 
@@ -43,9 +43,8 @@ Each cell is the KPI's value at 31 December of that year (today for the current 
 | `mart_cds_responses` | One row per CDS (customer data survey) response | 7 of 100+ columns loaded. Credit history, diesel use, other income, hours spent irrigating; joined to accounts on `leadId` inside measures |
 | `vw_employees` | One row per employee | Workforce, gender, age, supervisors; `'Joined Date'` → `Calendar` |
 | `device_daily_usage` | One row per device per day | IoT pumping; feeds `IoT Usage` and `IoT Connection` |
-| `customers` | One row per SunCulture Protect customer | `'Enrolment Date'` → `Calendar` |
-| `policies` | One row per person per cover type | Three columns: `idNumber`, `Cover Type`, `Policy Date`. **Active policies only**; cover type (Climate / Device / Hospicash / Life / Other / Unmatched) worked out in Power Query from the product name; renewals and repeat products collapsed to the first start date. Refresh still downloads the whole dataflow table (~1.3 GB, ~2.8M rows) because dataflow tables don't fold; see open questions |
-| `products` | One row per insurance product | `id` comes through the dataflow as text (cast with `toString` in the ClickHouse query) |
+| `customers` | One row per insurance customer and ID number | From `mart_insurance`; four columns (ID number, status, created date); no names, phone numbers or dates of birth. `'Enrolment Date'` → `Calendar` |
+| `policies` | One row per person per cover type | Three columns: `idNumber`, `Cover Type`, `Policy Date`, from `mart_insurance`. **ACTIVE policies only**; cover type (Climate / Device / Hospicash / Life / Other / Unmatched) worked out in Power Query from the product name; renewals and repeat products collapsed to the first start date (activation date, else created date) |
 | `SDG Summary` | One row per KPI (57) | Calculated table: SDG, KPI, key, unit, basis, pending note, UN colour |
 | `SDG Years` | One row per year | Field parameter for the year columns |
 | `Calendar`, `Country`, `Product Watts` | Lookups | `Product Watts` holds the pump wattage per product for kW and MWh |
@@ -77,12 +76,11 @@ Each cell is the KPI's value at 31 December of that year (today for the current 
 
 ## Open questions
 
-- **`policies` refresh downloads ~1.3 GB.** Fix upstream: a dataflow / ClickHouse table from `soil_testing.policies` grouped to idNumber + cover type + first start date (a few MB). `customers` (117 MB, 3 columns used) likewise.
 - **Waiting survey rows** (income saved from fuel, water withdrawn, water purification, climate training, tCO₂ by pumps sold / active / lifetime, petrol avoided, diesel MJ) become live once survey responses are loaded.
 - **Pending non-survey rows:** full-time vs part-time staff, written contracts and social protection (P&C), waste diversion, Scope 1–3 and climate finance (MRV), carbon credits (registry).
 - **Productive-use exclusions:** confirm `TSR` (2,939 accounts, 32 installed) is not a productive-use product.
 - **Indirect jobs** assume 1 job per sale.
 - **Guide vs dashboard:** the guide still has an SDG 4 section (removed here), a single insurance KPI (split here), and hours saved under SDG 5 (moved to SDG 8).
-- **Device insurance** is 4 people (0.0%).
+- **Device insurance** is 9 people (0.0%).
 - **`device_daily_usage` is stale** upstream (latest data 15 October 2026); connectivity, utilisation and MWh lag until the dataflow is fixed.
 - Unused measures `Data Refreshed` and `SDG Summary Note` (their visuals were removed).

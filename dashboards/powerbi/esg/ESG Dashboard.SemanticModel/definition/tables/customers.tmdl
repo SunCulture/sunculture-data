@@ -42,11 +42,17 @@ table customers
 				    Workspaces = Source{[Id="Workspaces"]}[Data],
 				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
 				    #"ad0b1dd8-fab7-4e5e-8bd5-a380f89cf63d" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="ad0b1dd8-fab7-4e5e-8bd5-a380f89cf63d"]}[Data],
-				    customers_ = #"ad0b1dd8-fab7-4e5e-8bd5-a380f89cf63d"{[entity="customers",version=""]}[Data],
-				    // Only the columns the ESG dashboard uses (the full view is 100+ columns, incl. photos and personal data)
-				    #"Kept Columns" = Table.SelectColumns ( customers_, {"createdAt", "idNumber", "status"}, MissingField.Ignore )
+				    mart_insurance_ = #"ad0b1dd8-fab7-4e5e-8bd5-a380f89cf63d"{[entity="mart_insurance",version=""]}[Data],
+				    // Insurance customers from mart_insurance (one row per policy): one row per customer and ID number.
+				    // Only the columns the ESG dashboard uses (the mart also holds names, phone numbers and dates of birth)
+				    #"Kept Columns" = Table.SelectColumns ( mart_insurance_, {"customerId", "customerIdNumber", "customerStatus", "customerCreatedAt"} ),
+				    #"With Customer" = Table.SelectRows ( #"Kept Columns", each [customerId] <> null ),
+				    #"One Row per Customer" = Table.Distinct ( #"With Customer", {"customerId", "customerIdNumber"} ),
+				    #"Removed Customer Id" = Table.RemoveColumns ( #"One Row per Customer", {"customerId"} ),
+				    #"Renamed Columns" = Table.RenameColumns ( #"Removed Customer Id", {{"customerIdNumber", "idNumber"}, {"customerStatus", "status"}, {"customerCreatedAt", "createdAt"}} ),
+				    #"Changed Type" = Table.TransformColumnTypes ( #"Renamed Columns", {{"idNumber", type text}, {"status", type text}, {"createdAt", type datetime}} )
 				in
-				    #"Kept Columns"
+				    #"Changed Type"
 
 	annotation PBI_ResultType = Table
 

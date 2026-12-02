@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-02
+
+- **Changed** `customers` and `policies` read from `mart_insurance` in the Climate Insurance dataflow, which now holds only `mart_insurance` and `mart_insurance_claims` (shared with SunCulture Protect). The mart keeps the latest version of each policy and customer; the old dataflow tables held every saved version, so the same person could be counted more than once.
+- **Removed** `products` (not in the dataflow any more; cover type comes from the product name in `mart_insurance`).
+- **Checked** after refresh on 2 Dec 2026 (2026 column): Hospicash 12,213, Life 10,994, climate insurance 16.6%, device insurance 9 people (0.0%); latest policy date 1 Dec 2026; no Other / Unmatched cover types. All 55 KPI rows load.
+
 ## 2026-11-12
 
 - **Changed** model size: `accounts_mv`, `mart_cds_responses`, `customers`, `products` and `vw_employees` load only the columns the measures use (in memory ~507 MB before; `accounts_mv` was 274 MB with photos, contracts, names and phone numbers). Removes customer and staff personal data from the model.
