@@ -1,0 +1,151 @@
+table refunds
+	lineageTag: b48b19a0-917c-4515-b0d7-3d9fe956831c
+
+	column accountId
+		dataType: string
+		lineageTag: f7ff6c70-b30f-43b4-b978-f13288c92991
+		summarizeBy: none
+		sourceColumn: accountId
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column note
+		dataType: string
+		lineageTag: 7a795fa1-dcc9-4c36-b04e-741fdf95ee8f
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = Automatic
+
+	column refundAmount
+		dataType: double
+		lineageTag: ec0ee442-b447-452d-876d-979ff78ecccc
+		summarizeBy: sum
+		sourceColumn: refundAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column refundDate
+		dataType: string
+		lineageTag: 64530091-7e24-483e-ab22-b76154be8ed8
+		summarizeBy: none
+		sourceColumn: refundDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column refundCategoryId
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d1ed8e6-a85b-4a3a-a5a9-602e2c5674ce
+		summarizeBy: count
+		sourceColumn: refundCategoryId
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_type
+		dataType: string
+		lineageTag: 68094e0f-c629-4227-8b0b-ecb769f685cf
+		summarizeBy: none
+		sourceColumn: refund_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: db0f75e4-e165-4402-822b-a22426677970
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column paymentId
+		dataType: string
+		lineageTag: 922107bb-85b8-4b86-9a4d-b47991da6ad4
+		summarizeBy: none
+		sourceColumn: paymentId
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_region = LOOKUPVALUE(points[companyRegion],points[account_id],refunds[accountId])
+		lineageTag: 173fa5ba-d36a-41fa-a3a4-4f1f84b39b6c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_month_refund_date = EOMONTH(refunds[refundDate],0)
+		formatString: General Date
+		lineageTag: 5ba0ad77-b0af-4a05-8871-d9df8d8d1004
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_date = ```
+			DATEVALUE(CALCULATE(MAX(points[fullDepositDate]),FILTER(ALL(points),points[customerId]=refunds[customer_id])))
+			
+			```
+		formatString: General Date
+		lineageTag: 92083b70-8d4c-4d1e-af70-3135f60de1db
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: e9545187-6252-4dc0-8759-6ed7d96d51ac
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_refund_sale_date =
+			
+			IF(
+			    ISBLANK(refunds[sale_date]),
+			    LOOKUPVALUE(
+			        vw_refunds[sale_date],
+			        vw_refunds[customer_id], refunds[customer_id] + 0,
+			        BLANK()
+			    ),
+			    BLANK()
+			)
+		formatString: Long Date
+		lineageTag: b418a2bc-1ba5-4f73-b20c-d96882e63a79
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column units = CALCULATE(SUM(points[units]),FILTER(ALL(points),points[customerId]=refunds[customer_id]))
+		formatString: 0
+		lineageTag: 948f90e3-8386-45f9-97fb-e37736d0c017
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition refunds = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"7a38e444-c659-4a00-be91-c8f75ef2bdb0" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="7a38e444-c659-4a00-be91-c8f75ef2bdb0"]}[Data],
+				    refunds_ = #"7a38e444-c659-4a00-be91-c8f75ef2bdb0"{[entity="refunds",version=""]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(refunds_,{"accountId","customer_id",
+				 "note", "refundAmount", "refundDate", "refundCategoryId", "refund_type", "status", "paymentId"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

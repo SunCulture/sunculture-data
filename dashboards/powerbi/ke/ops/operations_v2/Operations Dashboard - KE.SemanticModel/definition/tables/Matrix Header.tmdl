@@ -1,0 +1,73 @@
+table 'Matrix Header'
+	lineageTag: 7cc764dc-a74f-4e94-851a-7570ec39f76c
+
+	column Header
+		lineageTag: c7cef74a-a4be-4df1-b9fb-b802d0225918
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Header]
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		lineageTag: 2aa36913-279d-427b-ade6-85e1e085429d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		formatString: 0
+		lineageTag: b06c1a18-c911-48e9-8e3e-e8590132c30f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthIndex
+		formatString: 0
+		lineageTag: 4bd07166-b9ec-4c49-952b-50913919ff63
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MonthIndex]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Matrix Header' = calculated
+		mode: import
+		source =
+				
+				VAR Fixed =
+				    DATATABLE(
+				        "Header", STRING,
+				        "Type", STRING,
+				        "Sort", INTEGER,
+				        "MonthIndex", INTEGER,
+				        {
+				            {"Annual","Annual",1,BLANK()},
+				            {"YTD","YTD",2,BLANK()},
+				            {"Quarterly","Quarterly",3,BLANK()}
+				        }
+				    )
+				
+				VAR Months =
+				    SELECTCOLUMNS(
+				        SUMMARIZE(
+				            'calendar',
+				            'calendar'[MonthIndex],
+				            'calendar'[MonthCode]
+				        ),
+				        "Header", 'calendar'[MonthCode],
+				        "Type", "Month",
+				        "Sort", 'calendar'[MonthIndex] + 100,
+				        "MonthIndex", 'calendar'[MonthIndex]
+				    )
+				
+				RETURN
+				UNION(Fixed,Months)
+
+	annotation PBI_Id = cabf00369f4f4e0090c926206b37ceb4
+

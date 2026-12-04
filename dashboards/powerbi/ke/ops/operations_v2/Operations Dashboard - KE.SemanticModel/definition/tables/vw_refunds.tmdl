@@ -1,0 +1,84 @@
+table vw_refunds
+	lineageTag: fd9b9526-3079-41c3-bf9f-f35b42714429
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 24e75fb1-3dcc-4f80-bca9-8d4f5d2e9cc6
+		summarizeBy: sum
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column accountId
+		dataType: int64
+		formatString: 0
+		lineageTag: 91eae6d4-38b3-45e4-a22d-22cde36ccef9
+		summarizeBy: count
+		sourceColumn: accountId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'r.id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 635f41ca-a6ce-4c19-aba2-8228bf02b2ff
+		summarizeBy: sum
+		sourceColumn: r.id
+
+		annotation SummarizationSetBy = Automatic
+
+	column refundAmount
+		dataType: double
+		lineageTag: f2daf826-f60a-4db6-b8ed-0ecd6ec52018
+		summarizeBy: sum
+		sourceColumn: refundAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column refundDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8bfa1a5d-63d1-4183-8509-87d02961026c
+		summarizeBy: none
+		sourceColumn: refundDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sale_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 187325a5-d356-46a6-b41c-f1db0a6c4d32
+		summarizeBy: none
+		sourceColumn: sale_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_for_refund
+		dataType: string
+		lineageTag: df9e7bbf-c7b8-4c6b-bddb-e1e24863743b
+		summarizeBy: none
+		sourceColumn: reason_for_refund
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_refunds = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"5b7f9a77-877f-4989-925d-838cb7b8dcb6" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="5b7f9a77-877f-4989-925d-838cb7b8dcb6"]}[Data],
+				    vw_refunds_ = #"5b7f9a77-877f-4989-925d-838cb7b8dcb6"{[entity="vw_refunds",version=""]}[Data]
+				in
+				    vw_refunds_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
