@@ -1,0 +1,8 @@
+{
+  "mature_customers": 385,
+  "events": 163,
+  "with_usable_crb": 103,
+  "latest_report_after_onboarding": 7,
+  "report_selection": "Latest usable customer-linked CRB report, regardless of report date",
+  "mart_generated_at": "2026-12-11 08:15:14"
+}

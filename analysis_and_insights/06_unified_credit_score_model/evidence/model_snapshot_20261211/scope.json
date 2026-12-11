@@ -1,0 +1,66 @@
+{
+  "accounts": 917,
+  "customers": 820,
+  "latest_created_at": "2026-12-11 06:06:54",
+  "mart_latest_refreshed_at": "2026-12-11 08:15:39",
+  "status_counts": {
+    "Complete": 466,
+    "Current": 203,
+    "Arrears": 133,
+    "Pending Repossession": 79,
+    "Advance": 21,
+    "No Deposit": 11,
+    "Full Deposit": 2,
+    "Complete - Over Paid": 1,
+    "Refunded": 1
+  },
+  "score_or_credit_marts": [
+    "credit_history",
+    "mart_credit_history",
+    "mart_credit_schedule",
+    "vw_agent_performance_scorecard",
+    "vw_credit_assessments",
+    "vw_credit_kpis",
+    "vw_credit_portfolio_kpis",
+    "vw_credit_schedule"
+  ],
+  "credit_assessment_view_columns": [
+    {
+      "name": "assessment_id",
+      "type": "String"
+    },
+    {
+      "name": "customer_id",
+      "type": "String"
+    },
+    {
+      "name": "risk_score",
+      "type": "Decimal(5, 4)"
+    },
+    {
+      "name": "risk_level",
+      "type": "String"
+    },
+    {
+      "name": "model_version",
+      "type": "String"
+    },
+    {
+      "name": "created_at",
+      "type": "DateTime64(3)"
+    },
+    {
+      "name": "updated_at",
+      "type": "DateTime64(3)"
+    },
+    {
+      "name": "snapshot_month",
+      "type": "Nullable(String)"
+    },
+    {
+      "name": "sync_at",
+      "type": "DateTime64(3)"
+    }
+  ],
+  "query_id": "6cd9c16e-cb95-4124-ba62-53001986eb35"
+}

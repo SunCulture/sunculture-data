@@ -1,0 +1,10 @@
+{
+  "first_kb_customers": 820,
+  "mature_contract_par60": 385,
+  "events": 163,
+  "paired_saved_score": 74,
+  "paired_events": 25,
+  "paired_incumbent_auc": 0.7248979591836735,
+  "maturity_asof": "2026-12-10 complete day",
+  "definition": "Any active positive instalment underpaid 60 days after its due date; final due + 60 days completed"
+}

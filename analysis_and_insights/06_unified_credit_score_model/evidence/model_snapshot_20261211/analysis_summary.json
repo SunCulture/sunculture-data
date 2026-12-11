@@ -1,0 +1,289 @@
+{
+  "scope": {
+    "raw_mart_accounts": 917,
+    "excluded_account_id": 164979,
+    "accounts": 916,
+    "customers": 820,
+    "before_may": 556,
+    "from_may": 360,
+    "first_kb_customers": 820,
+    "repeat_kb_accounts": 96,
+    "without_positive_schedule": 1,
+    "without_schedule_ids": [
+      202662
+    ],
+    "active_positive_schedule_accounts": 915,
+    "status_by_cohort": {
+      "Before May": {
+        "Advance": 0,
+        "Arrears": 57,
+        "Complete": 422,
+        "Complete - Over Paid": 1,
+        "Current": 0,
+        "Full Deposit": 0,
+        "No Deposit": 0,
+        "Pending Repossession": 76,
+        "Refunded": 0
+      },
+      "From May": {
+        "Advance": 21,
+        "Arrears": 76,
+        "Complete": 44,
+        "Complete - Over Paid": 0,
+        "Current": 203,
+        "Full Deposit": 2,
+        "No Deposit": 10,
+        "Pending Repossession": 3,
+        "Refunded": 1
+      }
+    },
+    "portfolio_group_by_cohort": {
+      "Before May": {
+        "ACTIVE": 57,
+        "INACTIVE": 499,
+        "UNASSIGNED": 0
+      },
+      "From May": {
+        "ACTIVE": 300,
+        "INACTIVE": 48,
+        "UNASSIGNED": 12
+      }
+    },
+    "tenure_counts": {
+      "7.0": 528,
+      "5.0": 265,
+      "6.0": 122,
+      "NaN": 1
+    }
+  },
+  "scores": {
+    "latest_created_at": "2026-11-11 16:41:11.746000",
+    "latest_sync_at": "2026-11-24 15:01:43.662000",
+    "assessment_rows": 3394,
+    "monthly_coverage": [
+      {
+        "month": "2026-03",
+        "onboarded": 422,
+        "scored_accounts": 214,
+        "share": 0.5071090047393365,
+        "first_score": "2026-03-13 13:36:55.973000",
+        "last_score": "2026-03-13 15:35:01.293000"
+      },
+      {
+        "month": "2026-05",
+        "onboarded": 633,
+        "scored_accounts": 12,
+        "share": 0.018957345971563982,
+        "first_score": "2026-05-19 14:25:52.495000",
+        "last_score": "2026-05-31 23:22:50.694000"
+      },
+      {
+        "month": "2026-06",
+        "onboarded": 673,
+        "scored_accounts": 39,
+        "share": 0.05794947994056464,
+        "first_score": "2026-06-01 21:42:39.688000",
+        "last_score": "2026-06-27 12:19:54.897000"
+      },
+      {
+        "month": "2026-07",
+        "onboarded": 708,
+        "scored_accounts": 62,
+        "share": 0.08757062146892655,
+        "first_score": "2026-07-05 19:08:31.715000",
+        "last_score": "2026-07-29 10:52:09.751000"
+      },
+      {
+        "month": "2026-08",
+        "onboarded": 737,
+        "scored_accounts": 596,
+        "share": 0.8086838534599728,
+        "first_score": "2026-08-03 16:02:24.455000",
+        "last_score": "2026-08-03 16:05:04.042000"
+      },
+      {
+        "month": "2026-09",
+        "onboarded": 776,
+        "scored_accounts": 621,
+        "share": 0.8002577319587629,
+        "first_score": "2026-09-02 16:23:45.983000",
+        "last_score": "2026-09-23 13:58:41.472000"
+      },
+      {
+        "month": "2026-10",
+        "onboarded": 833,
+        "scored_accounts": 665,
+        "share": 0.7983193277310925,
+        "first_score": "2026-10-07 11:34:00.451000",
+        "last_score": "2026-10-27 08:53:07.600000"
+      },
+      {
+        "month": "2026-11",
+        "onboarded": 892,
+        "scored_accounts": 704,
+        "share": 0.7892376681614349,
+        "first_score": "2026-11-04 12:48:47.538000",
+        "last_score": "2026-11-11 16:41:11.746000"
+      }
+    ],
+    "monthly_distribution": [
+      {
+        "month": "2026-03",
+        "scored": 214,
+        "below_010": 105,
+        "from_010_to_020": 38,
+        "from_020_to_040": 36,
+        "from_040": 35
+      },
+      {
+        "month": "2026-05",
+        "scored": 12,
+        "below_010": 10,
+        "from_010_to_020": 0,
+        "from_020_to_040": 2,
+        "from_040": 0
+      },
+      {
+        "month": "2026-06",
+        "scored": 39,
+        "below_010": 14,
+        "from_010_to_020": 8,
+        "from_020_to_040": 14,
+        "from_040": 3
+      },
+      {
+        "month": "2026-07",
+        "scored": 62,
+        "below_010": 10,
+        "from_010_to_020": 19,
+        "from_020_to_040": 19,
+        "from_040": 14
+      },
+      {
+        "month": "2026-08",
+        "scored": 596,
+        "below_010": 202,
+        "from_010_to_020": 115,
+        "from_020_to_040": 127,
+        "from_040": 152
+      },
+      {
+        "month": "2026-09",
+        "scored": 621,
+        "below_010": 213,
+        "from_010_to_020": 119,
+        "from_020_to_040": 119,
+        "from_040": 170
+      },
+      {
+        "month": "2026-10",
+        "scored": 665,
+        "below_010": 244,
+        "from_010_to_020": 129,
+        "from_020_to_040": 124,
+        "from_040": 168
+      },
+      {
+        "month": "2026-11",
+        "scored": 704,
+        "below_010": 317,
+        "from_010_to_020": 140,
+        "from_020_to_040": 178,
+        "from_040": 69
+      }
+    ],
+    "early_warning_auc": [
+      {
+        "cohort": "Before May",
+        "customers": 152,
+        "par30_cases": 32,
+        "auc": 0.7083333333333334
+      },
+      {
+        "cohort": "From May",
+        "customers": 118,
+        "par30_cases": 10,
+        "auc": 0.5981481481481481
+      }
+    ],
+    "first_kb_with_any_prior_score": 396
+  },
+  "repayment": {
+    "through_date": "2026-12-10",
+    "fpd_by_cohort": {
+      "first_due": {
+        "Before May": 556,
+        "From May": 285
+      },
+      "fpd": {
+        "Before May": 418,
+        "From May": 150
+      }
+    },
+    "completion_by_cohort": {
+      "Before May": {
+        "Final due not yet passed": 3,
+        "Final due passed; instalments cleared": 420,
+        "Final due passed; instalments outstanding": 133,
+        "Schedule missing or incomplete": 0
+      },
+      "From May": {
+        "Final due not yet passed": 285,
+        "Final due passed; instalments cleared": 32,
+        "Final due passed; instalments outstanding": 24,
+        "Schedule missing or incomplete": 19
+      }
+    },
+    "matured_by_cohort": {
+      "Before May": 553,
+      "From May": 56
+    },
+    "overdue_by_cohort": {
+      "accounts": {
+        "Before May": 133,
+        "From May": 24
+      },
+      "balance": {
+        "Before May": 1321286.0,
+        "From May": 164783.0
+      }
+    },
+    "overdue_total_accounts": 157,
+    "overdue_total_balance": 1486069.0,
+    "overdue_by_status": {
+      "accounts": {
+        "Arrears": 78,
+        "Complete": 2,
+        "Pending Repossession": 77
+      },
+      "balance": {
+        "Arrears": 516363.0,
+        "Complete": 2653.0,
+        "Pending Repossession": 967053.0
+      }
+    },
+    "overdue_ageing": [
+      {
+        "days_past_final": "1-30",
+        "accounts": 33,
+        "balance": 300676.0
+      },
+      {
+        "days_past_final": "31-60",
+        "accounts": 32,
+        "balance": 319340.5
+      },
+      {
+        "days_past_final": "61-90",
+        "accounts": 32,
+        "balance": 296337.5
+      },
+      {
+        "days_past_final": "Over 90",
+        "accounts": 60,
+        "balance": 569715.0
+      }
+    ],
+    "incomplete_schedule_accounts": 18
+  }
+}
