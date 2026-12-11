@@ -1,0 +1,14 @@
+{
+  "source_group": "no_history105",
+  "snapshot_month": "2026-11",
+  "requested": 105,
+  "locally_scored": 0,
+  "local_errors": 105,
+  "customers_with_saved_assessment_before": 0,
+  "customers_with_saved_assessment_after": 0,
+  "customer_5709_scored": false,
+  "no_assessments_written": true,
+  "error_category_counts": {
+    "No eligible credit history at observation date; accounts still in Full Deposit are excluded from scoring.": 105
+  }
+}

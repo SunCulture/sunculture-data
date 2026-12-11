@@ -1,0 +1,11 @@
+{
+  "source_group": "34 diagnostically scorable KB customers in prior register",
+  "snapshot_month": "2026-11",
+  "requested": 34,
+  "locally_scored": 34,
+  "local_errors": 0,
+  "customers_with_saved_assessment_before": 0,
+  "customers_with_saved_assessment_after": 0,
+  "customer_5709_scored": true,
+  "no_assessments_written": true
+}

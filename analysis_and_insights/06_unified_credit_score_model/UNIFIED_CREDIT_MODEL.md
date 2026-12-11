@@ -152,7 +152,7 @@ Among the 157 accounts with a gap, the latest saved score **before onboarding** 
 
 The 0.40 cut is a descriptive risk flag; this table does not establish that the score was used in approval.
 
-The earlier diagnostic found **34** customers with eligible history and no saved assessment on 8 December. Recheck this count after the next score sync before using it as a current gap.
+A **read-only local model run** scored all **34** previously never-assessed customers with eligible history at the November cutoff; **no assessments were saved**. The new all-account-customer selector includes those 34 and all **105** customers without eligible history. The latter **105/105 failed** the current credit-history rule, so expanding selection alone does not make them scoreable. [Local check](evidence/model_snapshot_20261211/eligible34_local_scoring.json) · [no-history check](evidence/model_snapshot_20261211/no_history105_local_scoring.json) · [selector coverage](evidence/model_snapshot_20261211/selector_coverage.json).
 
 ## 3. Model performance and features
 
@@ -296,7 +296,7 @@ This is the **October 2025 research refit's** absolute SHAP share, not a product
 | Priority                                        | Next action                                                                                                                                             |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **1. Reconcile source changes**           | Restore or explain the three missing account-mart rows; investigate the 19 incomplete schedules and three revised PAR30 outcomes.                       |
-| **2. Close the scoring gap**              | Confirm the next assessment sync, then identify accounts still lacking a November or December saved score.                                              |
+| **2. Close the scoring gap**              | Use all-customer selection to reach the 34 eligible but unscored customers; define a separate route for the 105 without eligible history, and verify the next assessment sync.                                              |
 | **3. Validate a Kilimo Boost challenger** | Use the latest customer CRB report available at scoring and retest on later mature Kilimo Boost accounts. |
 
 **Conclusion:** Kilimo Boost account terms and Metro show a research signal, while the recorded score remains the benchmark. The decision is to improve source completeness and run a later, decision-time Kilimo Boost comparison before changing the model.
