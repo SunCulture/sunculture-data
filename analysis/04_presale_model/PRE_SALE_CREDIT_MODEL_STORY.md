@@ -1,6 +1,6 @@
 # Pre-sale score and repayment risk: Credit review
 
-**Credit review | Portfolio extract: 10 December 2026 | Research update: 10 December 2026**
+**Credit review | Portfolio extract: 10 December 2026 | Research update: 14 December 2026**
 
 ## Objectives
 
@@ -20,10 +20,11 @@ The latest extract covers **17,577 booked PAYG accounts** (17,570 customers) wit
 ## Key Highlights
 
 - **Most remain active:** 11,672/17,577 (66.4%) are active; 4,801 are in arrears. Another 2,878 (16.4%) are in the broader inactive/recovery group, including pending repossession.
-- **Ranking is weak:** on 1,721 later accounts, the pre-sale score's six-month AUC was **0.550**. Put simply, when comparing one customer who later became 60+ days late with one who did not, the score ranked the later payer as riskier about **55%** of the time; chance is 50%.
+- **Ranking is weak:** on later accounts, the pre-sale score's six-month AUC was **0.550**. Put simply, when comparing one customer who later became 60+ days late with one who did not, the score ranked the later payer as riskier about **55%** of the time; chance is 50%.
 - **The >0.50 group receives intervention:** 712 booked accounts crossed the exception threshold. **291/712 (40.9%)** are now inactive/in recovery, while **2,587** such cases sit at or below 0.50. These outcomes do not measure the effect of Credit's intervention.
-- **Primary shadow challenger:** CDS2 + Metro CatBoost reached **0.636 AUC** on a **108-account** test.
-- **Secondary PPI arm:** on a separate **1,806-customer** test, Metro + account count + balance + PPI reached **0.607 AUC** versus **0.568** for Metro, finding **148 vs 147** PAR60 cases in 362 reviews.
+- **Primary shadow challenger.** CatBoost with CDS2 and Metro reached **0.636 AUC** in the original retrospective test.
+- **Shorter questionnaire.** After filtering by `creditScoreDate`, 19 questions plus Metro reached **0.629 AUC** and found **8** PAR60 cases in 21 reviews. The 22-question model found **9**. Both achieved 98.3% coverage under the 18-answer rule.
+- **Secondary PPI arm:** on a separate chronological test, Metro + account count + balance + PPI reached **0.607 AUC** versus **0.568** for Metro, finding **148 vs 147** PAR60 cases in 362 reviews.
 
 ## 1. Outcomes after scoring
 
@@ -62,7 +63,7 @@ Of **16,865** booked accounts at or below 0.50, **2,587 (15.3%)** are now inacti
 
 Of **712** booked accounts above 0.50, **291 (40.9%)** are now inactive/in recovery, including **219** repossessions or write-offs.
 
-On a separate later-sales test of **1,721 accounts and 501 six-month PAR60 events**, the recorded score reached **AUC 0.550**.
+On a separate later-sales test of six-month PAR60 risk, the recorded score reached **AUC 0.550**.
 
 ## 2. CDS2 question value and data quality
 
@@ -166,7 +167,7 @@ On these same 188 accounts, Metro's AUC was **0.633** versus **0.498** for the s
 
 Among **6,815** linked accounts, **4,070** are active, **1,401** inactive/in recovery, **126** complete and **1,218** in onboarding/other status on 10 December. Of the **4,100** with a classifiable six-month outcome through 29 November, **1,257** became PAR60. The model test below uses its separate chronological cohort.
 
-Of **1,806 later customers**, **534** became PAR60. Both models filled the same **362 review slots**; the cases found below are within those slots:
+We compared the two CRB models using the same 362 review slots.
 
 | CRB model                             |             AUC | PAR60 cases in 362 reviews |
 | :------------------------------------ | --------------: | -------------------------: |
@@ -175,7 +176,7 @@ Of **1,806 later customers**, **534** became PAR60. Both models filled the same 
 
 For this **CRB-only** challenger, learned feature importance was: balance **29.1%**, account count **22.5%**, balance per account **19.7%**, Metro **14.5%** and PPI **14.1%**.
 
-**CDS2 + CRB (separate retrospective test).** The 359 booked Kenya accounts each had at least 18 CDS2 answers, a usable Metro score and a six-month outcome; their saved scores were all at or below 0.50. Each model trained on 251 accounts and tested on the same 108 (**33 PAR60 cases**), with **22 review slots** (20%).
+**CDS2 + CRB (separate retrospective test).** We compared models on the same booked Kenya accounts with at least 18 CDS2 answers, a usable Metro score and a six-month outcome. All recorded scores were at or below 0.50. We reviewed the highest-risk 20% for each model.
 
 | Inputs                                       |    CatBoost AUC | Cases / 22 | XGBoost AUC |   Cases / 22 |
 | :------------------------------------------- | --------------: | ---------: | ----------: | -----------: |
@@ -183,7 +184,7 @@ For this **CRB-only** challenger, learned feature importance was: balance **29.1
 | CDS2 + Metro                                 | **0.636** |         10 |       0.607 | **11** |
 | CDS2 + Metro + account count + balance + PPI |           0.616 |         10 |       0.619 |           10 |
 
-CatBoost + Metro had the highest AUC; XGBoost + Metro found one more case in one fixed XGBoost setup. Adding count, balance and PPI did not increase cases for either algorithm. This test is retrospective: **351/359** CDS2 completion dates followed sale.
+CatBoost + Metro had the highest AUC; XGBoost + Metro found one more case in one fixed XGBoost setup. Adding count, balance and PPI did not increase cases for either algorithm. The shorter questionnaire experiment below checks submission timing against the first recorded credit score.
 
 **Feature importance: full CDS2 combination (CatBoost)**
 
@@ -202,19 +203,86 @@ CatBoost + Metro had the highest AUC; XGBoost + Metro found one more case in one
 | Account count           |       2.2% |
 | Other 29 CDS2 inputs    |      32.9% |
 
-For the **CatBoost full model**, the 36 CDS2 questions account for **77.9%** of learned importance and the CRB fields for **22.1%**. These are model-use shares, not fixed weights. This 108-account test is separate from the 1,806-customer CRB-only test.
+For the **CatBoost full model**, the 36 CDS2 questions account for **77.9%** of learned importance and the CRB fields for **22.1%**. These are model-use shares, not fixed weights. The CRB-only test used a separate group of customers.
 
-The recorded incumbent score had **0.550 AUC on a separate 1,721-account test**. Its direct matched comparison is with Metro on 188 accounts (**0.498 versus 0.633 AUC**, Section 3).
+The incumbent reached **0.550 AUC** on a separate test. In the matched comparison in Section 3, the incumbent scored **0.498 AUC** and Metro scored **0.633**.
 
-**Keep review rules unchanged.** PPI found one extra case. The earlier-data selection rule chose a bureau-PD model that also found **147** cases. On the original 1,405-customer benchmark, PPI found **106** cases versus Metro's **109** at the same 20% capacity.
+**Keep review rules unchanged.** PPI found one extra case. The earlier-data selection rule chose a bureau-PD model that also found **147** cases. On the original benchmark, PPI found **106** cases versus Metro's **109** at the same 20% capacity.
 
 Keep Metro as the benchmark; test CDS2 + Metro first and the full combination as a secondary arm on new mature customers with decision-time inputs.
+
+### Shortening CDS2 at the first recorded credit score
+
+**The 19-question form cut 17 questions from the original 36 (47.2%) and matched the 98.3% coverage of the 22-question form.** Its AUC rose from 0.612 to 0.629, but Credit would have found one fewer six-month PAR60 case in the same 21 reviews.
+
+We included questionnaires submitted by the first valid `creditScoreDate` and matched CRB reports dated within the preceding 90 days. The historical extract lacks the time the CRB response arrived. We retained the original training and test assignments. The full 36-question model scored **0.622 AUC** with this timing filter and **0.636** in the original test.
+
+#### How many questions can we remove?
+
+Each model includes Metro. We selected 22 questions by importance on the training accounts, then dropped the three most frequently unanswered questions one at a time. The final step dropped the lowest-ranked remaining question.
+
+| CDS2 questions | Change from previous row                |        Test AUC | PAR60 cases in top 21 | Accounts with at least 18 answers |
+| -------------: | :-------------------------------------- | --------------: | --------------------: | --------------------------------: |
+|             36 | Full challenger                         |           0.622 |                     9 |                    100% |
+|             22 | Keep the 22 highest-ranked questions    |           0.612 |                     9 |                   98.3% |
+|             21 | Remove water tank capacity              |           0.618 |                     8 |                   98.3% |
+|             20 | Remove household energy source          |           0.628 |                     8 |                   98.3% |
+|   **19** | **Remove average monthly income** | **0.629** |           **8** |         **98.3%** |
+|             18 | Remove number of sheep                  |           0.614 |                    10 |                   96.3% |
+
+All models scored the same holdout accounts offline. Every holdout account met the 18-answer minimum with 19 questions. The 18-question results include some accounts that would fail that check. Removing the lowest-importance questions first reduced eligibility to 38.5% at 19 questions.
+
+The paired 95% bootstrap interval for the 19-question AUC change versus 22 questions ran from −0.033 to +0.065. The interval includes zero, so the ranking improvement remains uncertain.
+
+#### Repeated validation and loan questions
+
+We ran three-fold cross-validation twice. Each fold selected questions using its own training accounts. Each repeat allocated 72 reviews across the three folds.
+
+| Model                                                                            |     Holdout AUC | Mean cross-validation AUC | Average PAR60 cases in 72 reviews |
+| :------------------------------------------------------------------------------- | --------------: | ------------------------: | --------------------------------: |
+| 36 questions + Metro                                                             |           0.622 |                     0.609 |                              33.0 |
+| **22 ranked questions + Metro**                                            | **0.612** |           **0.613** |                    **32.5** |
+| 22 questions excluding all six loan questions + Metro                            |           0.629 |                     0.594 |                              33.5 |
+| 25 questions excluding all six loan questions + Metro, account count and balance |           0.634 |                     0.598 |                              30.5 |
+
+The 22-question selection caught 33 and 32 cases across the two repeats. Excluding all six loan questions lowered average AUC but caught one more case per repeat on average at the same review capacity. These comparisons reuse the research cohort. The fixed 19-question form has only been tested on the holdout.
+
+#### Which features remain?
+
+CatBoost's `PredictionValuesChange` measures each input's relative influence on predictions. Each column comes from a separate model fitted on the same training data. The three retained loan questions account for **8.42%** of importance in the 22-question model and **10.38%** in the 19-question model. The loan-answer inconsistencies in Section 2 still warrant review.
+
+| Feature                     | 22 questions + Metro | 19 questions + Metro |
+| :-------------------------- | -------------------: | -------------------: |
+| Metro score (CRB)           |             13.5810% |              16.252% |
+| Purchase purpose            |             10.0221% |               7.404% |
+| Main income source          |              7.1868% |               6.737% |
+| Financial dependants        |              6.0267% |               8.465% |
+| Purchase decision maker     |              6.0173% |               6.391% |
+| Food expense                |              5.9738% |               6.272% |
+| Other expense               |              5.5882% |               4.342% |
+| Water source                |              5.4379% |               9.821% |
+| Income left after expenses  |              4.5391% |               6.148% |
+| Services income             |              4.5082% |               4.566% |
+| Household energy source     |              4.2562% |              Removed |
+| Loans in the last two years |              4.2315% |               3.084% |
+| Has outstanding loans       |              3.4584% |               6.180% |
+| Water tank capacity         |              3.0016% |              Removed |
+| Farm size                   |              2.8994% |               3.870% |
+| Number of goats             |              2.7176% |               2.913% |
+| Previously owned a pump     |              2.4094% |               2.950% |
+| School-fee expense          |              2.3728% |               1.158% |
+| Household size              |              1.8025% |               0.711% |
+| Number of cows              |              1.4904% |               1.019% |
+| Average monthly income      |              1.1396% |              Removed |
+| Number of outstanding loans |              0.7251% |               1.111% |
+| Number of sheep             |              0.6143% |               0.605% |
 
 ## 5. Conclusion and decision path
 
 Keep the **>0.50 Credit exception**. Most inactive/recovery cases are in the larger group at or below 0.50; test a fixed-size review queue there before changing routing.
 
-The highest CDS2 challenger AUC was **0.636** for CatBoost with CDS2 + Metro (108-account test). The separate CRB-only PPI challenger reached **0.607 AUC** (1,806-customer test). These results use different customers.
+The highest CDS2 challenger AUC was **0.636** for CatBoost with CDS2 + Metro. The separate CRB-only PPI challenger reached **0.607 AUC**. These results use different customers.
 
 1. **Primary challenger:** CDS2 + Metro, with Metro alone as the benchmark. Compare CatBoost and XGBoost on the same customers. Keep account count, balance and PPI as a secondary.
-2. **Validation gate:** capture CDS2 answers and CRB data at scoring, wait for six-month outcomes, and compare PAR60 cases found in the same 20% review queue. Change routing only if the challenger finds more cases at equal capacity.
+2. **Shorter questionnaire.** Test the fixed 19-question form alongside the 22-question version in shadow before removing questions from the live form. Track the share meeting the 18-answer minimum and PAR60 cases found at equal review capacity.
+3. **Validation gate:** capture CDS2 answers and CRB data at scoring, wait for six-month outcomes, and compare PAR60 cases found in the same 20% review queue. Change routing only if the challenger finds more cases at equal capacity.
