@@ -1,6 +1,6 @@
 # Pre-sale score and repayment risk: Credit review
 
-**Credit review | Portfolio extract: 10 December 2026 | Research update: 14 December 2026**
+**Credit review | Portfolio extract: 10 December 2026 | Research update: 15 December 2026**
 
 ## Objectives
 
@@ -11,7 +11,7 @@ SunCulture scores PAYG applicants before sale. This review covers:
 - Disagreement between the pre-sale model and CRB.
 - Results from adding CRB to the risk model.
 
-Decision: improve question capture and run a shadow challenger. Keep current approval rules.
+The primary pre-sale v2 model uses **16 CDS2 questions plus Metro**. Keep current approval rules while validating on fresh outcomes.
 
 ## Context
 
@@ -22,8 +22,8 @@ The latest extract covers **17,577 booked PAYG accounts** (17,570 customers) wit
 - **Most remain active:** 11,672/17,577 (66.4%) are active; 4,801 are in arrears. Another 2,878 (16.4%) are in the broader inactive/recovery group, including pending repossession.
 - **Ranking is weak:** on later accounts, the pre-sale score's six-month AUC was **0.550**. Put simply, when comparing one customer who later became 60+ days late with one who did not, the score ranked the later payer as riskier about **55%** of the time; chance is 50%.
 - **The >0.50 group receives intervention:** 712 booked accounts crossed the exception threshold. **291/712 (40.9%)** are now inactive/in recovery, while **2,587** such cases sit at or below 0.50. These outcomes do not measure the effect of Credit's intervention.
-- **Primary shadow challenger.** CatBoost with CDS2 and Metro reached **0.636 AUC** in the original retrospective test.
-- **Shorter questionnaire.** After filtering by `creditScoreDate`, 19 questions plus Metro reached **0.629 AUC** and found **8** PAR60 cases in 21 reviews. The 22-question model found **9**. Both achieved 98.3% coverage under the 18-answer rule.
+- **Primary v2 model.** We removed the three remaining self-reported loan questions because of inconsistent answers. The [registered CatBoost model](https://mlflow.sunculture.io/#/experiments/732564881174835768/runs/15f7c67787354e2c878bc133a821905c) is version 3 of `presale_cds2_metro_research` (alias `main`). Live deployment is separate.
+- **Trade-off.** Holdout AUC fell from 0.629 to 0.616. At the same review capacity, the shorter model identified 10 PAR60 cases versus 8. Both versions achieved 98.3% answer coverage when allowing one missing answer.
 - **Secondary PPI arm:** on a separate chronological test, Metro + account count + balance + PPI reached **0.607 AUC** versus **0.568** for Metro, finding **148 vs 147** PAR60 cases in 362 reviews.
 
 ## 1. Outcomes after scoring
@@ -141,7 +141,7 @@ Fifteen questions have the same answer from at least **90%** of unambiguous resp
 | **Loan answers**                    | A targeted review of **416 flagged accounts** found **415** still had a debt-answer inconsistency in their latest whole submission.                                                                                                  |
 | **Sparse and additional questions** | Harvest cycles, a current input, is recorded for **4,572/16,716 (27.4%)**. Water tank and energy source cover **5,819/16,716 (34.8%)** and **6,572/16,716 (39.3%)**, but are **not direct current inputs**.               |
 
-**Takeaway:** check affordability calculations, loan contradictions and conflicting household-size answers. ***The removal experiments found no reliable benefit from dropping questions.***
+Check affordability calculations, loan contradictions and conflicting household sizes. Section 4 compares the effect of removing self-reported loan questions from the shorter model.
 
 ## 3. Pre-sale model and CRB disagreement
 
@@ -213,11 +213,18 @@ Keep Metro as the benchmark; test CDS2 + Metro first and the full combination as
 
 ### Shortening CDS2 at the first recorded credit score
 
-**The 19-question form cut 17 questions from the original 36 (47.2%) and matched the 98.3% coverage of the 22-question form.** Its AUC rose from 0.612 to 0.629, but Credit would have found one fewer six-month PAR60 case in the same 21 reviews.
+The primary model uses 16 of the original 36 CDS2 questions and Metro. We retrained it after removing three questions from the 19-question version. Those asked whether the customer had outstanding loans, how many loans they took in the last two years and how many were still outstanding.
+
+| Fixed form with Metro | Minimum answers | Coverage | Holdout AUC | PAR60 in top 21 | Mean validation AUC | Average PAR60 in 72 reviews |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Previous 19 questions | 18 | 98.3% | 0.629 | 8 | 0.617 | 33.5 |
+| **Selected 16 questions** | **15** | **98.3%** | **0.616** | **10** | **0.613** | **34.0** |
+
+Both models used the same splits and two repeats of three-fold validation. The paired 95% bootstrap interval for the change in holdout AUC ran from -0.072 to +0.046. The evidence allows both a loss and a gain. We chose the shorter form to reduce reliance on inconsistent disclosures. The two extra cases in the holdout need confirmation on fresh data.
 
 We included questionnaires submitted by the first valid `creditScoreDate` and matched CRB reports dated within the preceding 90 days. The historical extract lacks the time the CRB response arrived. We retained the original training and test assignments. The full 36-question model scored **0.622 AUC** with this timing filter and **0.636** in the original test.
 
-#### How many questions can we remove?
+#### Earlier comparisons using an 18-answer minimum
 
 Each model includes Metro. We selected 22 questions by importance on the training accounts, then dropped the three most frequently unanswered questions one at a time. The final step dropped the lowest-ranked remaining question.
 
@@ -234,7 +241,7 @@ All models scored the same holdout accounts offline. Every holdout account met t
 
 The paired 95% bootstrap interval for the 19-question AUC change versus 22 questions ran from −0.033 to +0.065. The interval includes zero, so the ranking improvement remains uncertain.
 
-#### Repeated validation and loan questions
+#### Earlier experiments with question selection inside each fold
 
 We ran three-fold cross-validation twice. Each fold selected questions using its own training accounts. Each repeat allocated 72 reviews across the three folds.
 
@@ -245,44 +252,44 @@ We ran three-fold cross-validation twice. Each fold selected questions using its
 | 22 questions excluding all six loan questions + Metro                            |           0.629 |                     0.594 |                              33.5 |
 | 25 questions excluding all six loan questions + Metro, account count and balance |           0.634 |                     0.598 |                              30.5 |
 
-The 22-question selection caught 33 and 32 cases across the two repeats. Excluding all six loan questions lowered average AUC but caught one more case per repeat on average at the same review capacity. These comparisons reuse the research cohort. The fixed 19-question form has only been tested on the holdout.
+The 22-question selection caught 33 and 32 cases across the two repeats. Excluding all six loan questions lowered average AUC but caught one more case per repeat on average at the same review capacity. These comparisons reuse the research cohort.
 
 #### Which features remain?
 
-CatBoost's `PredictionValuesChange` measures each input's relative influence on predictions. Each column comes from a separate model fitted on the same training data. The three retained loan questions account for **8.42%** of importance in the 22-question model and **10.38%** in the 19-question model. The loan-answer inconsistencies in Section 2 still warrant review.
+CatBoost's `PredictionValuesChange` measures how much each input influenced the fitted model. We calculated these percentages separately for each model. Metro contributed the largest share in the selected version. The three loan questions accounted for 10.38% in the previous version.
 
-| Feature                     | 22 questions + Metro | 19 questions + Metro |
-| :-------------------------- | -------------------: | -------------------: |
-| Metro score (CRB)           |             13.5810% |              16.252% |
-| Purchase purpose            |             10.0221% |               7.404% |
-| Main income source          |              7.1868% |               6.737% |
-| Financial dependants        |              6.0267% |               8.465% |
-| Purchase decision maker     |              6.0173% |               6.391% |
-| Food expense                |              5.9738% |               6.272% |
-| Other expense               |              5.5882% |               4.342% |
-| Water source                |              5.4379% |               9.821% |
-| Income left after expenses  |              4.5391% |               6.148% |
-| Services income             |              4.5082% |               4.566% |
-| Household energy source     |              4.2562% |              Removed |
-| Loans in the last two years |              4.2315% |               3.084% |
-| Has outstanding loans       |              3.4584% |               6.180% |
-| Water tank capacity         |              3.0016% |              Removed |
-| Farm size                   |              2.8994% |               3.870% |
-| Number of goats             |              2.7176% |               2.913% |
-| Previously owned a pump     |              2.4094% |               2.950% |
-| School-fee expense          |              2.3728% |               1.158% |
-| Household size              |              1.8025% |               0.711% |
-| Number of cows              |              1.4904% |               1.019% |
-| Average monthly income      |              1.1396% |              Removed |
-| Number of outstanding loans |              0.7251% |               1.111% |
-| Number of sheep             |              0.6143% |               0.605% |
+| Feature                     | 22 questions + Metro | 19 questions + Metro | 16 questions + Metro |
+| :-------------------------- | -------------------: | -------------------: | ---: |
+| Metro score (CRB)           |             13.5810% |              16.252% | 18.765% |
+| Purchase purpose            |             10.0221% |               7.404% | 3.828% |
+| Main income source          |              7.1868% |               6.737% | 8.909% |
+| Financial dependants        |              6.0267% |               8.465% | 8.694% |
+| Purchase decision maker     |              6.0173% |               6.391% | 8.248% |
+| Food expense                |              5.9738% |               6.272% | 5.924% |
+| Other expense               |              5.5882% |               4.342% | 7.415% |
+| Water source                |              5.4379% |               9.821% | 9.547% |
+| Income left after expenses  |              4.5391% |               6.148% | 5.248% |
+| Services income             |              4.5082% |               4.566% | 5.018% |
+| Household energy source     |              4.2562% |              Removed | Removed |
+| Loans in the last two years |              4.2315% |               3.084% | Removed |
+| Has outstanding loans       |              3.4584% |               6.180% | Removed |
+| Water tank capacity         |              3.0016% |              Removed | Removed |
+| Farm size                   |              2.8994% |               3.870% | 2.642% |
+| Number of goats             |              2.7176% |               2.913% | 5.696% |
+| Previously owned a pump     |              2.4094% |               2.950% | 3.790% |
+| School-fee expense          |              2.3728% |               1.158% | 1.927% |
+| Household size              |              1.8025% |               0.711% | 1.611% |
+| Number of cows              |              1.4904% |               1.019% | 1.932% |
+| Average monthly income      |              1.1396% |              Removed | Removed |
+| Number of outstanding loans |              0.7251% |               1.111% | Removed |
+| Number of sheep             |              0.6143% |               0.605% | 0.805% |
 
 ## 5. Conclusion and decision path
 
 Keep the **>0.50 Credit exception**. Most inactive/recovery cases are in the larger group at or below 0.50; test a fixed-size review queue there before changing routing.
 
-The highest CDS2 challenger AUC was **0.636** for CatBoost with CDS2 + Metro. The separate CRB-only PPI challenger reached **0.607 AUC**. These results use different customers.
+The original 36-question CatBoost model reached 0.636 AUC before the score-time filter. Use the matched comparison above to assess the change from 19 to 16 questions.
 
-1. **Primary challenger:** CDS2 + Metro, with Metro alone as the benchmark. Compare CatBoost and XGBoost on the same customers. Keep account count, balance and PPI as a secondary.
-2. **Shorter questionnaire.** Test the fixed 19-question form alongside the 22-question version in shadow before removing questions from the live form. Track the share meeting the 18-answer minimum and PAR60 cases found at equal review capacity.
-3. **Validation gate:** capture CDS2 answers and CRB data at scoring, wait for six-month outcomes, and compare PAR60 cases found in the same 20% review queue. Change routing only if the challenger finds more cases at equal capacity.
+1. Use **16 CDS2 questions plus Metro** as the primary v2 model. Keep Metro alone as the benchmark and the model with account count, balance and PPI as a secondary comparison.
+2. Track the share answering at least 15 of the 16 questions. Check submitted answers against the actual scoring payload and flag unexpected defaults.
+3. Verify CRB availability at scoring, wait for six-month outcomes and compare PAR60 cases in the same 20% review queue before changing live decisions.
