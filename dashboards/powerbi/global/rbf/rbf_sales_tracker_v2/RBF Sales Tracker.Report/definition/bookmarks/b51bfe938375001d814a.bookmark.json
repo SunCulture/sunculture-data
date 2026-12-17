@@ -1360,31 +1360,6 @@
               "objects": {}
             }
           },
-          "cac29aa5ed064262bcb4": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "62db9e3e283e02db0e77",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "# Unallocated Customers"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "cardVisual",
-              "objects": {}
-            }
-          },
           "d918604e8e2f486f97f9": {
             "filters": {
               "byExpr": [
@@ -1918,12 +1893,6 @@
           "747c7abe6e5c5e5bacd6": {
             "singleVisual": {
               "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "85dccf1d4a154901ab3a": {
-            "singleVisual": {
-              "visualType": "shape",
               "objects": {}
             }
           },

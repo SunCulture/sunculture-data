@@ -1,4 +1,4 @@
-/// Bridge: one row per account per programme that submitted it, plus a combined row (e.g. 'ABINDEV + GreenMax') for accounts claimed by 2+ programmes, and 'Not Allocated' for accounts no programme submitted.
+/// Bridge: one row per account per programme that submitted it, plus a combined row (e.g. 'ABINDEV + GreenMax') for accounts claimed by 2+ programmes. Unfunded accounts come in as 'Unfunded Unit', as listed in the register.
 table 'RBF Account Program'
 	isHidden
 	lineageTag: 6c302f72-39d2-48cc-b0b3-4fff89bcad6c
@@ -31,13 +31,6 @@ table 'RBF Account Program'
 				    )
 				VAR Combos =
 				    SELECTCOLUMNS ( Multi, "Account ID", RBFs_Accounts[accountId], "Program", [@Combo] )
-				VAR ClaimedIds = DISTINCT ( SELECTCOLUMNS ( RBFs_Accounts, "Account ID", RBFs_Accounts[accountId] ) )
-				VAR Unclaimed =
-				    SELECTCOLUMNS (
-				        FILTER ( accounts_mv, NOT ( FORMAT ( accounts_mv[account_id], "0" ) IN ClaimedIds ) ),
-				        "Account ID", FORMAT ( accounts_mv[account_id], "0" ),
-				        "Program", "Not Allocated"
-				    )
 				RETURN
-				    UNION ( Claimed, Combos, Unclaimed )
+				    UNION ( Claimed, Combos )
 

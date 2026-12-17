@@ -2,14 +2,14 @@
 table _Measures
 	lineageTag: 43661d0f-e9f6-44f1-804a-42f518ea8fe5
 
-	/// Sales lines in accounts_mv under the current filters.
+	/// Sales lines in accounts_mv (register accounts only) under the current filters.
 	measure Sales = COUNTROWS ( accounts_mv )
 		formatString: #,0
 		displayFolder: 01 Volume
 		lineageTag: 1b1601bb-b660-4e06-b799-940fee68fd9c
 
 	/// Sales claimed by the programme(s) in context. A customer claimed by two programmes counts once for each, so every funder's number matches its own register.
-	measure 'Allocated Sales' = CALCULATE ( DISTINCTCOUNT ( accounts_mv[account_id] ), RBFs_Accounts )
+	measure 'Allocated Sales' = CALCULATE ( DISTINCTCOUNT ( accounts_mv[account_id] ), KEEPFILTERS ( accounts_mv[Allocated] = "Yes" ) )
 		formatString: #,0
 		displayFolder: 01 Volume
 		lineageTag: d3b6afef-980c-4e47-b778-b0670081a0b6
@@ -83,8 +83,8 @@ table _Measures
 		displayFolder: 02 Data quality
 		lineageTag: a793ad80-b9c4-405e-9d26-ee7de53d8ef5
 
-	/// Distinct customers in accounts_mv under the current filters.
-	measure '# Customers' = DISTINCTCOUNT ( accounts_mv[customerId] )
+	/// Distinct customers in accounts_mv under the current filters. Register-only accounts (no accounts_mv row, so no customer ID) are not counted.
+	measure '# Customers' = DISTINCTCOUNTNOBLANK ( accounts_mv[customerId] )
 		formatString: #,0
 		displayFolder: 00 Scorecards
 		lineageTag: cf276d8c-1858-4631-b305-ac483022be2b
@@ -95,37 +95,43 @@ table _Measures
 		displayFolder: 00 Scorecards
 		lineageTag: 2bda2ad9-89e9-4818-bca6-714ece330636
 
-	/// Customers with at least one account tagged to an RBF programme.
-	measure '# Allocated Customers' = CALCULATE ( DISTINCTCOUNT ( accounts_mv[customerId] ), KEEPFILTERS ( accounts_mv[Allocated] = "Yes" ) )
+	/// Customers with at least one account in a funded RBF programme.
+	measure '# Allocated Customers' = CALCULATE ( DISTINCTCOUNTNOBLANK ( accounts_mv[customerId] ), KEEPFILTERS ( accounts_mv[Allocated] = "Yes" ) )
 		formatString: #,0
 		displayFolder: 00 Scorecards
 		lineageTag: 4e9fcb56-341f-441b-b2e1-5a4869ffd106
 
-	/// Accounts tagged to an RBF programme.
+	/// Accounts in a funded RBF programme (Unfunded Unit excluded).
 	measure '# Allocated Accounts' = CALCULATE ( DISTINCTCOUNT ( accounts_mv[Account_ID] ), KEEPFILTERS ( accounts_mv[Allocated] = "Yes" ) )
 		formatString: #,0
 		displayFolder: 00 Scorecards
 		lineageTag: ccb14cc8-0ae6-453e-9ae0-ea38e5eea010
 
-	/// Customers with at least one account not yet tagged to any RBF programme.
-	measure '# Unallocated Customers' = CALCULATE ( DISTINCTCOUNT ( accounts_mv[customerId] ), KEEPFILTERS ( accounts_mv[Allocated] = "No" ) )
+	/// Customers with at least one account listed as Unfunded Unit.
+	measure '# Unallocated Customers' = CALCULATE ( DISTINCTCOUNTNOBLANK ( accounts_mv[customerId] ), KEEPFILTERS ( accounts_mv[Allocated] = "No" ) )
 		formatString: #,0
 		displayFolder: 00 Scorecards
 		lineageTag: 44c610f9-0062-4cab-80c3-15f0663b0c06
 
-	/// Accounts not yet tagged to any RBF programme.
+	/// Accounts listed in the register as Unfunded Unit.
 	measure '# Unallocated Accounts' = CALCULATE ( DISTINCTCOUNT ( accounts_mv[Account_ID] ), KEEPFILTERS ( accounts_mv[Allocated] = "No" ) )
 		formatString: #,0
 		displayFolder: 00 Scorecards
 		lineageTag: 64e38e19-644b-4952-aa84-681034f8f79a
 
-	/// Share of accounts tagged to an RBF programme.
+	/// Share of register accounts that are in a funded programme.
 	measure '% Allocated Accounts' = DIVIDE ( [# Allocated Accounts], [# Accounts] )
 		formatString: 0.0%
 		displayFolder: 00 Scorecards
 		lineageTag: dd22691f-6d87-456a-80f3-0dc171ad29e6
 
-	/// Number of slicers in the slicer pane currently filtering the report. Ignores the page filters (category = Unit, country not civ, sale date not blank).
+	/// Share of register accounts listed as Unfunded Unit: # Unallocated Accounts / # Accounts. With % Allocated Accounts it adds to 100%.
+	measure '% Unfunded Units' = DIVIDE ( [# Unallocated Accounts], [# Accounts] )
+		formatString: 0.0%
+		displayFolder: 00 Scorecards
+		lineageTag: 7c1e5a2b-4d3f-4a8e-9b6c-2f0d1e3a5b71
+
+	/// Number of slicers in the slicer pane currently filtering the report. Ignores the page filter (country not civ).
 	measure ActiveFiltersCount =
 			-- Country: count only when the slicer narrows the non-civ countries (page filter already excludes civ)
 			VAR CountryAll = COUNTROWS ( FILTER ( ALL ( accounts_mv[companyRegion] ), accounts_mv[companyRegion] <> "civ" ) )
@@ -188,12 +194,12 @@ table _Measures
 		displayFolder: Formatting
 		lineageTag: 91c5410b-9e3d-4ed9-bda6-85cb006c2be7
 
-	/// Allocated accounts, except when the RBF Program slicer is set to 'Not Allocated' only: then all accounts in view, so the charts are not blank.
+	/// Allocated accounts, except when the RBF Program slicer is set to 'Unfunded Unit' only: then all accounts in view, so the charts are not blank.
 	measure '# Accounts (Chart)' =
 			VAR SelectedPrograms = ALLSELECTED ( 'RBF Program'[Program] )
 			VAR OnlyNotAllocated =
 			    COUNTROWS ( SelectedPrograms ) = 1
-			        && "Not Allocated" IN SelectedPrograms
+			        && "Unfunded Unit" IN SelectedPrograms
 			RETURN
 			    IF ( OnlyNotAllocated, [# Accounts], [# Allocated Accounts] )
 		formatString: #,0

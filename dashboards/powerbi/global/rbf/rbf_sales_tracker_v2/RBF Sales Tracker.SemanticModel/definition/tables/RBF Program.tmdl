@@ -8,7 +8,7 @@ table 'RBF Program'
 		sourceColumn: [Program]
 		sortByColumn: 'Program Sort'
 
-	/// 1 = single programme, 2/3/4 = customers claimed by that many programmes, 0 = Not Allocated.
+	/// 1 = single programme, 2/3/4 = customers claimed by that many programmes, 0 = Unfunded Unit.
 	column 'Programmes in Entry'
 		formatString: 0
 		lineageTag: 45fe71a2-28fd-4001-8645-407f67151214
@@ -16,7 +16,7 @@ table 'RBF Program'
 		isNameInferred
 		sourceColumn: [Programmes in Entry]
 
-	/// Single programme, Multiple programmes (double/triple allocation) or Not Allocated.
+	/// Single programme, Multiple programmes (double/triple allocation) or Unfunded.
 	column 'Entry Type'
 		lineageTag: fc303cea-c4fb-43d8-99fc-a2ab82434641
 		isNameInferred
@@ -38,7 +38,7 @@ table 'RBF Program'
 				        P,
 				        "Programmes in Entry",
 				            IF (
-				                [Program] = "Not Allocated",
+				                [Program] = "Unfunded Unit",
 				                0,
 				                ( LEN ( [Program] ) - LEN ( SUBSTITUTE ( [Program], " + ", "" ) ) ) / 3 + 1
 				            )
@@ -47,7 +47,7 @@ table 'RBF Program'
 				    ADDCOLUMNS (
 				        WithCount,
 				        "Entry Type",
-				            SWITCH ( TRUE (), [Programmes in Entry] = 0, "Not Allocated", [Programmes in Entry] = 1, "Single programme", "Multiple programmes" ),
+				            SWITCH ( TRUE (), [Programmes in Entry] = 0, "Unfunded", [Programmes in Entry] = 1, "Single programme", "Multiple programmes" ),
 				        "Program Sort",
 				            IF ( [Programmes in Entry] = 0, "9", FORMAT ( [Programmes in Entry], "0" ) ) & "|" & [Program]
 				    )
