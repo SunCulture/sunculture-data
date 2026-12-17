@@ -1,0 +1,5 @@
+# Outputs contain customer data; keep them out of git.
+*.csv
+*.xlsx
+.env
+__pycache__/
