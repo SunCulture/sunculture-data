@@ -1,0 +1,212 @@
+/// All report measures.
+table _Measures
+	lineageTag: 43661d0f-e9f6-44f1-804a-42f518ea8fe5
+
+	/// Sales lines in accounts_mv under the current filters.
+	measure Sales = COUNTROWS ( accounts_mv )
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: 1b1601bb-b660-4e06-b799-940fee68fd9c
+
+	/// Sales claimed by the programme(s) in context. A customer claimed by two programmes counts once for each, so every funder's number matches its own register.
+	measure 'Allocated Sales' = CALCULATE ( DISTINCTCOUNT ( accounts_mv[account_id] ), RBFs_Accounts )
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: d3b6afef-980c-4e47-b778-b0670081a0b6
+
+	measure 'Unallocated Sales' = CALCULATE ( [Sales], accounts_mv[Allocated] = "No" )
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: e346a3f0-7cec-4afd-bcf1-76885221bfcf
+
+	measure '% Allocated' = DIVIDE ( CALCULATE ( [Sales], accounts_mv[Allocated] = "Yes" ), [Sales] )
+		formatString: 0.0%
+		displayFolder: 01 Volume
+		lineageTag: e39dd167-b225-41b1-b2fd-de150d008c13
+
+	/// JSF completed and the engineer confirmed installation.
+	measure 'Installed Sales' =
+			CALCULATE (
+			    [Sales],
+			    accounts_mv[jsf_status] = "COMPLETED",
+			    accounts_mv[engineer_recommendation] = "Installed"
+			)
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: c570b1b9-0c62-4753-82a1-2b303ffa09a1
+
+	measure 'Install Rate' = DIVIDE ( [Installed Sales], [Sales] )
+		formatString: 0.0%
+		displayFolder: 01 Volume
+		lineageTag: 33cc0927-9d4b-4cdb-bc1f-6c2d3b08a2d3
+
+	/// Rows in the RBF dataflow for the programme(s) in context.
+	measure 'Register Rows' = COUNTROWS ( RBFs_Accounts )
+		formatString: #,0
+		displayFolder: 02 Data quality
+		lineageTag: 41124987-c3e2-4e37-b392-4fe1da0d5124
+
+	/// Distinct customers in the register. Lower than Register Rows where a customer is listed twice.
+	measure 'Register Accounts' = DISTINCTCOUNT ( RBFs_Accounts[accountId] )
+		formatString: #,0
+		displayFolder: 02 Data quality
+		lineageTag: 75a85786-306c-46ca-a109-c64ea8982ce7
+
+	/// Register rows that repeat a customer already listed for the same programme.
+	measure 'Register Duplicates' = [Register Rows] - [Register Accounts]
+		formatString: #,0
+		displayFolder: 02 Data quality
+		lineageTag: 1dbfefa7-177e-445a-a517-5fb686e26117
+
+	/// Customers in the register with no matching sale in accounts_mv.
+	measure 'Register Not in Sales' =
+			VAR InSales =
+			    CALCULATE (
+			        DISTINCTCOUNT ( RBFs_Accounts[accountId] ),
+			        TREATAS ( VALUES ( accounts_mv[Account ID (text)] ), RBFs_Accounts[accountId] )
+			    )
+			RETURN
+			    [Register Accounts] - InSales
+		formatString: #,0
+		displayFolder: 02 Data quality
+		lineageTag: 02df1a1d-683a-491f-b661-6dfbc6d85eaf
+
+	/// Customers appearing under more than one programme.
+	measure 'Claimed Twice' =
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( RBFs_Accounts[accountId] ),
+			        CALCULATE ( DISTINCTCOUNT ( RBFs_Accounts[Program] ) ) > 1
+			    )
+			)
+		formatString: #,0
+		displayFolder: 02 Data quality
+		lineageTag: a793ad80-b9c4-405e-9d26-ee7de53d8ef5
+
+	/// Distinct customers in accounts_mv under the current filters.
+	measure '# Customers' = DISTINCTCOUNT ( accounts_mv[customerId] )
+		formatString: #,0
+		displayFolder: 00 Scorecards
+		lineageTag: cf276d8c-1858-4631-b305-ac483022be2b
+
+	/// Distinct accounts in accounts_mv under the current filters.
+	measure '# Accounts' = DISTINCTCOUNT ( accounts_mv[account_id] )
+		formatString: #,0
+		displayFolder: 00 Scorecards
+		lineageTag: 2bda2ad9-89e9-4818-bca6-714ece330636
+
+	/// Customers with at least one account tagged to an RBF programme.
+	measure '# Allocated Customers' = CALCULATE ( DISTINCTCOUNT ( accounts_mv[customerId] ), KEEPFILTERS ( accounts_mv[Allocated] = "Yes" ) )
+		formatString: #,0
+		displayFolder: 00 Scorecards
+		lineageTag: 4e9fcb56-341f-441b-b2e1-5a4869ffd106
+
+	/// Accounts tagged to an RBF programme.
+	measure '# Allocated Accounts' = CALCULATE ( DISTINCTCOUNT ( accounts_mv[Account_ID] ), KEEPFILTERS ( accounts_mv[Allocated] = "Yes" ) )
+		formatString: #,0
+		displayFolder: 00 Scorecards
+		lineageTag: ccb14cc8-0ae6-453e-9ae0-ea38e5eea010
+
+	/// Customers with at least one account not yet tagged to any RBF programme.
+	measure '# Unallocated Customers' = CALCULATE ( DISTINCTCOUNT ( accounts_mv[customerId] ), KEEPFILTERS ( accounts_mv[Allocated] = "No" ) )
+		formatString: #,0
+		displayFolder: 00 Scorecards
+		lineageTag: 44c610f9-0062-4cab-80c3-15f0663b0c06
+
+	/// Accounts not yet tagged to any RBF programme.
+	measure '# Unallocated Accounts' = CALCULATE ( DISTINCTCOUNT ( accounts_mv[Account_ID] ), KEEPFILTERS ( accounts_mv[Allocated] = "No" ) )
+		formatString: #,0
+		displayFolder: 00 Scorecards
+		lineageTag: 64e38e19-644b-4952-aa84-681034f8f79a
+
+	/// Share of accounts tagged to an RBF programme.
+	measure '% Allocated Accounts' = DIVIDE ( [# Allocated Accounts], [# Accounts] )
+		formatString: 0.0%
+		displayFolder: 00 Scorecards
+		lineageTag: dd22691f-6d87-456a-80f3-0dc171ad29e6
+
+	/// Number of slicers in the slicer pane currently filtering the report. Ignores the page filters (category = Unit, country not civ, sale date not blank).
+	measure ActiveFiltersCount =
+			-- Country: count only when the slicer narrows the non-civ countries (page filter already excludes civ)
+			VAR CountryAll = COUNTROWS ( FILTER ( ALL ( accounts_mv[companyRegion] ), accounts_mv[companyRegion] <> "civ" ) )
+			VAR FilterCountry = INT ( ISFILTERED ( accounts_mv[companyRegion] ) && COUNTROWS ( FILTERS ( accounts_mv[companyRegion] ) ) < CountryAll )
+			
+			-- Sale date: count only when the picked start/end is inside the date range available
+			-- under the OTHER filters (country, category...), so picking a country alone does not
+			-- shift the range and register as a date filter.
+			-- (the page filter 'Sale Date (Report) is not blank' alone does not count)
+			VAR SelDates = FILTER ( FILTERS ( accounts_mv[Sale Date (Report)] ), NOT ISBLANK ( accounts_mv[Sale Date (Report)] ) )
+			VAR AvailDates =
+			    CALCULATETABLE (
+			        FILTER ( VALUES ( accounts_mv[Sale Date (Report)] ), NOT ISBLANK ( accounts_mv[Sale Date (Report)] ) ),
+			        REMOVEFILTERS ( accounts_mv[Sale Date (Report)] )
+			    )
+			VAR FilterSaleDate =
+			    INT (
+			        ISFILTERED ( accounts_mv[Sale Date (Report)] )
+			            && (
+			                MINX ( SelDates, accounts_mv[Sale Date (Report)] ) > MINX ( AvailDates, accounts_mv[Sale Date (Report)] )
+			                    || MAXX ( SelDates, accounts_mv[Sale Date (Report)] ) < MAXX ( AvailDates, accounts_mv[Sale Date (Report)] )
+			            )
+			    )
+			
+			-- RBF programme
+			VAR FilterProgram = INT ( ISFILTERED ( 'RBF Program'[Program] ) )
+			VAR FilterEntryType = INT ( ISFILTERED ( 'RBF Program'[Entry Type] ) )
+			VAR FilterUnitStatus = INT ( ISFILTERED ( accounts_mv[Unit Status] ) || ISFILTERED ( RBFs_Accounts[unitStatus] ) )
+			
+			-- accounts_mv slicers
+			VAR FilterRegion = INT ( ISFILTERED ( accounts_mv[Region] ) )
+			VAR FilterGender = INT ( ISFILTERED ( accounts_mv[gender] ) )
+			VAR FilterAccountId = INT ( ISFILTERED ( accounts_mv[account_id] ) || ISFILTERED ( accounts_mv[Account ID (text)] ) )
+			VAR FilterCustomerType = INT ( ISFILTERED ( accounts_mv[customerType] ) )
+			VAR FilterAccountType = INT ( ISFILTERED ( accounts_mv[accountType] ) )
+			VAR FilterAccountStatus = INT ( ISFILTERED ( accounts_mv[status] ) )
+			VAR FilterProduct = INT ( ISFILTERED ( accounts_mv[product] ) )
+			VAR FilterDeviceId = INT ( ISFILTERED ( accounts_mv[deviceId] ) )
+			VAR FilterCustomerName = INT ( ISFILTERED ( accounts_mv[customer_name] ) )
+			VAR FilterDepartment = INT ( ISFILTERED ( accounts_mv[Department_name] ) )
+			VAR FilterLeadSource = INT ( ISFILTERED ( accounts_mv[LeadSource] ) )
+			
+			RETURN
+			    FilterCountry + FilterSaleDate + FilterProgram + FilterEntryType + FilterUnitStatus
+			        + FilterRegion + FilterGender + FilterAccountId + FilterCustomerType
+			        + FilterAccountType + FilterAccountStatus + FilterProduct + FilterDeviceId + FilterCustomerName
+			        + FilterDepartment + FilterLeadSource
+		formatString: 0
+		displayFolder: Formatting
+		lineageTag: 0752c5bf-621a-4ea8-9dd2-0f133ddd3258
+
+	/// Header text: latest syncedAt in the RBF register (ignores report filters).
+	measure 'Last Sync Label' = "Last synced: " & FORMAT ( CALCULATE ( MAX ( RBFs_Accounts[syncedAt] ), REMOVEFILTERS () ), "MM/DD/YYYY hh:mm AM/PM" )
+		displayFolder: Formatting
+		lineageTag: 57677917-1fa1-4059-86c5-4e99f0d3a085
+
+	/// 1 when the programme has at least one account under the current filters (country, date, region...). Put on the Program slicer as a visual-level filter 'is 1' so the dropdown only lists programmes that exist in the selected country.
+	measure 'Program Has Accounts' = INT ( NOT ISEMPTY ( 'RBF Account Program' ) )
+		formatString: 0
+		displayFolder: Formatting
+		lineageTag: 91c5410b-9e3d-4ed9-bda6-85cb006c2be7
+
+	/// Allocated accounts, except when the RBF Program slicer is set to 'Not Allocated' only: then all accounts in view, so the charts are not blank.
+	measure '# Accounts (Chart)' =
+			VAR SelectedPrograms = ALLSELECTED ( 'RBF Program'[Program] )
+			VAR OnlyNotAllocated =
+			    COUNTROWS ( SelectedPrograms ) = 1
+			        && "Not Allocated" IN SelectedPrograms
+			RETURN
+			    IF ( OnlyNotAllocated, [# Accounts], [# Allocated Accounts] )
+		formatString: #,0
+		displayFolder: 00 Scorecards
+		lineageTag: 99b76997-20a1-447a-bb23-ded87d9bfbe6
+
+	column _
+		isHidden
+		lineageTag: 09dfd59c-5d8a-4c40-8847-34c284620b77
+		isNameInferred
+		sourceColumn: [_]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "_", BLANK () )
+

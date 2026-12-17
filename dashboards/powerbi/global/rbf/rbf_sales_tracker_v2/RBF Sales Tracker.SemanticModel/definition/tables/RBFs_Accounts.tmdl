@@ -1,0 +1,198 @@
+table RBFs_Accounts
+	lineageTag: 95563721-15c2-420f-bd16-026dde58c4ec
+
+	column accountId
+		dataType: string
+		lineageTag: 1e80d909-9e26-4fb2-9aa4-48abb2696e89
+		summarizeBy: none
+		sourceColumn: accountId
+
+		annotation SummarizationSetBy = Automatic
+
+	column accountRef
+		dataType: string
+		lineageTag: 772c88e3-481e-4310-b59e-5b2ddda0c1ed
+		summarizeBy: none
+		sourceColumn: accountRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column accountType
+		dataType: string
+		lineageTag: 1b420f92-6f17-496b-a7d1-b62090a09826
+		summarizeBy: none
+		sourceColumn: accountType
+
+		annotation SummarizationSetBy = Automatic
+
+	column amtDeviceId
+		dataType: string
+		lineageTag: aef48a75-1fea-444e-ad78-32bf7ec4d948
+		summarizeBy: none
+		sourceColumn: amtDeviceId
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdAt
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9e4866bf-11ec-4c8f-b5b0-c5d8415c14bf
+		summarizeBy: none
+		sourceColumn: createdAt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column createdBy
+		dataType: string
+		lineageTag: 640af73c-8870-4abf-a537-86f7e30f6e5b
+		summarizeBy: none
+		sourceColumn: createdBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerNames
+		dataType: string
+		lineageTag: 7241060c-12f0-40cf-83c0-590e1b618f37
+		summarizeBy: none
+		sourceColumn: customerNames
+
+		annotation SummarizationSetBy = Automatic
+
+	column endDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e95dc942-2a18-4d40-a011-fdb67b7695c8
+		summarizeBy: none
+		sourceColumn: endDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column jsfDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4352d50c-be14-4b73-8591-103d02135923
+		summarizeBy: none
+		sourceColumn: jsfDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product
+		dataType: string
+		lineageTag: b3f94d6a-b64e-450d-8c50-e5b83971d995
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column program
+		dataType: string
+		lineageTag: 4f5ffbe9-2b0a-42ae-bd0d-40f0ed650854
+		summarizeBy: none
+		sourceColumn: program
+
+		annotation SummarizationSetBy = Automatic
+
+	column programStatus
+		dataType: string
+		lineageTag: dec67bfe-cbca-4792-a308-8cdc3d2a0671
+		summarizeBy: none
+		sourceColumn: programStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column remarks
+		dataType: string
+		lineageTag: b2aec718-8ca5-4ad8-b8a7-7a632c0012df
+		summarizeBy: none
+		sourceColumn: remarks
+
+		annotation SummarizationSetBy = Automatic
+
+	column saleDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 85f88e19-b934-47a7-ab57-0a2b2a5e724c
+		summarizeBy: none
+		sourceColumn: saleDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column startDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 67a48f72-a305-4d64-8a72-b6294f354cbf
+		summarizeBy: none
+		sourceColumn: startDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column syncedAt
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 5ea0e266-3b3c-44fc-a70a-7f7340808765
+		summarizeBy: none
+		sourceColumn: syncedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column updatedAt
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 930bce9b-1368-419c-9e14-a022af829a1c
+		summarizeBy: none
+		sourceColumn: updatedAt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column updatedBy
+		dataType: string
+		lineageTag: c4e563dc-78e2-4db7-abdf-222ad119eb72
+		summarizeBy: none
+		sourceColumn: updatedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column unitStatus
+		dataType: string
+		lineageTag: bee34f7a-22db-4bb2-b4b8-49c5f520343c
+		summarizeBy: none
+		sourceColumn: unitStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column unitStatusType
+		dataType: string
+		lineageTag: 55286ea6-fe99-4c1d-a4b5-218356cb7a29
+		summarizeBy: none
+		sourceColumn: unitStatusType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RBFs_Accounts = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"d13fc6d6-8f9b-4334-80bc-d82aa523e472" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="d13fc6d6-8f9b-4334-80bc-d82aa523e472"]}[Data],
+				    accounts_under_rbf_ = #"d13fc6d6-8f9b-4334-80bc-d82aa523e472"{[entity="accounts_under_rbf",version=""]}[Data]
+				in
+				    accounts_under_rbf_
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

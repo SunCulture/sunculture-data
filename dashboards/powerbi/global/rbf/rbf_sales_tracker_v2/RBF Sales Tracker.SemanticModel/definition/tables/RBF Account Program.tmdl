@@ -1,0 +1,43 @@
+/// Bridge: one row per account per programme that submitted it, plus a combined row (e.g. 'ABINDEV + GreenMax') for accounts claimed by 2+ programmes, and 'Not Allocated' for accounts no programme submitted.
+table 'RBF Account Program'
+	isHidden
+	lineageTag: 6c302f72-39d2-48cc-b0b3-4fff89bcad6c
+
+	column 'Account ID'
+		lineageTag: 4809d055-dd9e-4820-85b2-41c9ff8f9221
+		isNameInferred
+		sourceColumn: [Account ID]
+
+	column Program
+		lineageTag: 80a719d6-3f0c-4f17-871a-1c4fce7ac0c1
+		isNameInferred
+		sourceColumn: [Program]
+
+	partition 'RBF Account Program' = calculated
+		mode: import
+		source =
+				VAR Claimed =
+				    DISTINCT (
+				        SELECTCOLUMNS ( RBFs_Accounts, "Account ID", RBFs_Accounts[accountId], "Program", RBFs_Accounts[program] )
+				    )
+				VAR Multi =
+				    FILTER (
+				        ADDCOLUMNS (
+				            VALUES ( RBFs_Accounts[accountId] ),
+				            "@Combo", CALCULATE ( CONCATENATEX ( VALUES ( RBFs_Accounts[program] ), RBFs_Accounts[program], " + ", RBFs_Accounts[program], ASC ) ),
+				            "@n", CALCULATE ( DISTINCTCOUNT ( RBFs_Accounts[program] ) )
+				        ),
+				        [@n] > 1
+				    )
+				VAR Combos =
+				    SELECTCOLUMNS ( Multi, "Account ID", RBFs_Accounts[accountId], "Program", [@Combo] )
+				VAR ClaimedIds = DISTINCT ( SELECTCOLUMNS ( RBFs_Accounts, "Account ID", RBFs_Accounts[accountId] ) )
+				VAR Unclaimed =
+				    SELECTCOLUMNS (
+				        FILTER ( accounts_mv, NOT ( FORMAT ( accounts_mv[account_id], "0" ) IN ClaimedIds ) ),
+				        "Account ID", FORMAT ( accounts_mv[account_id], "0" ),
+				        "Program", "Not Allocated"
+				    )
+				RETURN
+				    UNION ( Claimed, Combos, Unclaimed )
+

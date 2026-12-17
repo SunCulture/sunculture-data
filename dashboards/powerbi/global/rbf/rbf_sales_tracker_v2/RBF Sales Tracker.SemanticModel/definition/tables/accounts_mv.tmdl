@@ -1,0 +1,1448 @@
+table accounts_mv
+	lineageTag: fe181bbb-b7c7-4155-8f63-6b682d143fd5
+
+	column Region
+		dataType: string
+		lineageTag: 1952e1ba-a4bc-443d-834c-799f88c446d6
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department_name
+		dataType: string
+		lineageTag: 1c464c6a-eb15-42de-97c2-c367afc5ec93
+		summarizeBy: none
+		sourceColumn: Department_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column District
+		dataType: string
+		lineageTag: f2130907-9379-4ea2-ba11-8a5ac4bb147c
+		summarizeBy: none
+		sourceColumn: District
+
+		annotation SummarizationSetBy = Automatic
+
+	column Full_Deposit_Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8fafba15-b2af-4869-a07e-48f8f195300a
+		summarizeBy: none
+		sourceColumn: Full_Deposit_Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadSource
+		dataType: string
+		lineageTag: ea68cbef-ff93-45e6-bae4-5066e92d9433
+		summarizeBy: none
+		sourceColumn: LeadSource
+
+		annotation SummarizationSetBy = Automatic
+
+	column Next_of_Kin_Name__c
+		dataType: string
+		lineageTag: 64c745a1-7140-4932-9523-f05b9bf9c4c4
+		summarizeBy: none
+		sourceColumn: Next_of_Kin_Name__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Next_of_Kin_Phone_Number__c
+		dataType: string
+		lineageTag: 3487f678-f722-4b89-8230-3cf432aa023b
+		summarizeBy: none
+		sourceColumn: Next_of_Kin_Phone_Number__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column PowerBI_balance
+		dataType: double
+		lineageTag: ba3fb2da-e0e1-4e32-8a46-8507c9e9f442
+		summarizeBy: none
+		sourceColumn: PowerBI_balance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RSM
+		dataType: string
+		lineageTag: 98ca54a8-b30b-4eec-bb77-61c7e2dbe0a6
+		summarizeBy: none
+		sourceColumn: RSM
+
+		annotation SummarizationSetBy = Automatic
+
+	column RSM_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6837b0b4-9237-446d-a73e-e80a909a475a
+		summarizeBy: none
+		sourceColumn: RSM_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Referral_ID__c
+		dataType: string
+		lineageTag: 6b992e6f-93f5-4721-ab12-3b1551414ccd
+		summarizeBy: none
+		sourceColumn: Referral_ID__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Referral_Name__c
+		dataType: string
+		lineageTag: 531ef59a-aba4-4bee-b767-494988d9f0b2
+		summarizeBy: none
+		sourceColumn: Referral_Name__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Referral_Phone_Number__c
+		dataType: string
+		lineageTag: e8ce6579-6104-46f2-a1e2-d3fe5ba44fe0
+		summarizeBy: none
+		sourceColumn: Referral_Phone_Number__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column RefundDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: dc9e059a-22aa-4da0-9335-6b2b4c498ea3
+		summarizeBy: none
+		sourceColumn: RefundDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Repossession_created_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 71893f20-1cf4-495d-829b-d42948068de0
+		summarizeBy: none
+		sourceColumn: Repossession_created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column Repossession_type
+		dataType: string
+		lineageTag: 279c8309-dc0b-4d5d-8c2c-b9ddf38bfc0c
+		summarizeBy: none
+		sourceColumn: Repossession_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Paid
+		dataType: double
+		lineageTag: a5ae636d-d79d-498e-bc3e-88831c847bf8
+		summarizeBy: none
+		sourceColumn: Total_Paid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column _generated_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2ed7267c-6fa7-463e-ac10-cf663a39aef0
+		summarizeBy: none
+		sourceColumn: _generated_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column accountRef
+		dataType: string
+		lineageTag: f46206f0-8354-4705-91ae-c2b5b18e446d
+		summarizeBy: none
+		sourceColumn: accountRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column accountType
+		dataType: string
+		lineageTag: 9239c1c7-7ceb-4f41-b922-186617b5f0e3
+		summarizeBy: none
+		sourceColumn: accountType
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_balance
+		dataType: double
+		lineageTag: 625c97a4-cc67-4a37-b624-6298945984c0
+		summarizeBy: none
+		sourceColumn: account_balance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column account_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f04f0f5e-d27b-4337-b516-0ca98e19ddc3
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_balance
+		dataType: double
+		lineageTag: 81bec874-50a0-4d39-93ed-c81a9579ea0e
+		summarizeBy: none
+		sourceColumn: actual_balance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column arrears
+		dataType: double
+		lineageTag: de4a0495-6d7a-4278-a00f-24d11f485218
+		summarizeBy: none
+		sourceColumn: arrears
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column assigned_by_name
+		dataType: string
+		lineageTag: 9e6010a3-454b-4d3c-a37c-0271558fecc0
+		summarizeBy: none
+		sourceColumn: assigned_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column available_balance
+		dataType: double
+		lineageTag: f29e06dc-ebe8-4a84-9308-07a10846d58e
+		summarizeBy: none
+		sourceColumn: available_balance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column category
+		dataType: string
+		lineageTag: 53875603-44c6-4842-8616-7b71ad6d2f40
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column cds1_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a652c8b2-7562-4046-934d-ccf5f790bd37
+		summarizeBy: none
+		sourceColumn: cds1_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column cds2_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: da1295f1-1e82-41d8-833b-77c35c70ff9d
+		summarizeBy: none
+		sourceColumn: cds2_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column comment
+		dataType: string
+		lineageTag: 98a7b4b2-9ecb-4ea3-b2b0-514a6f0d3d17
+		summarizeBy: none
+		sourceColumn: comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column companyRegion
+		dataType: string
+		lineageTag: 779b96ba-5c43-4d28-aec8-1c6997839e01
+		summarizeBy: none
+		sourceColumn: companyRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdAt
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f5a861bb-b7f9-4895-b81b-ad8cc65aca1b
+		summarizeBy: none
+		sourceColumn: createdAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column creditCheck
+		dataType: string
+		lineageTag: 0a1afd42-ba1b-4d84-9ea3-b7d0d518508e
+		summarizeBy: none
+		sourceColumn: creditCheck
+
+		annotation SummarizationSetBy = Automatic
+
+	column creditCheckCustomer
+		dataType: string
+		lineageTag: e8e422d1-8edf-4ef1-a46f-e70d5ba73556
+		summarizeBy: none
+		sourceColumn: creditCheckCustomer
+
+		annotation SummarizationSetBy = Automatic
+
+	column creditCheckStatus
+		dataType: string
+		lineageTag: 69ad42a5-84f6-427f-8d73-d4e50337e6be
+		summarizeBy: none
+		sourceColumn: creditCheckStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column creditScore
+		dataType: double
+		lineageTag: 5423c6cd-c505-4acc-ad24-675ee5318118
+		summarizeBy: none
+		sourceColumn: creditScore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column creditScoreDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: da1962c6-6675-4db4-a050-33272f3eb077
+		summarizeBy: none
+		sourceColumn: creditScoreDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerId
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eb36079-d8ea-45a1-a639-ed596384ea3f
+		summarizeBy: none
+		sourceColumn: customerId
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerType
+		dataType: string
+		lineageTag: 323c3730-49cd-4909-8584-fc24733084fc
+		summarizeBy: none
+		sourceColumn: customerType
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerTypeId
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f38b078-c537-4428-a55a-b30744b39fc2
+		summarizeBy: none
+		sourceColumn: customerTypeId
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerWalletIsMigrated
+		dataType: int64
+		formatString: 0
+		lineageTag: 71b2679a-bac1-483c-84f4-c51d05dec3d3
+		summarizeBy: none
+		sourceColumn: customerWalletIsMigrated
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: dc212241-f926-44b0-88b7-0e34058f2940
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_preferred_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e7ae0a90-d13d-48cc-8090-783ad6cbc0db
+		summarizeBy: none
+		sourceColumn: customer_preferred_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_preferred_schedule_type
+		dataType: string
+		lineageTag: 4247e177-abbe-4979-b2f3-267bebe1dd40
+		summarizeBy: none
+		sourceColumn: customer_preferred_schedule_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_preferred_status
+		dataType: string
+		lineageTag: 4672515b-38ed-49a4-ab13-8497d66fb8f5
+		summarizeBy: none
+		sourceColumn: customer_preferred_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_late_current
+		dataType: double
+		lineageTag: ebdaf61e-84ea-452e-ad2d-cb3539d960f3
+		summarizeBy: none
+		sourceColumn: days_late_current
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deviceId
+		dataType: string
+		lineageTag: 1e7ae49d-9350-41e6-bee3-8c36759444c2
+		summarizeBy: none
+		sourceColumn: deviceId
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_id
+		dataType: string
+		lineageTag: 21ab5945-8f15-4335-b59c-31c8e87c1723
+		summarizeBy: none
+		sourceColumn: device_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column discountAmount
+		dataType: double
+		lineageTag: 2ecb6095-7eda-45f2-8d50-00df7a70690a
+		summarizeBy: none
+		sourceColumn: discountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dispatchDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 96565909-2786-4873-bbce-56ac4bb1697b
+		summarizeBy: none
+		sourceColumn: dispatchDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column documentType
+		dataType: string
+		lineageTag: c6ee8ebc-96dd-464c-ad6d-fa773f607d1a
+		summarizeBy: none
+		sourceColumn: documentType
+
+		annotation SummarizationSetBy = Automatic
+
+	column downpayment_amount
+		dataType: double
+		lineageTag: b9ad99b1-9912-47b4-ba17-1f7c99915c4f
+		summarizeBy: none
+		sourceColumn: downpayment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column employeePrimaryRole
+		dataType: string
+		lineageTag: 21ddd785-bb54-44d8-8cd1-dc568c9ea9c4
+		summarizeBy: none
+		sourceColumn: employeePrimaryRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_createdAt
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 22482390-28d4-4349-8084-4bcea82df030
+		summarizeBy: none
+		sourceColumn: employee_createdAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_gender
+		dataType: string
+		lineageTag: 34fbfb88-2819-4bb4-9f49-beebc99787b2
+		summarizeBy: none
+		sourceColumn: employee_gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 89d92f46-9a01-4d52-a30d-16fd7c402239
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_identificationNumber
+		dataType: string
+		lineageTag: dd97c23f-86a4-4e2b-bcdf-b7520b6297b2
+		summarizeBy: none
+		sourceColumn: employee_identificationNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_name
+		dataType: string
+		lineageTag: 75dcd663-7c7e-44cc-9fc1-cb7d19821528
+		summarizeBy: none
+		sourceColumn: employee_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_phoneNumber
+		dataType: string
+		lineageTag: b5f4fe3e-907f-4563-97ae-2fbbddc29804
+		summarizeBy: none
+		sourceColumn: employee_phoneNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_status
+		dataType: string
+		lineageTag: eb21ad79-9974-468e-ba99-b92917fc2a7e
+		summarizeBy: none
+		sourceColumn: employee_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 669ac726-c812-4986-91b1-fbbd69df2c59
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column engineer_recommendation
+		dataType: string
+		lineageTag: 44b018ff-0b54-47e0-b73d-6b884d0cbafc
+		summarizeBy: none
+		sourceColumn: engineer_recommendation
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_number_of_payments
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c875d9c-52aa-4bbf-bb52-db78831b1923
+		summarizeBy: none
+		sourceColumn: expected_number_of_payments
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_payment_amount
+		dataType: double
+		lineageTag: 20e9548b-3241-438a-a472-b4ef08b0825f
+		summarizeBy: none
+		sourceColumn: expected_payment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_payments_number
+		dataType: int64
+		formatString: 0
+		lineageTag: fdd611ac-16df-4884-9e84-88441f2103f9
+		summarizeBy: none
+		sourceColumn: expected_payments_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column externalId
+		dataType: string
+		lineageTag: 5f97fa11-45f0-469c-9ecf-47acbc1e5c8a
+		summarizeBy: none
+		sourceColumn: externalId
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_payment_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d249693b-97bd-46ff-b3cd-b80694ba6b83
+		summarizeBy: none
+		sourceColumn: first_payment_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column fullDepositDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 15998f74-4970-437d-b864-ea1e35e1e24d
+		summarizeBy: none
+		sourceColumn: fullDepositDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column funnel_status
+		dataType: string
+		lineageTag: ccae6177-3125-489f-a5d0-4fb333d7e7d9
+		summarizeBy: none
+		sourceColumn: funnel_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 674e0ff7-31c9-4606-a949-40dc646b6bc4
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column gps
+		dataType: string
+		lineageTag: d2a2aea6-87c2-4656-b2f1-f61f64b295e2
+		summarizeBy: none
+		sourceColumn: gps
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_signed_carbon_form
+		dataType: string
+		lineageTag: b8cbc385-d854-4d36-917e-19a294391a73
+		summarizeBy: none
+		sourceColumn: has_signed_carbon_form
+
+		annotation SummarizationSetBy = Automatic
+
+	column identification_number
+		dataType: string
+		lineageTag: 60937d33-b63a-4097-a3dd-a8a83b22a4a5
+		summarizeBy: none
+		sourceColumn: identification_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column installment_amount
+		dataType: double
+		lineageTag: f4f945b4-bd57-4b51-b0b5-3ddaf8b7df42
+		summarizeBy: none
+		sourceColumn: installment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column installment_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 522b4c45-c7b1-4d31-9f41-667abbbd5515
+		summarizeBy: none
+		sourceColumn: installment_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column jsfDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 1b549f5e-e92c-4c00-b547-fcde2c4f5de6
+		summarizeBy: none
+		sourceColumn: jsfDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column jsf_completed_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 79575d37-e5a2-4f40-9e14-e727cadeafee
+		summarizeBy: none
+		sourceColumn: jsf_completed_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column jsf_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 71efc9f2-eed2-46e9-a56e-4b3082e3d0d0
+		summarizeBy: none
+		sourceColumn: jsf_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column jsf_engineer
+		dataType: string
+		lineageTag: 73ad3830-97d1-4b47-86d1-5bf05bf67378
+		summarizeBy: none
+		sourceColumn: jsf_engineer
+
+		annotation SummarizationSetBy = Automatic
+
+	column jsf_id
+		dataType: string
+		lineageTag: 9e9767e7-1c5b-467f-aee6-04ce2cd2d0a9
+		summarizeBy: none
+		sourceColumn: jsf_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column jsf_status
+		dataType: string
+		lineageTag: 9fdfee0d-552a-486d-b948-3e911d3c0eba
+		summarizeBy: none
+		sourceColumn: jsf_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column jsf_type
+		dataType: string
+		lineageTag: 917a0b2f-2476-4aa2-8a61-4861a9ab3ffc
+		summarizeBy: none
+		sourceColumn: jsf_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastPaymentAmount
+		dataType: double
+		lineageTag: 3d5df5a9-3fe5-4b0a-836f-db2d053d3a62
+		summarizeBy: none
+		sourceColumn: lastPaymentAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column last_modified
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 38eba388-96dc-456f-8008-9294f6735780
+		summarizeBy: none
+		sourceColumn: last_modified
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_payment_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0d4ad092-da46-4678-895c-54535e2c7415
+		summarizeBy: none
+		sourceColumn: last_payment_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_updated_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9d1a2ec6-c8b2-4bc4-8fdf-1dfcf7e30d12
+		summarizeBy: none
+		sourceColumn: last_updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: string
+		lineageTag: 4d0942fa-3141-4e82-a402-6fe6aa85cfae
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadCreatedAt
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0b36e182-a55a-4368-8863-bc982309a34f
+		summarizeBy: none
+		sourceColumn: leadCreatedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadId
+		dataType: string
+		lineageTag: aeaf20f4-a573-4712-843d-faf81da0807c
+		summarizeBy: none
+		sourceColumn: leadId
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitude
+		dataType: string
+		lineageTag: 43267c5c-da27-4665-aa1d-fc075ab8adbc
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column nationalIdFrontPic
+		dataType: string
+		lineageTag: b1cc0a0f-918f-40ce-9ee8-268cd3c472f9
+		summarizeBy: none
+		sourceColumn: nationalIdFrontPic
+
+		annotation SummarizationSetBy = Automatic
+
+	column netsuite_account_id
+		dataType: int64
+		formatString: 0
+		lineageTag: be5136a5-c26f-40cd-9782-7d7813ba1b60
+		summarizeBy: none
+		sourceColumn: netsuite_account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column outcome_reason
+		dataType: string
+		lineageTag: a57e9e4f-e5d6-45dc-83ea-8b1505e95ac9
+		summarizeBy: none
+		sourceColumn: outcome_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column parentAccountId
+		dataType: int64
+		formatString: 0
+		lineageTag: 81d4a315-9b18-49b6-9dbe-5794c352065f
+		summarizeBy: none
+		sourceColumn: parentAccountId
+
+		annotation SummarizationSetBy = Automatic
+
+	column parish
+		dataType: string
+		lineageTag: 851673c5-28d3-4914-a254-2309b803a947
+		summarizeBy: none
+		sourceColumn: parish
+
+		annotation SummarizationSetBy = Automatic
+
+	column payg_contract1
+		dataType: string
+		lineageTag: 4cab7e9e-8320-45c0-a0ad-cf5ae4ab224f
+		summarizeBy: none
+		sourceColumn: payg_contract1
+
+		annotation SummarizationSetBy = Automatic
+
+	column payg_contract_number
+		dataType: string
+		lineageTag: 6b563540-2fa0-426f-b9a4-ce6954053bb5
+		summarizeBy: none
+		sourceColumn: payg_contract_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column payplan_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b34883f-e825-4113-b881-9f12bf21c286
+		summarizeBy: none
+		sourceColumn: payplan_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payplan_name
+		dataType: string
+		lineageTag: 59b51352-37f1-4ec2-990b-445dd712fccc
+		summarizeBy: none
+		sourceColumn: payplan_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column phoneNumber
+		dataType: string
+		lineageTag: 12e0f369-745b-4b79-be28-93b62edf236e
+		summarizeBy: none
+		sourceColumn: phoneNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column premise_id
+		dataType: string
+		lineageTag: 087160f6-61ea-479a-9368-f167df4863e2
+		summarizeBy: none
+		sourceColumn: premise_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product
+		dataType: string
+		lineageTag: c1184e45-bd9a-4a93-8535-f9a5fc8a6c1e
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column productId
+		dataType: int64
+		formatString: 0
+		lineageTag: fc57d49c-a166-48d7-a2c8-b8a42b2c74c4
+		summarizeBy: none
+		sourceColumn: productId
+
+		annotation SummarizationSetBy = Automatic
+
+	column productQty
+		dataType: int64
+		formatString: 0
+		lineageTag: 25d5a441-e56c-4923-ba8e-747e7c2d36a6
+		summarizeBy: none
+		sourceColumn: productQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column referralType
+		dataType: string
+		lineageTag: 00e2c659-0949-43b7-ac9d-d28ac3c83f5a
+		summarizeBy: none
+		sourceColumn: referralType
+
+		annotation SummarizationSetBy = Automatic
+
+	column refundAmount
+		dataType: double
+		lineageTag: ea5fac8b-d75c-41c4-96c3-391f9c58ed4a
+		summarizeBy: none
+		sourceColumn: refundAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'region 1'
+		dataType: string
+		lineageTag: 056e6cab-626e-40de-8bd8-b35f35134000
+		summarizeBy: none
+		sourceColumn: region 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column relationship_manager
+		dataType: string
+		lineageTag: 19bf6959-7fe6-47af-8928-011dbdfbcc73
+		summarizeBy: none
+		sourceColumn: relationship_manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column repossession_amount
+		dataType: double
+		lineageTag: 88e50128-7776-4e0b-9dba-1f47d0197b17
+		summarizeBy: none
+		sourceColumn: repossession_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column repossessions_reason
+		dataType: string
+		lineageTag: ad31c42d-5dc8-4bdf-9b21-ae2bd3108be3
+		summarizeBy: none
+		sourceColumn: repossessions_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c06e75be-ca1f-4f01-aeb8-4bf633d8251a
+		summarizeBy: none
+		sourceColumn: sale_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesAgents
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b2b1ebc-bfe5-4b95-98df-fe1f6e70bee0
+		summarizeBy: none
+		sourceColumn: salesAgents
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesOrderNumber
+		dataType: string
+		lineageTag: 9e814c8b-db26-4725-85a9-13a25acdc7a1
+		summarizeBy: none
+		sourceColumn: salesOrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_type
+		dataType: string
+		lineageTag: 0ef27dab-4089-483b-8c3c-2d72bcf0dfaf
+		summarizeBy: none
+		sourceColumn: state_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 3b141ce8-f719-42bb-b5a3-333c09f4907e
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcounty
+		dataType: string
+		lineageTag: 3bf63cb7-f546-4ce4-9d31-477bddc3c62c
+		summarizeBy: none
+		sourceColumn: subcounty
+
+		annotation SummarizationSetBy = Automatic
+
+	column supervisor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f57a716-e0ba-47b8-9a8d-b0a03f6de384
+		summarizeBy: none
+		sourceColumn: supervisor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supervisor_name
+		dataType: string
+		lineageTag: 455cb18e-a662-42b6-bf8c-0f9fe181d11d
+		summarizeBy: none
+		sourceColumn: supervisor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ticket_comment
+		dataType: string
+		lineageTag: f8c00c98-48da-4b7c-be17-84c897b3d8a8
+		summarizeBy: none
+		sourceColumn: ticket_comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column ticket_number
+		dataType: string
+		lineageTag: 59f2d32d-9a5b-4483-b754-63484acfdd68
+		summarizeBy: none
+		sourceColumn: ticket_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_number_payments
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ec795c6-6a94-467b-bb2b-90b2c440c752
+		summarizeBy: none
+		sourceColumn: total_number_payments
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_payment_minus_deposit
+		dataType: double
+		lineageTag: db6ebcc3-8f00-49c1-aa62-812106d13e74
+		summarizeBy: none
+		sourceColumn: total_payment_minus_deposit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column town
+		dataType: string
+		lineageTag: 3c188fc0-dbea-4fd6-b38d-64f807bc3405
+		summarizeBy: none
+		sourceColumn: town
+
+		annotation SummarizationSetBy = Automatic
+
+	column updatedAt
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8acd4b47-0cff-4187-a525-8462e183e8ab
+		summarizeBy: none
+		sourceColumn: updatedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column village
+		dataType: string
+		lineageTag: 63202fc6-ee64-40e8-bccb-498c1c6346cd
+		summarizeBy: none
+		sourceColumn: village
+
+		annotation SummarizationSetBy = Automatic
+
+	column warranty_card_pic
+		dataType: string
+		lineageTag: 681d4c28-b479-4574-975b-43314dd4f602
+		summarizeBy: none
+		sourceColumn: warranty_card_pic
+
+		annotation SummarizationSetBy = Automatic
+
+	column warranty_expiry_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a273632f-8129-44d6-8f6c-aa2947ac2606
+		summarizeBy: none
+		sourceColumn: warranty_expiry_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column writeOffReason
+		dataType: string
+		lineageTag: 1c4613e8-b9c5-4ee1-b3d4-9196ffa2b06f
+		summarizeBy: none
+		sourceColumn: writeOffReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column writeoffs_amount
+		dataType: double
+		lineageTag: 2066220e-a714-417a-bea6-ab870022e7c0
+		summarizeBy: none
+		sourceColumn: writeoffs_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Text form of account_id, the join key to the RBF dataflow.
+	column 'Account ID (text)' = FORMAT ( accounts_mv[account_id], "0" )
+		dataType: string
+		displayFolder: RBF tracking
+		lineageTag: d7441a29-515c-4723-a5f6-2c33175c7780
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Programme(s) claiming this sale, from the RBF dataflow. Shows both names when two programmes claim the same customer.
+	column 'RBF Programme' =
+			VAR Hits = DISTINCT ( SELECTCOLUMNS ( RELATEDTABLE ( RBFs_Accounts ), "@p", RBFs_Accounts[Program] ) )
+			RETURN
+			    IF (
+			        COUNTROWS ( Hits ) = 0,
+			        "Not Allocated",
+			        CONCATENATEX ( Hits, [@p], " + ", [@p], ASC )
+			    )
+		dataType: string
+		displayFolder: RBF tracking
+		lineageTag: 24d6b45b-f8cf-42ee-8003-b2407245b03a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// First day of the sale month. Uses Sale Date (Accounts); falls back to Sale Date (Sheet) only when accounts_mv has no sale date.
+	column 'Sale Month' =
+			VAR d = COALESCE ( accounts_mv[Sale Date (Accounts)], accounts_mv[Sale Date (Sheet)] )
+			RETURN IF ( ISBLANK ( d ), BLANK (), DATE ( YEAR ( d ), MONTH ( d ), 1 ) )
+		dataType: dateTime
+		formatString: mmm yyyy
+		displayFolder: RBF tracking
+		lineageTag: d454b9f8-f463-49e0-94c8-7fc266c2809c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Yes when the sale has been claimed against an RBF programme.
+	column Allocated = IF ( accounts_mv[RBF Programme] = "Not Allocated", "No", "Yes" )
+		dataType: string
+		displayFolder: RBF tracking
+		lineageTag: 5922a00a-5c95-4290-85d9-d981de5397e0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Earliest RBF programme start date claimed for this account.
+	column 'RBF Start Date' = CALCULATE ( MIN ( RBFs_Accounts[startDate] ) )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b624c7c0-ead6-4f45-bf02-f2f61481b0e5
+		summarizeBy: none
+
+	/// Latest RBF programme end date claimed for this account.
+	column 'RBF End Date' = CALCULATE ( MAX ( RBFs_Accounts[endDate] ) )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b359bfc1-ae82-49b7-abac-0e99b76d3eee
+		summarizeBy: none
+
+	/// Sale date from accounts_mv (system of record, most accurate).
+	column 'Sale Date (Accounts)' = accounts_mv[sale_date]
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		displayFolder: RBF tracking
+		lineageTag: dfb4c2ac-ab09-410a-b0f7-bb08df17bfb6
+
+	/// Sale date as recorded in the RBF register sheet. Earliest date if the account appears on more than one register row.
+	column 'Sale Date (Sheet)' = MINX ( RELATEDTABLE ( RBFs_Accounts ), RBFs_Accounts[saleDate] )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		displayFolder: RBF tracking
+		lineageTag: 1b228007-3937-4d72-8a09-26fdd6417377
+
+	/// Date (no time) to filter the report on. Sale Date (Accounts) when present; otherwise Sale Date (Sheet); for allocated (submitted) accounts with neither, the account created date - so every submitted account is counted.
+	column 'Sale Date (Report)' =
+			VAR d =
+			    COALESCE (
+			        accounts_mv[Sale Date (Accounts)],
+			        accounts_mv[Sale Date (Sheet)],
+			        IF ( accounts_mv[Allocated] = "Yes", accounts_mv[createdAt] )
+			    )
+			RETURN IF ( ISBLANK ( d ), BLANK (), DATE ( YEAR ( d ), MONTH ( d ), DAY ( d ) ) )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		displayFolder: RBF tracking
+		lineageTag: 509c374b-4643-4c56-8d89-c6edadbdedd0
+
+	/// JSF date as recorded in the RBF register sheet (earliest if listed more than once). Blank for Not Allocated accounts - safe to use in tables that must show unallocated rows.
+	column 'JSF Date (Sheet)' = MINX ( RELATEDTABLE ( RBFs_Accounts ), RBFs_Accounts[jsfDate] )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		displayFolder: RBF tracking
+		lineageTag: 007d5569-b1f9-4228-8b26-a7999d3422b1
+		summarizeBy: none
+
+	/// customer_name with 'fancy font' Unicode letters/digits (bold, italic, sans-serif, etc. - including the garbled Hangul-looking versions from the source) converted back to plain A-Z, a-z, 0-9. Use this in visuals, slicers and exports.
+	column 'Customer Name (Clean)' =
+			VAR n = accounts_mv[customer_name]
+			RETURN
+			    IF (
+			        ISBLANK ( n ),
+			        BLANK (),
+			        CONCATENATEX (
+			            ADDCOLUMNS ( GENERATESERIES ( 1, LEN ( n ) ), "@ch", MID ( n, [Value], 1 ), "@c", UNICODE ( MID ( n, [Value], 1 ) ) ),
+			            VAR raw = [@c]
+			            VAR c = IF ( raw >= 56320 && raw <= 57343, raw - 56320 + 54272, raw ) -- real low surrogate -> same range as garbled form
+			            VAR o = c - 54272 -- offset into Mathematical Alphanumeric Symbols (U+1D400)
+			            RETURN
+			                SWITCH (
+			                    TRUE (),
+			                    raw = 55349, "", -- high surrogate of a real pair, drop it
+			                    c < 54272 || c > 55295, [@ch], -- ordinary character, keep
+			                    o < 676, IF ( MOD ( o, 52 ) < 26, UNICHAR ( 65 + MOD ( o, 52 ) ), UNICHAR ( 71 + MOD ( o, 52 ) ) ),
+			                    c >= 55246, UNICHAR ( 48 + MOD ( c - 55246, 10 ) ),
+			                    [@ch]
+			                ),
+			            "",
+			            [Value], ASC
+			        )
+			    )
+		dataType: string
+		lineageTag: cb1003fe-a673-4891-a80b-39b6a422c232
+		summarizeBy: none
+
+	column Sales_channel
+		dataType: string
+		lineageTag: ef66faf3-4d1f-43cc-8b9c-dd260794cd18
+		summarizeBy: none
+		sourceColumn: Sales_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column kyc_status
+		dataType: string
+		lineageTag: ab1199f4-f0b3-4c63-bf4d-0141159df175
+		summarizeBy: none
+		sourceColumn: kyc_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column tranche
+		dataType: string
+		lineageTag: afb59143-eb68-44da-b218-27f737c1340b
+		summarizeBy: none
+		sourceColumn: tranche
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Unit status from the RBF register, on the sales table so a slicer filters every visual. One value per account: approved > submitted > rejected (UECCC claim status), then paid off > sustainable > unsustainable (sustainability status). Allocated accounts with no status show 'No Status'; unallocated show 'Not Allocated'.
+	column 'Unit Status' =
+			VAR s =
+			    SELECTCOLUMNS ( RELATEDTABLE ( RBFs_Accounts ), "@s", LOWER ( TRIM ( RBFs_Accounts[unitStatus] ) ) )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        accounts_mv[Allocated] = "No", "Not Allocated",
+			        "approved" IN s, "Approved",
+			        "submitted" IN s, "Submitted",
+			        "rejected" IN s, "Rejected",
+			        "paid off" IN s, "Paid Off",
+			        "sustainable" IN s, "Sustainable",
+			        "unsustainable" IN s, "Unsustainable",
+			        "No Status"
+			    )
+		dataType: string
+		displayFolder: RBF tracking
+		lineageTag: 8aff1ea4-3153-4e95-905b-209c2952d785
+		summarizeBy: none
+
+	/// Which kind of status [Unit Status] holds, from the RBF register: UECCC Claim Status or Sustainability Status. Blank when the account has no status.
+	column 'Unit Status Type' =
+			SWITCH (
+			    accounts_mv[Unit Status],
+			    "Approved", "UECCC Claim Status",
+			    "Submitted", "UECCC Claim Status",
+			    "Rejected", "UECCC Claim Status",
+			    "Paid Off", "Sustainability Status",
+			    "Sustainable", "Sustainability Status",
+			    "Unsustainable", "Sustainability Status",
+			    BLANK ()
+			)
+		dataType: string
+		displayFolder: RBF tracking
+		lineageTag: f327eed8-05d5-4129-8e89-db0f2689fa9b
+		summarizeBy: none
+
+	column Total_Price
+		dataType: double
+		lineageTag: fb62ba2b-2138-4326-a5a5-d8f57739b927
+		summarizeBy: sum
+		sourceColumn: Total_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column boqcreatedAt
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7afc96fa-adc9-4305-b3bd-a651916f7aa7
+		summarizeBy: none
+		sourceColumn: boqcreatedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column boqdate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 552945f2-4355-4a31-b1a8-ab718c8674b1
+		summarizeBy: none
+		sourceColumn: boqdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column cash_value
+		dataType: double
+		lineageTag: 29173a88-dd48-4546-bff2-614506c49f0d
+		summarizeBy: sum
+		sourceColumn: cash_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discountCode
+		dataType: string
+		lineageTag: 102530e8-5ad9-41fb-8d24-822fe4855a92
+		summarizeBy: none
+		sourceColumn: discountCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column discountContext
+		dataType: string
+		lineageTag: 27900f88-f2a2-4b70-b568-c5ab87a52038
+		summarizeBy: none
+		sourceColumn: discountContext
+
+		annotation SummarizationSetBy = Automatic
+
+	column discountName
+		dataType: string
+		lineageTag: 703a4bce-d662-4674-ae09-c2b40990ab64
+		summarizeBy: none
+		sourceColumn: discountName
+
+		annotation SummarizationSetBy = Automatic
+
+	column dob
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7be1ed76-4d9e-43c5-9fd9-77b1af74f676
+		summarizeBy: none
+		sourceColumn: dob
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition accounts_mv = m
+		mode: import
+		source =
+				let
+				    // ===== CONFIG =====
+				    ColumnsToFix = {"customer_name"},   // add more text columns here if needed
+				
+				    // Sales-region grouping used by the "by region" visuals.
+				    // The dataflow only fills it for Kenya (counties -> North Rift, Eastern, ...).
+				    // For the countries listed here, a blank grouping is filled from the fallback column
+				    // (Uganda's Region already holds Northern / Central / Eastern / Western).
+				    RegionGroupColumn       = "region 1",
+				    RegionFallbackColumn    = "Region",
+				    RegionFallbackCountries = {"uganda"},   // lower-case companyRegion values
+				
+				    // ===== SOURCE =====
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"e6f716db-6042-41b8-b4b1-633806e1dd39" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="e6f716db-6042-41b8-b4b1-633806e1dd39"]}[Data],
+				    accounts_mv_ = #"e6f716db-6042-41b8-b4b1-633806e1dd39"{[entity="accounts_mv",version=""]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(accounts_mv_,{"country_name"}),
+				
+				    // ===== FIX "FANCY FONT" TEXT (e.g. 햩허헁헇 -> John) =====
+				    FixFancyText = (t as nullable text) as nullable text =>
+				        if t = null then null
+				        else Text.Combine(
+				            List.Transform(
+				                Text.ToList(t),
+				                (ch) =>
+				                    let
+				                        raw = Character.ToNumber(ch),
+				                        c   = if raw >= 56320 and raw <= 57343 then raw - 56320 + 54272 else raw,
+				                        o   = c - 54272
+				                    in
+				                        if raw = 55349 then ""
+				                        else if c < 54272 or c > 55295 then ch
+				                        else if o < 676 then
+				                            (if Number.Mod(o, 52) < 26
+				                                then Character.FromNumber(65 + Number.Mod(o, 52))
+				                                else Character.FromNumber(71 + Number.Mod(o, 52)))
+				                        else if c >= 55246 then
+				                            Character.FromNumber(48 + Number.Mod(c - 55246, 10))
+				                        else ch
+				            )
+				        ),
+				
+				    #"Fixed Fancy Text" = Table.TransformColumns(
+				        #"Removed Columns",
+				        List.Transform(ColumnsToFix, each {_, FixFancyText, type nullable text})
+				    ),
+				
+				    // ===== FILL SALES-REGION GROUPING FOR COUNTRIES THE DATAFLOW SKIPS =====
+				    #"Filled Region Group" = Table.ReplaceValue(
+				        #"Fixed Fancy Text",
+				        each Record.Field(_, RegionGroupColumn),
+				        each
+				            let
+				                current  = Record.Field(_, RegionGroupColumn),
+				                country  = Text.Lower(Text.Trim(Text.From(Record.FieldOrDefault(_, "companyRegion", "") ?? ""))),
+				                fallback = Record.Field(_, RegionFallbackColumn)
+				            in
+				                if (current = null or Text.Trim(Text.From(current)) = "")
+				                    and List.Contains(RegionFallbackCountries, country)
+				                then fallback
+				                else current,
+				        Replacer.ReplaceValue,
+				        {RegionGroupColumn}
+				    )
+				in
+				    #"Filled Region Group"
+

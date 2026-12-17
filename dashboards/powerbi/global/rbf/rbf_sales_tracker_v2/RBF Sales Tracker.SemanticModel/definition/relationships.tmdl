@@ -1,0 +1,13 @@
+relationship RBF_accountId_to_accounts_mv
+	fromColumn: RBFs_Accounts.accountId
+	toColumn: accounts_mv.'Account ID (text)'
+
+relationship RBFProgram_to_Bridge
+	fromColumn: 'RBF Account Program'.Program
+	toColumn: 'RBF Program'.Program
+
+relationship Bridge_to_accounts_mv
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'RBF Account Program'.'Account ID'
+	toColumn: accounts_mv.'Account ID (text)'
+
