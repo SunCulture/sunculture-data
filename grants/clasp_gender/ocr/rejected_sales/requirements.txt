@@ -1,0 +1,8 @@
+pandas
+openpyxl
+requests
+rapidfuzz
+easyocr
+opencv-python>=4.8
+pillow
+anthropic
