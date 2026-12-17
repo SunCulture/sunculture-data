@@ -1714,51 +1714,6 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "ab80253092e83ea6ee6a",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "accounts_mv"
-                        }
-                      },
-                      "Property": "gps"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "cee92c6046a300ab7bac",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "accounts_mv"
-                        }
-                      },
-                      "Property": "latitude"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "20bcaa20d1c4304cd116",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "accounts_mv"
-                        }
-                      },
-                      "Property": "longitude"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
                   "name": "7e991fed01a04907e60b",
                   "type": "Categorical",
                   "expression": {

@@ -447,51 +447,6 @@
               "queryRef": "accounts_mv.town",
               "nativeQueryRef": "Town",
               "displayName": "Town"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "accounts_mv"
-                    }
-                  },
-                  "Property": "gps"
-                }
-              },
-              "queryRef": "accounts_mv.gps",
-              "nativeQueryRef": "gps",
-              "displayName": "GPS"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "accounts_mv"
-                    }
-                  },
-                  "Property": "latitude"
-                }
-              },
-              "queryRef": "accounts_mv.latitude",
-              "nativeQueryRef": "latitude",
-              "displayName": "Latitude"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "accounts_mv"
-                    }
-                  },
-                  "Property": "longitude"
-                }
-              },
-              "queryRef": "accounts_mv.longitude",
-              "nativeQueryRef": "longitude",
-              "displayName": "Longitude"
             }
           ],
           "showAll": true
@@ -1317,48 +1272,6 @@
               }
             },
             "Property": "town"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "60841c51385107967621",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "accounts_mv"
-              }
-            },
-            "Property": "gps"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "0146e86189db87ffa94d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "accounts_mv"
-              }
-            },
-            "Property": "latitude"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "dede5018e76c6d3f1eda",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "accounts_mv"
-              }
-            },
-            "Property": "longitude"
           }
         },
         "type": "Categorical"

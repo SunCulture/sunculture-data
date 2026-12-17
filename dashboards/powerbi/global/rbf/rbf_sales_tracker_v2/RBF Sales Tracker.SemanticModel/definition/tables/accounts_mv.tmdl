@@ -139,14 +139,6 @@ table accounts_mv
 
 		annotation SummarizationSetBy = Automatic
 
-	column gps
-		dataType: string
-		lineageTag: d2a2aea6-87c2-4656-b2f1-f61f64b295e2
-		summarizeBy: none
-		sourceColumn: gps
-
-		annotation SummarizationSetBy = Automatic
-
 	column jsfDate
 		dataType: string
 		lineageTag: 1b549f5e-e92c-4c00-b547-fcde2c4f5de6
@@ -160,22 +152,6 @@ table accounts_mv
 		lineageTag: 9fdfee0d-552a-486d-b948-3e911d3c0eba
 		summarizeBy: none
 		sourceColumn: jsf_status
-
-		annotation SummarizationSetBy = Automatic
-
-	column latitude
-		dataType: string
-		lineageTag: 4d0942fa-3141-4e82-a402-6fe6aa85cfae
-		summarizeBy: none
-		sourceColumn: latitude
-
-		annotation SummarizationSetBy = Automatic
-
-	column longitude
-		dataType: string
-		lineageTag: 43267c5c-da27-4665-aa1d-fc075ab8adbc
-		summarizeBy: none
-		sourceColumn: longitude
 
 		annotation SummarizationSetBy = Automatic
 
@@ -419,7 +395,7 @@ table accounts_mv
 				        {RegionGroupColumn}
 				    ),
 				    // Only the columns this report uses (the dataflow also holds ID photos, next of kin, phone and credit data)
-				    #"Kept Columns" = Table.SelectColumns(#"Filled Region Group", {"Region", "Department_name", "Full_Deposit_Date", "LeadSource", "accountRef", "accountType", "account_id", "category", "companyRegion", "createdAt", "customerId", "customerType", "customer_name", "deviceId", "employee_name", "engineer_recommendation", "gender", "gps", "jsfDate", "jsf_status", "latitude", "longitude", "product", "productQty", "region 1", "sale_date", "status", "town"}, MissingField.Ignore),
+				    #"Kept Columns" = Table.SelectColumns(#"Filled Region Group", {"Region", "Department_name", "Full_Deposit_Date", "LeadSource", "accountRef", "accountType", "account_id", "category", "companyRegion", "createdAt", "customerId", "customerType", "customer_name", "deviceId", "employee_name", "engineer_recommendation", "gender", "jsfDate", "jsf_status", "product", "productQty", "region 1", "sale_date", "status", "town"}, MissingField.Ignore),
 				    // Only accounts listed in the RBF register (funded programmes and Unfunded Unit); other sales are not part of this report
 				    RegisterIds = Table.Distinct(Table.FromList(List.Transform(RBFs_Accounts[accountId], each Text.Trim(Text.From(_))), Splitter.SplitByNothing(), {"_rbf_key"})),
 				    #"With Key" = Table.AddColumn(#"Kept Columns", "_acc_key", each Text.From([account_id]), type text),
