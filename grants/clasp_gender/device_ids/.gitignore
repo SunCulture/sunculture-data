@@ -1,0 +1,6 @@
+# Run logs and keys stay local.
+*.log
+credentials*.json
+oauth_credentials*.json
+.env
+__pycache__/
