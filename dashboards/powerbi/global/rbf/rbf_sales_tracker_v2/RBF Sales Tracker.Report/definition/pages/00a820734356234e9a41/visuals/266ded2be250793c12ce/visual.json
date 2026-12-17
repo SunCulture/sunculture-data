@@ -22,11 +22,11 @@
                       "Entity": "accounts_mv"
                     }
                   },
-                  "Property": "sale_date"
+                  "Property": "Sale Date (Report)"
                 }
               },
-              "queryRef": "accounts_mv.sale_date",
-              "nativeQueryRef": "sale_date",
+              "queryRef": "accounts_mv.Sale Date (Report)",
+              "nativeQueryRef": "Sale Date (Report)",
               "active": true
             }
           ]
@@ -42,7 +42,7 @@
                     "Entity": "accounts_mv"
                   }
                 },
-                "Property": "sale_date"
+                "Property": "Sale Date (Report)"
               }
             },
             "direction": "Ascending"
@@ -89,13 +89,6 @@
                 }
               }
             },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "textSize": {
               "expr": {
                 "Literal": {
@@ -124,13 +117,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             },
@@ -215,6 +201,30 @@
                   "expr": {
                     "Literal": {
                       "Value": "'#1F2326'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "slider": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#37858D'"
                     }
                   }
                 }

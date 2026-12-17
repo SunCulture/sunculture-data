@@ -25,7 +25,7 @@ One page, **RBF Allocation**, 1280 × 1032, SunCulture theme. No sidebar, becaus
 | Charts (one row) | Chart 1: #Accounts by RBF Programme · Chart 2: #Allocated Accounts by Country · Chart 3: #Allocated Accounts by Region · Chart 4: #Allocated Accounts by Account Status |
 | Table 1: Customer Details | One row per account: programme, RBF start / end, unit status, sale and JSF dates (accounts and sheet), product, region, engineer, account status |
 
-**Slicer pane** (a hidden group, opened over the header band only): Country, Region, Sale Date, RBF Program, Unit Status, Account Status, Product, Account Type, Customer Type, Gender, Department, Lead Source, Account ID, Customer Name, Device ID. **Reset** clears every slicer; **Hide** closes the pane.
+**Slicer pane** (a hidden group, opened over the header band only): Country, Region, Sale Date, RBF Program, Unit Status, Account Status, Product, Account Type, Customer Type, Gender, Department, Lead Source, Account Ref, Customer Name, Device ID. Sale Date is a Between slicer (two date boxes and a slider) on `Sale Date (Report)`: the sale date in `accounts_mv`, else the register sale date, else the account created date, so every account can be picked by date. **Reset** clears every slicer; **Hide** closes the pane.
 
 **Page filter:** country is not `civ`.
 
@@ -52,7 +52,6 @@ Relationships: `RBFs_Accounts[accountId]` → `accounts_mv[Account ID (text)]`; 
 
 ## Open questions
 
-1. **Sale Date slicer** filters `sale_date` from `accounts_mv`. About 470 register accounts have no sale date there, so they drop out as soon as a date range is picked. `Sale Date (Report)` falls back to the register sale date and then the account created date. Should the slicer use it?
-2. **Reset** uses *Clear all slicers*. There is no default date on this page, so nothing is lost, but if a default date is wanted, Reset should become a bookmark (as on the Operations Dashboard).
-3. **Combined programmes:** one account is in both BGFA and UECCC. Chart 1 counts it under each and as `BGFA + UECCC`, the same as the sheet. Keep the combined bar?
-4. **Register quality:** 41 repeated UECCC lines, and 4 register accounts with no `accounts_mv` row (63107, 158664, 159575, 181537). The fix belongs in the register / pipeline; the report already counts each account once.
+1. **Reset** uses *Clear all slicers*. There is no default date on this page, so nothing is lost, but if a default date is wanted, Reset should become a bookmark (as on the Operations Dashboard).
+2. **Combined programmes:** one account is in both BGFA and UECCC. Chart 1 counts it under each and as `BGFA + UECCC`, the same as the sheet. Keep the combined bar?
+3. **Register quality:** 41 repeated UECCC lines, and 4 register accounts with no `accounts_mv` row (63107, 158664, 159575, 181537). The fix belongs in the register / pipeline; the report already counts each account once.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17 (later)
+
+- **Changed** Sale Date slicer to `Sale Date (Report)`, a date column, so it shows as Between (date boxes and slider). `sale_date` in `accounts_mv` is text, which made the slicer a list. Accounts with no sale date in `accounts_mv` now use the register sale date or the created date instead of dropping out.
+- **Changed** Account ID slicer to Account Ref.
+- **Changed** slicer labels and choices no longer bold, as on Operations and Carbon.
+- **Fixed** active-filter count: now counts the Region slicer (`region 1`) and Account Ref.
+
 ## 2026-12-17
 
 Revamp of the RBF Sales Tracker. Checked against the open model after refresh: every programme matches the RBF register sheet (counting each account once), 20,082 accounts, 15,382 allocated, 4,700 Unfunded Units.

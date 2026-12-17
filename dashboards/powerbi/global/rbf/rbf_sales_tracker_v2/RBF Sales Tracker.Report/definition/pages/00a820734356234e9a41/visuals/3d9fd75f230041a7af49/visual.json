@@ -22,11 +22,11 @@
                       "Entity": "accounts_mv"
                     }
                   },
-                  "Property": "Account ID (text)"
+                  "Property": "accountRef"
                 }
               },
-              "queryRef": "accounts_mv.Account ID (text)",
-              "nativeQueryRef": "Account ID (text)",
+              "queryRef": "accounts_mv.accountRef",
+              "nativeQueryRef": "accountRef",
               "active": true
             }
           ]
@@ -60,7 +60,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Account Id'"
+                  "Value": "'Account Ref'"
                 }
               }
             },
@@ -68,13 +68,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             },
@@ -106,13 +99,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             },

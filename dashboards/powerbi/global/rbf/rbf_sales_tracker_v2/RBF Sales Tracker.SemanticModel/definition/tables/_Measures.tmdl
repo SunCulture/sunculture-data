@@ -162,9 +162,9 @@ table _Measures
 			VAR FilterUnitStatus = INT ( ISFILTERED ( accounts_mv[Unit Status] ) || ISFILTERED ( RBFs_Accounts[unitStatus] ) )
 			
 			-- accounts_mv slicers
-			VAR FilterRegion = INT ( ISFILTERED ( accounts_mv[Region] ) )
+			VAR FilterRegion = INT ( ISFILTERED ( accounts_mv[Region] ) || ISFILTERED ( accounts_mv[region 1] ) )
 			VAR FilterGender = INT ( ISFILTERED ( accounts_mv[gender] ) )
-			VAR FilterAccountId = INT ( ISFILTERED ( accounts_mv[account_id] ) || ISFILTERED ( accounts_mv[Account ID (text)] ) )
+			VAR FilterAccountId = INT ( ISFILTERED ( accounts_mv[account_id] ) || ISFILTERED ( accounts_mv[Account ID (text)] ) || ISFILTERED ( accounts_mv[accountRef] ) )
 			VAR FilterCustomerType = INT ( ISFILTERED ( accounts_mv[customerType] ) )
 			VAR FilterAccountType = INT ( ISFILTERED ( accounts_mv[accountType] ) )
 			VAR FilterAccountStatus = INT ( ISFILTERED ( accounts_mv[status] ) )

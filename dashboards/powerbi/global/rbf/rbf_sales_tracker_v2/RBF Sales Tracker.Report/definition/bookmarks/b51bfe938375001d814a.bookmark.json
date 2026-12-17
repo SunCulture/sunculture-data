@@ -344,7 +344,7 @@
                           "Entity": "accounts_mv"
                         }
                       },
-                      "Property": "Account ID (text)"
+                      "Property": "accountRef"
                     }
                   },
                   "howCreated": 0
@@ -379,7 +379,7 @@
                           "Entity": "accounts_mv"
                         }
                       },
-                      "Property": "Account ID (text)"
+                      "Property": "accountRef"
                     }
                   }
                 ]

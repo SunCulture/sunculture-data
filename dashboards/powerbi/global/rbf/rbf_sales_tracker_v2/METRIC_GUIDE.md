@@ -56,4 +56,4 @@ One row per account. Unit Status comes from the register: Approved, Submitted or
 
 - **Repeated lines:** the register can list an account more than once under the same programme. The report counts the account once. Counting register rows gives a higher number.
 - **Slicers:** the register has no filters; the report follows the slicers.
-- **Sale Date slicer:** accounts with no sale date in `accounts_mv` drop out when a date range is picked (see README, open question 1).
+- **Sale Date slicer:** uses the sale date in `accounts_mv`; where that is blank, the register sale date; where both are blank, the account created date.
