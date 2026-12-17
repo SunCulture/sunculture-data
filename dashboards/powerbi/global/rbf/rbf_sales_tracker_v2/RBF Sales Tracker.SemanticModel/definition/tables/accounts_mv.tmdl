@@ -1,0 +1,433 @@
+table accounts_mv
+	lineageTag: fe181bbb-b7c7-4155-8f63-6b682d143fd5
+
+	column Region
+		dataType: string
+		lineageTag: 1952e1ba-a4bc-443d-834c-799f88c446d6
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department_name
+		dataType: string
+		lineageTag: 1c464c6a-eb15-42de-97c2-c367afc5ec93
+		summarizeBy: none
+		sourceColumn: Department_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Full_Deposit_Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8fafba15-b2af-4869-a07e-48f8f195300a
+		summarizeBy: none
+		sourceColumn: Full_Deposit_Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadSource
+		dataType: string
+		lineageTag: ea68cbef-ff93-45e6-bae4-5066e92d9433
+		summarizeBy: none
+		sourceColumn: LeadSource
+
+		annotation SummarizationSetBy = Automatic
+
+	column accountRef
+		dataType: string
+		lineageTag: f46206f0-8354-4705-91ae-c2b5b18e446d
+		summarizeBy: none
+		sourceColumn: accountRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column accountType
+		dataType: string
+		lineageTag: 9239c1c7-7ceb-4f41-b922-186617b5f0e3
+		summarizeBy: none
+		sourceColumn: accountType
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_id
+		dataType: string
+		lineageTag: f04f0f5e-d27b-4337-b516-0ca98e19ddc3
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 53875603-44c6-4842-8616-7b71ad6d2f40
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column companyRegion
+		dataType: string
+		lineageTag: 779b96ba-5c43-4d28-aec8-1c6997839e01
+		summarizeBy: none
+		sourceColumn: companyRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdAt
+		dataType: string
+		lineageTag: f5a861bb-b7f9-4895-b81b-ad8cc65aca1b
+		summarizeBy: none
+		sourceColumn: createdAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerId
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eb36079-d8ea-45a1-a639-ed596384ea3f
+		summarizeBy: none
+		sourceColumn: customerId
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerType
+		dataType: string
+		lineageTag: 323c3730-49cd-4909-8584-fc24733084fc
+		summarizeBy: none
+		sourceColumn: customerType
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: dc212241-f926-44b0-88b7-0e34058f2940
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column deviceId
+		dataType: string
+		lineageTag: 1e7ae49d-9350-41e6-bee3-8c36759444c2
+		summarizeBy: none
+		sourceColumn: deviceId
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_name
+		dataType: string
+		lineageTag: 75dcd663-7c7e-44cc-9fc1-cb7d19821528
+		summarizeBy: none
+		sourceColumn: employee_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column engineer_recommendation
+		dataType: string
+		lineageTag: 44b018ff-0b54-47e0-b73d-6b884d0cbafc
+		summarizeBy: none
+		sourceColumn: engineer_recommendation
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 674e0ff7-31c9-4606-a949-40dc646b6bc4
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column jsfDate
+		dataType: string
+		lineageTag: 1b549f5e-e92c-4c00-b547-fcde2c4f5de6
+		summarizeBy: none
+		sourceColumn: jsfDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column jsf_status
+		dataType: string
+		lineageTag: 9fdfee0d-552a-486d-b948-3e911d3c0eba
+		summarizeBy: none
+		sourceColumn: jsf_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column product
+		dataType: string
+		lineageTag: c1184e45-bd9a-4a93-8535-f9a5fc8a6c1e
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column productQty
+		dataType: int64
+		formatString: 0
+		lineageTag: 25d5a441-e56c-4923-ba8e-747e7c2d36a6
+		summarizeBy: none
+		sourceColumn: productQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'region 1'
+		dataType: string
+		lineageTag: 056e6cab-626e-40de-8bd8-b35f35134000
+		summarizeBy: none
+		sourceColumn: region 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_date
+		dataType: string
+		lineageTag: c06e75be-ca1f-4f01-aeb8-4bf633d8251a
+		summarizeBy: none
+		sourceColumn: sale_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 3b141ce8-f719-42bb-b5a3-333c09f4907e
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column town
+		dataType: string
+		lineageTag: 3c188fc0-dbea-4fd6-b38d-64f807bc3405
+		summarizeBy: none
+		sourceColumn: town
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account ID (text)' = FORMAT ( accounts_mv[account_id], "0" )
+		dataType: string
+		displayFolder: RBF tracking
+		lineageTag: d7441a29-515c-4723-a5f6-2c33175c7780
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Programme(s) claiming this sale, from the RBF dataflow. Shows both names when two programmes claim the same customer.
+	column 'RBF Programme' =
+			VAR Hits = DISTINCT ( SELECTCOLUMNS ( RELATEDTABLE ( RBFs_Accounts ), "@p", RBFs_Accounts[Program] ) )
+			RETURN
+			    IF (
+			        COUNTROWS ( Hits ) = 0,
+			        "Unfunded Unit",
+			        CONCATENATEX ( Hits, [@p], " + ", [@p], ASC )
+			    )
+		dataType: string
+		displayFolder: RBF tracking
+		lineageTag: 24d6b45b-f8cf-42ee-8003-b2407245b03a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// First day of the sale month. Uses Sale Date (Accounts); falls back to Sale Date (Sheet) only when accounts_mv has no sale date.
+	column Allocated = IF ( accounts_mv[RBF Programme] = "Unfunded Unit", "No", "Yes" )
+		dataType: string
+		displayFolder: RBF tracking
+		lineageTag: 5922a00a-5c95-4290-85d9-d981de5397e0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Earliest RBF programme start date claimed for this account.
+	column 'RBF Start Date' = CALCULATE ( MIN ( RBFs_Accounts[startDate] ) )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b624c7c0-ead6-4f45-bf02-f2f61481b0e5
+		summarizeBy: none
+
+	/// Latest RBF programme end date claimed for this account.
+	column 'RBF End Date' = CALCULATE ( MAX ( RBFs_Accounts[endDate] ) )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b359bfc1-ae82-49b7-abac-0e99b76d3eee
+		summarizeBy: none
+
+	/// Sale date from accounts_mv (system of record, most accurate).
+	column 'Sale Date (Accounts)' = accounts_mv[sale_date]
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		displayFolder: RBF tracking
+		lineageTag: dfb4c2ac-ab09-410a-b0f7-bb08df17bfb6
+
+	/// Sale date as recorded in the RBF register sheet. Earliest date if the account appears on more than one register row.
+	column 'Sale Date (Sheet)' = MINX ( RELATEDTABLE ( RBFs_Accounts ), RBFs_Accounts[saleDate] )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		displayFolder: RBF tracking
+		lineageTag: 1b228007-3937-4d72-8a09-26fdd6417377
+
+	/// Date (no time) to filter the report on. Sale Date (Accounts) when present; otherwise Sale Date (Sheet); with neither, the account created date - so every register account is counted.
+	column 'Sale Date (Report)' =
+			VAR d =
+			    COALESCE (
+			        accounts_mv[Sale Date (Accounts)],
+			        accounts_mv[Sale Date (Sheet)],
+			        accounts_mv[createdAt]
+			    )
+			RETURN IF ( ISBLANK ( d ), BLANK (), DATE ( YEAR ( d ), MONTH ( d ), DAY ( d ) ) )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		displayFolder: RBF tracking
+		lineageTag: 509c374b-4643-4c56-8d89-c6edadbdedd0
+
+	/// JSF date as recorded in the RBF register sheet (earliest if listed more than once). Earliest date across the account's register rows.
+	column 'JSF Date (Sheet)' = MINX ( RELATEDTABLE ( RBFs_Accounts ), RBFs_Accounts[jsfDate] )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		displayFolder: RBF tracking
+		lineageTag: 007d5569-b1f9-4228-8b26-a7999d3422b1
+		summarizeBy: none
+
+	/// customer_name with 'fancy font' Unicode letters/digits (bold, italic, sans-serif, etc. - including the garbled Hangul-looking versions from the source) converted back to plain A-Z, a-z, 0-9. Use this in visuals, slicers and exports.
+	column 'Unit Status' =
+			VAR s =
+			    SELECTCOLUMNS ( RELATEDTABLE ( RBFs_Accounts ), "@s", LOWER ( TRIM ( RBFs_Accounts[unitStatus] ) ) )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        accounts_mv[Allocated] = "No", "Unfunded Unit",
+			        "approved" IN s, "Approved",
+			        "submitted" IN s, "Submitted",
+			        "rejected" IN s, "Rejected",
+			        "paid off" IN s, "Paid Off",
+			        "sustainable" IN s, "Sustainable",
+			        "unsustainable" IN s, "Unsustainable",
+			        "No Status"
+			    )
+		dataType: string
+		displayFolder: RBF tracking
+		lineageTag: 8aff1ea4-3153-4e95-905b-209c2952d785
+		summarizeBy: none
+
+	/// Which kind of status [Unit Status] holds, from the RBF register: UECCC Claim Status or Sustainability Status. Blank when the account has no status.
+	column 'Unit Status Type' =
+			SWITCH (
+			    accounts_mv[Unit Status],
+			    "Approved", "UECCC Claim Status",
+			    "Submitted", "UECCC Claim Status",
+			    "Rejected", "UECCC Claim Status",
+			    "Paid Off", "Sustainability Status",
+			    "Sustainable", "Sustainability Status",
+			    "Unsustainable", "Sustainability Status",
+			    BLANK ()
+			)
+		dataType: string
+		displayFolder: RBF tracking
+		lineageTag: f327eed8-05d5-4129-8e89-db0f2689fa9b
+		summarizeBy: none
+
+	partition accounts_mv = m
+		mode: import
+		source =
+				let
+				    // ===== CONFIG =====
+				    ColumnsToFix = {"customer_name"},   // add more text columns here if needed
+				
+				    // Sales-region grouping used by the "by region" visuals.
+				    // The dataflow only fills it for Kenya (counties -> North Rift, Eastern, ...).
+				    // For the countries listed here, a blank grouping is filled from the fallback column
+				    // (Uganda's Region already holds Northern / Central / Eastern / Western).
+				    RegionGroupColumn       = "region 1",
+				    RegionFallbackColumn    = "Region",
+				    RegionFallbackCountries = {"uganda"},   // lower-case companyRegion values
+				
+				    // ===== SOURCE =====
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"e6f716db-6042-41b8-b4b1-633806e1dd39" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="e6f716db-6042-41b8-b4b1-633806e1dd39"]}[Data],
+				    accounts_mv_ = #"e6f716db-6042-41b8-b4b1-633806e1dd39"{[entity="accounts_mv",version=""]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(accounts_mv_,{"country_name"}),
+				
+				    // ===== FIX "FANCY FONT" TEXT (e.g. 햩허헁헇 -> John) =====
+				    FixFancyText = (t as nullable text) as nullable text =>
+				        if t = null then null
+				        else Text.Combine(
+				            List.Transform(
+				                Text.ToList(t),
+				                (ch) =>
+				                    let
+				                        raw = Character.ToNumber(ch),
+				                        c   = if raw >= 56320 and raw <= 57343 then raw - 56320 + 54272 else raw,
+				                        o   = c - 54272
+				                    in
+				                        if raw = 55349 then ""
+				                        else if c < 54272 or c > 55295 then ch
+				                        else if o < 676 then
+				                            (if Number.Mod(o, 52) < 26
+				                                then Character.FromNumber(65 + Number.Mod(o, 52))
+				                                else Character.FromNumber(71 + Number.Mod(o, 52)))
+				                        else if c >= 55246 then
+				                            Character.FromNumber(48 + Number.Mod(c - 55246, 10))
+				                        else ch
+				            )
+				        ),
+				
+				    #"Fixed Fancy Text" = Table.TransformColumns(
+				        #"Removed Columns",
+				        List.Transform(ColumnsToFix, each {_, FixFancyText, type nullable text})
+				    ),
+				
+				    // ===== FILL SALES-REGION GROUPING FOR COUNTRIES THE DATAFLOW SKIPS =====
+				    #"Filled Region Group" = Table.ReplaceValue(
+				        #"Fixed Fancy Text",
+				        each Record.Field(_, RegionGroupColumn),
+				        each
+				            let
+				                current  = Record.Field(_, RegionGroupColumn),
+				                country  = Text.Lower(Text.Trim(Text.From(Record.FieldOrDefault(_, "companyRegion", "") ?? ""))),
+				                fallback = Record.Field(_, RegionFallbackColumn)
+				            in
+				                if (current = null or Text.Trim(Text.From(current)) = "")
+				                    and List.Contains(RegionFallbackCountries, country)
+				                then fallback
+				                else current,
+				        Replacer.ReplaceValue,
+				        {RegionGroupColumn}
+				    ),
+				    // Only the columns this report uses (the dataflow also holds ID photos, next of kin, phone and credit data)
+				    #"Kept Columns" = Table.SelectColumns(#"Filled Region Group", {"Region", "Department_name", "Full_Deposit_Date", "LeadSource", "accountRef", "accountType", "account_id", "category", "companyRegion", "createdAt", "customerId", "customerType", "customer_name", "deviceId", "employee_name", "engineer_recommendation", "gender", "jsfDate", "jsf_status", "product", "productQty", "region 1", "sale_date", "status", "town"}, MissingField.Ignore),
+				    // Only accounts listed in the RBF register (funded programmes and Unfunded Unit); other sales are not part of this report
+				    RegisterIds = Table.Distinct(Table.FromList(List.Transform(RBFs_Accounts[accountId], each Text.Trim(Text.From(_))), Splitter.SplitByNothing(), {"_rbf_key"})),
+				    #"With Key" = Table.AddColumn(#"Kept Columns", "_acc_key", each Text.From([account_id]), type text),
+				    #"In Register" = Table.Join(#"With Key", "_acc_key", RegisterIds, "_rbf_key", JoinKind.Inner),
+				    #"Removed Keys" = Table.RemoveColumns(#"In Register", {"_acc_key", "_rbf_key"}),
+				    // Register accounts with no row in accounts_mv are added from the register (one row each, no duplicates),
+				    // so every programme total matches the sheet. Country comes from the other accounts in the same programme.
+				    RegDistinct = Table.Distinct(
+				        Table.SelectRows(
+				            Table.TransformColumns(
+				                Table.SelectColumns(RBFs_Accounts, {"accountId", "accountRef", "accountType", "customerNames", "createdAt", "jsfDate", "saleDate", "product", "program"}, MissingField.Ignore),
+				                {{"accountId", each Text.Trim(Text.From(_)), type text}}
+				            ),
+				            each [accountId] <> null and [accountId] <> ""
+				        ),
+				        {"accountId"}
+				    ),
+				    MvIds = List.Buffer(List.Transform(#"Removed Keys"[account_id], each Text.From(_))),
+				    MissingRegister = Table.SelectRows(RegDistinct, each not List.Contains(MvIds, [accountId])),
+				    MvProgramme = Table.Join(
+				        Table.SelectColumns(Table.AddColumn(#"Removed Keys", "_k", each Text.From([account_id]), type text), {"_k", "companyRegion"}), "_k",
+				        Table.RenameColumns(Table.SelectColumns(RegDistinct, {"accountId", "program"}), {{"program", "_prog"}}), "accountId"
+				    ),
+				    ProgCountry = Table.Group(MvProgramme, {"_prog"}, {{"_country", each let l = List.RemoveNulls([companyRegion]) in if List.IsEmpty(l) then null else List.Mode(l), type nullable text}}),
+				    MissingWithCountry = Table.Join(MissingRegister, "program", ProgCountry, "_prog", JoinKind.LeftOuter),
+				    AddedRows = Table.FromRecords(List.Transform(Table.ToRecords(MissingWithCountry), each [
+				        account_id = try Int64.From([accountId]) otherwise null,
+				        accountRef = [accountRef], accountType = [accountType], customer_name = [customerNames],
+				        createdAt = [createdAt], jsfDate = [jsfDate], sale_date = [saleDate], product = [product],
+				        companyRegion = [_country]
+				    ])),
+				    #"With Register Only" = Table.Combine({#"Removed Keys", Table.SelectRows(AddedRows, each [account_id] <> null)})
+				in
+				    #"With Register Only"
+
