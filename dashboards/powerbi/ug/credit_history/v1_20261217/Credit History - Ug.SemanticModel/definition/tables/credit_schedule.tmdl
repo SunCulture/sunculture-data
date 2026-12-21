@@ -1,0 +1,1280 @@
+table credit_schedule
+	lineageTag: 1bde8743-9326-4e32-83ad-860c4fd4c377
+
+	column account_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 363df41b-0398-4ff2-9608-bf2d0a2c957c
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_ref
+		dataType: string
+		lineageTag: de1ac60d-43a5-4068-8f0d-bdd0172fad1d
+		summarizeBy: none
+		sourceColumn: account_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_current
+		dataType: string
+		lineageTag: 95ad85c3-6574-4114-9746-5d63a6716eb3
+		summarizeBy: none
+		sourceColumn: aging_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_current_index
+		dataType: int64
+		lineageTag: 2c39f235-6b17-489c-b776-e4d608ba91d1
+		summarizeBy: sum
+		sourceColumn: aging_current_index
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aging_previous
+		dataType: string
+		lineageTag: 7276a610-7c83-424f-921b-46871e31a9cf
+		summarizeBy: none
+		sourceColumn: aging_previous
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_previous_index
+		dataType: int64
+		lineageTag: 3265481a-50a7-4918-94d7-7d8fd3a46637
+		summarizeBy: sum
+		sourceColumn: aging_previous_index
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column arrears
+		dataType: double
+		formatString: #,0
+		lineageTag: e45c75ce-c999-49e4-99e2-14aa4ba63eae
+		summarizeBy: sum
+		sourceColumn: arrears
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column arrears_previous
+		dataType: double
+		lineageTag: 4265f2cd-ad2c-4d3b-a04c-7411baf31369
+		summarizeBy: sum
+		sourceColumn: arrears_previous
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column balance
+		dataType: double
+		formatString: #,0
+		lineageTag: 1f495796-ead0-4f33-bc86-037a0edc6775
+		summarizeBy: sum
+		sourceColumn: balance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column balance_previous
+		dataType: double
+		lineageTag: 0d3cbfc9-e668-428e-9f3c-17839cebc363
+		summarizeBy: sum
+		sourceColumn: balance_previous
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column classification
+		dataType: string
+		lineageTag: c1455dd5-a88e-4817-8e55-77836885e208
+		summarizeBy: none
+		sourceColumn: classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_region
+		dataType: string
+		lineageTag: 5b8fa19b-d9dd-42fe-84c4-eb03d790167f
+		summarizeBy: none
+		sourceColumn: company_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_sale
+		dataType: double
+		formatString: #,0
+		lineageTag: 51f40a29-0269-4f4b-95f8-a37dfaeadeb8
+		summarizeBy: sum
+		sourceColumn: credit_sale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column credit_sale_net
+		dataType: double
+		formatString: #,0
+		lineageTag: ef6ef1b2-101e-4ce5-bb6e-26772bfa2e58
+		summarizeBy: sum
+		sourceColumn: credit_sale_net
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column cumulative_total_month
+		dataType: double
+		formatString: #,0
+		lineageTag: 00ae2eaf-36d5-4766-8550-5240496169b8
+		summarizeBy: sum
+		sourceColumn: cumulative_total_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 61ac26df-b708-4932-b196-651c2b03cc5c
+		summarizeBy: sum
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_names
+		dataType: string
+		lineageTag: 0bbf8fc1-7b17-4e31-9a44-b044c14cbce2
+		summarizeBy: none
+		sourceColumn: customer_names
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_late
+		dataType: double
+		lineageTag: bba0bc6b-dc2a-43c9-b3ff-ab4f692fa57e
+		summarizeBy: sum
+		sourceColumn: days_late
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column days_late_previous_month
+		dataType: double
+		lineageTag: 7a122586-4660-4f2e-9e81-0cca0eb14bcf
+		summarizeBy: sum
+		sourceColumn: days_late_previous_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount
+		dataType: string
+		lineageTag: 61f8446f-d87f-4d1d-9266-69a6efb959c6
+		summarizeBy: none
+		sourceColumn: discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_amount
+		dataType: double
+		formatString: #,0
+		lineageTag: 5466e610-bf3d-4dea-8f4f-b9e9527c12cb
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column discount_name
+		dataType: string
+		lineageTag: ef01f450-91ec-4eab-9f31-e959ee1b43be
+		summarizeBy: none
+		sourceColumn: discount_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column downpayment_amount
+		dataType: double
+		formatString: #,0
+		lineageTag: 7368c1b8-a561-48cc-9784-696cb7ee53f3
+		summarizeBy: sum
+		sourceColumn: downpayment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 763ce5f9-b976-4695-9779-856c704cbca2
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_month
+		dataType: dateTime
+		formatString: mmmm yyyy
+		lineageTag: 1ac6f675-fcb3-4d9b-8803-7c5b710fabfb
+		summarizeBy: none
+		sourceColumn: end_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column expected_payment
+		dataType: double
+		formatString: #,0
+		lineageTag: 431aae6c-48b9-439b-a4f0-80cc639ebd26
+		summarizeBy: sum
+		sourceColumn: expected_payment
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column fpd
+		dataType: int64
+		formatString: #,0
+		lineageTag: 50a5f7c6-03be-457c-b4a6-a4f1248fdfc6
+		summarizeBy: sum
+		sourceColumn: fpd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column installment_amount
+		dataType: double
+		lineageTag: 0aa3e7bf-9e12-434e-9b64-699e230e256f
+		summarizeBy: sum
+		sourceColumn: installment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column installment_date
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: 56539c45-0882-4e6a-8295-a7482b4574c4
+		summarizeBy: none
+		sourceColumn: installment_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column late_client
+		dataType: int64
+		lineageTag: 2d44037f-4133-4c7d-9519-d2180f0f0dda
+		summarizeBy: sum
+		sourceColumn: late_client
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column month_installment_paid2
+		dataType: double
+		formatString: #,0
+		lineageTag: fb01a2d4-17bf-413c-895b-2a688dcc3ebc
+		summarizeBy: sum
+		sourceColumn: month_installment_paid2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column month_payment_amount
+		dataType: double
+		formatString: #,0
+		lineageTag: e918c006-27f7-4495-9a48-b8b59b048d23
+		summarizeBy: sum
+		sourceColumn: month_payment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column monthly_installment_date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6e350f90-b8aa-43b0-935b-b234ddf31022
+		summarizeBy: none
+		sourceColumn: monthly_installment_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column net_cumulative_total_month
+		dataType: double
+		formatString: #,0
+		lineageTag: 3b49a9f2-7410-4061-bbff-5ec31b8e9e25
+		summarizeBy: sum
+		sourceColumn: net_cumulative_total_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column netrepaid_previous
+		dataType: double
+		lineageTag: 503322af-10ae-4b59-aad2-687d43ba9c97
+		summarizeBy: sum
+		sourceColumn: netrepaid_previous
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column new_client
+		dataType: string
+		lineageTag: 4961ba7c-59bf-423c-bf74-a9729c576ea5
+		summarizeBy: none
+		sourceColumn: new_client
+
+		annotation SummarizationSetBy = Automatic
+
+	column overpayments
+		dataType: double
+		formatString: #,0
+		lineageTag: e0e7d2cf-d656-46c6-b17e-97c68db3f891
+		summarizeBy: sum
+		sourceColumn: overpayments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column payment_status
+		dataType: string
+		lineageTag: 2b8706eb-88c9-4554-9896-7515e5358026
+		summarizeBy: none
+		sourceColumn: payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column percent_repaid
+		dataType: double
+		lineageTag: 8099e645-4ec2-4a41-a02c-d01651fe01b0
+		summarizeBy: sum
+		sourceColumn: percent_repaid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column period
+		dataType: double
+		lineageTag: dc98dfe0-c763-450f-a7a1-36b9283a9e59
+		summarizeBy: sum
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product
+		dataType: string
+		lineageTag: f5f86c8a-13b8-4b23-823f-7aa37ab441b4
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 02d3eaea-0e0c-43e7-bc60-9b4779339382
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 633d0e20-763d-4bc6-8e49-c9fe6d8e8e61
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_amount
+		dataType: double
+		lineageTag: 53776bff-47e8-4762-9013-b3731a1dd146
+		summarizeBy: sum
+		sourceColumn: total_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_number_payments
+		dataType: double
+		formatString: 0
+		lineageTag: 195c6658-7021-4eb3-8c46-45e823abc079
+		summarizeBy: sum
+		sourceColumn: total_number_payments
+
+		annotation SummarizationSetBy = Automatic
+
+	column transition_type
+		dataType: string
+		lineageTag: d06d4b49-566c-47b7-a1fd-f7d4a26419a2
+		summarizeBy: none
+		sourceColumn: transition_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column index_month =
+			
+			var ranx =
+			RANKX(
+			credit_schedule,credit_schedule[month_year_no],,ASC,Dense
+			)
+			return
+			ranx
+		lineageTag: 9fa645a8-b44b-4eb0-a3f1-dd6dd3884eed
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_year_no = FORMAT(credit_schedule[monthly_installment_date],"yyyymm")
+		lineageTag: da0f261d-dd43-4a99-be0f-e365f9bd5a63
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_installment_paid =
+			
+			//var a11=CALCULATE(MAX(payments[cum_net_amount]),FILTER(ALL(payments),payments[account_id]=schedule[account_id]))
+			//var a1=SWITCH(TRUE(),
+			//a11>=schedule[expected_payment],schedule[installment_amount],
+			//schedule[net_cumulative_total_month]>=schedule[expected_payment],schedule[installment_amount],
+			//schedule[installment_amount]-(schedule[expected_payment]-schedule[net_cumulative_total_month]))
+			
+			var a2= SWITCH(TRUE(),
+			credit_schedule[period]=0||credit_schedule[monthly_installment_date]>credit_schedule[end_date],0,
+			credit_schedule[end_month]>=EOMONTH(TODAY(),0),credit_schedule[month_installment_paid2],
+			credit_schedule[total_amount]-credit_schedule[downpayment_amount]>=credit_schedule[expected_payment],credit_schedule[installment_amount],
+			credit_schedule[installment_amount]-(credit_schedule[expected_payment]-(credit_schedule[total_amount]-credit_schedule[downpayment_amount]))<0,0,
+			credit_schedule[installment_amount]-(credit_schedule[expected_payment]-(credit_schedule[total_amount]-credit_schedule[downpayment_amount])))
+			return
+			a2
+		lineageTag: 59a865b6-5ae7-4adc-883b-7533804ca30b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column actual_amount_paid = IF(credit_schedule[period]=0,0,credit_schedule[balance_previous]-credit_schedule[balance])
+		formatString: #,0
+		lineageTag: 9fb6af24-45b5-4db6-9571-41d455dc98ae
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column %collection_rate =
+			
+			var r=DIVIDE(credit_schedule[cumulative_total_month],credit_schedule[expected_payment],0)*100
+			var t=ROUND(r,2)
+			VAR f=IF(t<50,"<50%",
+			IF(t>=50&&t<69,"50-68%",
+			IF(t>=69&&t<=85,"69%-85%",
+			IF(t>85,">85%",BLANK()))))
+			return
+			f
+		lineageTag: ad2c7b3d-d37d-455e-a489-9d477346c8c5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_status_change =
+			
+			VAR CurrentSnapshot =
+			    CALCULATE(
+			        MAX(credit_schedule[as_of]),
+			        ALL(credit_schedule)
+			    )
+			
+			VAR a =
+			    CALCULATE(
+			        MIN(credit_schedule[monthly_installment_date]),
+			        FILTER(
+			            ALLEXCEPT(credit_schedule, credit_schedule[account_id]),
+			            credit_schedule[as_of] = CurrentSnapshot
+			                && credit_schedule[status_change] = "Inactive"
+			        )
+			    )
+			
+			VAR b =
+			    IF(
+			        credit_schedule[as_of] = CurrentSnapshot
+			            && credit_schedule[monthly_installment_date] = a,
+			        1,
+			        0
+			    )
+			
+			RETURN
+			    b
+		formatString: #,0
+		lineageTag: 3644af22-f1fa-4050-80b1-e35ea3157301
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column exited_clients = IF(credit_schedule[first_status_change]=1,"Yes","No")
+		lineageTag: 92090ecb-ae12-492c-bf69-c64cf784796b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column balance_previous_active = ```
+			
+			IF(
+			    credit_schedule[status_change] = "active",
+			    credit_schedule[balance_previous],
+			    BLANK()
+			)
+			
+			```
+		lineageTag: 3491c81e-5c02-4c41-891f-69d1cc500e70
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column current_month_before = IF(FORMAT(credit_schedule[end_month],"yyyymm")<=FORMAT(TODAY(),"yyyymm"),1,0)
+		formatString: 0
+		lineageTag: 6e0a44fc-34be-4399-b12b-d926ef4de9b7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_started = FORMAT(credit_schedule[installment_date],"yyyy-mm")
+		lineageTag: 6a425d0a-243a-45e6-8bd8-13370847dd90
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_30_days =
+			IF(credit_schedule[arrears]=0,"Current",
+			 IF(credit_schedule[days_late]<=30,"0-30",
+			IF(credit_schedule[days_late]>30&&credit_schedule[days_late]<=60,"31-60",
+			IF(credit_schedule[days_late]>60&&credit_schedule[days_late]<=90,"61-90",
+			IF(credit_schedule[days_late]>90&&credit_schedule[days_late]<=120,"91-120",
+			IF(credit_schedule[days_late]>120&&credit_schedule[days_late]<=180,"121-180",
+			IF(credit_schedule[days_late]>180&&credit_schedule[days_late]<=365,"181-365",
+			IF(credit_schedule[days_late]>365,"365 +",BLANK()))))))))
+		lineageTag: 678126f5-453f-49d2-a40b-dd76c9615d4d
+		summarizeBy: none
+		sortByColumn: aging_30_days_index
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_30_days_index =
+			IF(credit_schedule[arrears]=0,1,
+			 IF(credit_schedule[days_late]<=30,2,
+			IF(credit_schedule[days_late]>30&&credit_schedule[days_late]<=60,3,
+			IF(credit_schedule[days_late]>60&&credit_schedule[days_late]<=90,4,
+			IF(credit_schedule[days_late]>90&&credit_schedule[days_late]<=120,5,
+			IF(credit_schedule[days_late]>120&&credit_schedule[days_late]<=180,6,
+			IF(credit_schedule[days_late]>180&&credit_schedule[days_late]<=365,7,
+			IF(credit_schedule[days_late]>365,8,9))))))))
+		formatString: 0
+		lineageTag: d25632a4-302b-47cb-b976-3918f805c8cf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_movement_label =
+			IF(
+			    credit_schedule[transition_type] <> "Invalid",
+			    credit_schedule[aging_prev_label ] & " → " & credit_schedule[aging_current_label],
+			    BLANK()
+			)
+		lineageTag: 33abf219-a317-452e-8608-e2cf06fd0d84
+		summarizeBy: none
+		sortByColumn: aging_movement_sort_label
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'aging_prev_label ' =
+			SWITCH(credit_schedule[aging_previous_index],
+			    1, "Current",
+			    2, "1-30",
+			    3, "31-60",
+			    4, "61-90",
+			    5, "91-120",
+			    6, "121-180",
+			    7, "181-365",
+			    8, "365+",
+			    "Unknown"
+			)
+		lineageTag: 5631290e-8c42-4ff9-aab0-23cc715a8c7d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_current_label =
+			SWITCH(credit_schedule[aging_30_days_index],
+			    1, "Current",
+			    2, "1-30",
+			    3, "31-60",
+			    4, "61-90",
+			    5, "91-120",
+			    6, "121-180",
+			    7, "181-365",
+			    8, "365+",
+			    "Unknown"
+			)
+		lineageTag: d02f662e-2b43-40a6-9341-963850a3067d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column fpd_still =
+			
+			//clients that have not still made their first payment
+			 VAR a=IF(credit_schedule[net_cumulative_total_month]< credit_schedule[installment_amount] && NOT(ISBLANK(credit_schedule[installment_date])) && credit_schedule[status] = "Arrears" && credit_schedule[arrears]>0,1,0)
+			 VAR b=IF(credit_schedule[period]=1,credit_schedule[fpd],a)
+			 RETURN
+			 b
+		formatString: #,0
+		lineageTag: aee91db8-1690-4e97-9f41-16824683d148
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column months_from_expected_to_current_month =
+			
+			VAR ExpectedDate = credit_schedule[installment_date]
+			RETURN
+			IF(
+			    ExpectedDate > TODAY(),
+			    BLANK(),
+			    DATEDIFF(
+			        ExpectedDate,
+			        TODAY(),
+			        MONTH
+			    )
+			)
+		formatString: 0
+		lineageTag: 58ffa223-9bb6-435d-b728-3cb1a1a96614
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_paid_parent
+		dataType: string
+		lineageTag: d3ad54ed-021f-481a-aea7-4a4f5523212e
+		summarizeBy: none
+		sourceColumn: aging_paid_parent
+
+		annotation SummarizationSetBy = Automatic
+
+	column collections_due
+		dataType: double
+		lineageTag: 800a23d0-573e-4cf0-b663-5f0218b2ef8c
+		summarizeBy: sum
+		sourceColumn: collections_due
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column monthly_expected_collections
+		dataType: double
+		formatString: #,0
+		lineageTag: 0d6198ea-3c65-4f15-b93b-acf1e3d805dd
+		summarizeBy: sum
+		sourceColumn: monthly_expected_collections
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column monthly_expected_collections_arrears
+		dataType: double
+		formatString: #,0
+		lineageTag: 4be47e32-f80b-4fb8-a27b-6b162574e624
+		summarizeBy: sum
+		sourceColumn: monthly_expected_collections_arrears
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column monthly_expected_collections_current
+		dataType: double
+		formatString: #,0
+		lineageTag: c560b8e1-fca3-461e-9aad-332db5717eef
+		summarizeBy: sum
+		sourceColumn: monthly_expected_collections_current
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column paid_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a4e5b809-8c03-4471-9e2c-3ab36a284ee5
+		summarizeBy: none
+		sourceColumn: paid_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_payment_amount_advance
+		dataType: double
+		formatString: #,0
+		lineageTag: c75f5675-73b3-4487-897b-7f9e73035aac
+		summarizeBy: sum
+		sourceColumn: month_payment_amount_advance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column month_payment_amount_arrears
+		dataType: double
+		formatString: #,0
+		lineageTag: c1d353fc-a038-4be8-877c-917191ad51da
+		summarizeBy: sum
+		sourceColumn: month_payment_amount_arrears
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column month_payment_amount_current
+		dataType: double
+		formatString: #,0
+		lineageTag: 4a561527-9bb5-4250-aa5e-4c592648dd92
+		summarizeBy: sum
+		sourceColumn: month_payment_amount_current
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column actual_payment_allocated =
+			
+			VAR ThisAccount =
+			    credit_schedule[account_id]
+			
+			VAR ThisDate =
+			    credit_schedule[monthly_installment_date]
+			
+			-- Total actual payment for this client
+			VAR TotalActualPaid =
+			    CALCULATE(
+			        SUM(credit_schedule[actual_amount_paid]),
+			        FILTER(
+			            ALL(credit_schedule),
+			            credit_schedule[account_id] = ThisAccount
+			        )
+			    )
+			
+			-- Expected amount before this schedule
+			VAR ExpectedBefore =
+			    CALCULATE(
+			        SUM(credit_schedule[installment_amount]),
+			        FILTER(
+			            ALL(credit_schedule),
+			            credit_schedule[account_id] = ThisAccount
+			                && credit_schedule[period] > 0
+			                && credit_schedule[monthly_installment_date] < ThisDate
+			                && credit_schedule[monthly_installment_date] <= credit_schedule[end_date]
+			        )
+			    )
+			
+			-- Expected amount for this schedule
+			VAR ExpectedThisSchedule =
+			    IF(
+			        credit_schedule[period] > 0
+			            && credit_schedule[monthly_installment_date] <= credit_schedule[end_date],
+			        credit_schedule[installment_amount],
+			        0
+			    )
+			
+			-- Payment remaining after previous schedules
+			VAR RemainingPayment =
+			    TotalActualPaid - ExpectedBefore
+			
+			RETURN
+			    MAX(
+			        0,
+			        MIN(
+			            ExpectedThisSchedule,
+			            RemainingPayment
+			        )
+			    )
+		formatString: #,0
+		lineageTag: 233a903b-fd27-4c57-9a33-c5ccd8546daf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column product_category
+		dataType: string
+		lineageTag: 94d75930-8d34-4071-967b-59370db15e96
+		summarizeBy: none
+		sourceColumn: product_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: f2350f1f-c9af-406b-bf4d-c66b374e262c
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column as_of
+		dataType: dateTime
+		formatString: dd-mmm-yy
+		lineageTag: f350e9ee-f659-4967-96a0-f1a0f51e90c4
+		summarizeBy: none
+		sourceColumn: as_of
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column days_to_pay
+		dataType: int64
+		formatString: 0
+		lineageTag: 00d6b61f-215d-4c0f-b5c5-b234574c3f16
+		summarizeBy: sum
+		sourceColumn: days_to_pay
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_schedule
+		dataType: int64
+		formatString: 0
+		lineageTag: 349618d4-9ca9-4609-b950-dde2fb960a02
+		summarizeBy: sum
+		sourceColumn: has_schedule
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_installment_payment
+		dataType: double
+		lineageTag: 614572f7-3045-49ee-902f-278279f45c65
+		summarizeBy: sum
+		sourceColumn: month_installment_payment
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source
+		dataType: string
+		lineageTag: 6632194d-c872-4537-a958-aea6020a408a
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column tranche
+		dataType: string
+		lineageTag: 1d70a1d5-45a8-42b3-abab-f529349297c9
+		summarizeBy: none
+		sourceColumn: tranche
+
+		annotation SummarizationSetBy = Automatic
+
+	column refresh_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fd13fa66-52c8-48c6-834a-59a3a5ae0053
+		summarizeBy: none
+		sourceColumn: refresh_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_movement_sort_label =
+			
+			IF(
+			    credit_schedule[transition_type] <> "Invalid",
+			    (credit_schedule[aging_previous_index] * 100)
+			        + credit_schedule[aging_30_days_index],
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: 9e83966e-e97c-464b-9e04-374d2f8ed595
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_payment
+		dataType: double
+		formatString: #,0
+		lineageTag: 927b9bdc-6949-400b-863f-5cf0567fe3e9
+		summarizeBy: sum
+		sourceColumn: month_payment
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Relationship officer' = RELATED(accounts_mv[relationship_manager])
+		lineageTag: f4fca485-5a37-452b-9c6f-ec7187734c09
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_change
+		dataType: string
+		lineageTag: 0010f227-6768-446b-b589-c4d6a1f7c702
+		summarizeBy: none
+		sourceColumn: status_change
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_amount_ovw
+		dataType: double
+		lineageTag: 5f0ef809-82a5-4095-bb22-11db96638704
+		summarizeBy: sum
+		sourceColumn: expected_amount_ovw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column snapshot_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3cfe5999-e6ec-4693-bee0-1f15c4e44d39
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column cash_value
+		dataType: double
+		lineageTag: d6cb1fb5-d326-43bf-bd19-901eabc2d297
+		summarizeBy: sum
+		sourceColumn: cash_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column writeOffReason
+		dataType: string
+		lineageTag: 1d1e5b34-356c-4d38-b27f-14c526854120
+		summarizeBy: none
+		sourceColumn: writeOffReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column Projects = ```
+			
+			var r = RELATED(accounts_mv[payplan_name])
+			RETURN 
+			IF(
+			    CONTAINSSTRING(r, "UECCC"),
+			    "UECCC",
+			 IF(
+			    CONTAINSSTRING(r, "Ayuda"),
+			    "Ayuda",
+			 IF(
+			    CONTAINSSTRING(r, "BGFA"),
+			    "BGFA", "Sunculture")
+			))
+			```
+		lineageTag: 75d9a9a3-82f8-4071-9990-bd1caac31ec3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column _generated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e90112b4-11ec-4cda-a385-18a32ad01387
+		summarizeBy: none
+		sourceColumn: _generated_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_day
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 49eaa532-3dab-4e43-9c68-5bbf09a752a7
+		summarizeBy: none
+		sourceColumn: snapshot_day
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column snapshot_selection
+		dataType: string
+		lineageTag: 0bfba3c3-ad26-4cef-8fe6-c59c0aa30278
+		summarizeBy: none
+		sourceColumn: snapshot_selection
+
+		annotation SummarizationSetBy = Automatic
+
+	partition credit_schedule = m
+		mode: import
+		source =
+				let
+				    // ============================================================
+				    // 1. Current date and refresh time
+				    // ============================================================
+				    RefreshTime =
+				        DateTimeZone.FixedLocalNow(),
+				
+				    Today =
+				        Date.From(RefreshTime),
+				
+				    PreviousMonthEnd =
+				        Date.EndOfMonth(
+				            Date.AddMonths(Today, -1)
+				        ),
+				
+				    // Snapshot capture date: 1st of current month
+				    SnapshotCaptureDate =
+				        Date.StartOfMonth(Today),
+				
+				    // ============================================================
+				    // 2. Connect to Power Platform Dataflows
+				    // ============================================================
+				    Source =
+				        PowerPlatform.Dataflows(null),
+				
+				    Workspaces =
+				        Source{[Id = "Workspaces"]}[Data],
+				
+				    Workspace =
+				        Workspaces{
+				            [workspaceId = "6b82f3d7-43f9-4345-8122-49f60c0278af"]
+				        }[Data],
+				
+				    // ============================================================
+				    // 3. LIVE DATA - UNCHANGED
+				    // ============================================================
+				    LiveDataflow =
+				        Workspace{
+				            [dataflowId = "9f956b30-176a-4be3-8717-9193a789c47a"]
+				        }[Data],
+				
+				    Live =
+				        LiveDataflow{
+				            [entity = "vw_credit_schedule", version = ""]
+				        }[Data],
+				
+				    LiveRenamed =
+				        Table.RenameColumns(
+				            Live,
+				            {
+				                {"account_lifecycle_status", "status_change"},
+				                {"expected_amount", "expected_amount_ovw"}
+				            },
+				            MissingField.Ignore
+				        ),
+				
+				    LiveWithSource =
+				        Table.AddColumn(
+				            LiveRenamed,
+				            "source",
+				            each "live",
+				            type text
+				        ),
+				
+				    LiveWithAsOf =
+				        Table.AddColumn(
+				            LiveWithSource,
+				            "as_of",
+				            each RefreshTime,
+				            type datetimezone
+				        ),
+				
+				    LiveWithSnapshotDay =
+				        Table.AddColumn(
+				            LiveWithAsOf,
+				            "snapshot_day",
+				            each Today,
+				            type date
+				        ),
+				
+				    // ============================================================
+				    // 4. SNAPSHOT DATAFLOW
+				    // ============================================================
+				    SnapshotDataflow =
+				        Workspace{
+				            [dataflowId = "c0688259-1aa8-472a-9bba-18a0a170b110"]
+				        }[Data],
+				
+				    Snapshot =
+				        SnapshotDataflow{
+				            [entity = "credit_schedule", version = ""]
+				        }[Data],
+				
+				    // ============================================================
+				    // 5. Filter snapshot to 1st of current month
+				    // ============================================================
+				    SnapshotFiltered =
+				        Table.SelectRows(
+				            Snapshot,
+				            each
+				                [snapshot_date] <> null
+				                and Date.From([snapshot_date]) = SnapshotCaptureDate
+				        ),
+				
+				    // ============================================================
+				    // 6. Rename snapshot columns
+				    // ============================================================
+				    SnapshotRenamed =
+				        Table.RenameColumns(
+				            SnapshotFiltered,
+				            {
+				                {"account_lifecycle_status", "status_change"},
+				                {"expected_amount", "expected_amount_ovw"}
+				            },
+				            MissingField.Ignore
+				        ),
+				
+				    SnapshotWithSource =
+				        Table.AddColumn(
+				            SnapshotRenamed,
+				            "source",
+				            each "snapshot",
+				            type text
+				        ),
+				
+				    // Preserve previous month-end reporting date
+				    SnapshotWithAsOf =
+				        Table.AddColumn(
+				            SnapshotWithSource,
+				            "as_of",
+				            each PreviousMonthEnd,
+				            type date
+				        ),
+				
+				    SnapshotWithSnapshotDay =
+				        Table.AddColumn(
+				            SnapshotWithAsOf,
+				            "snapshot_day",
+				            each PreviousMonthEnd,
+				            type date
+				        ),
+				
+				    // ============================================================
+				    // 7. Append LIVE + PREVIOUS MONTH-END SNAPSHOT
+				    // ============================================================
+				    Combined =
+				        Table.Combine(
+				            {
+				                LiveWithSnapshotDay,
+				                SnapshotWithSnapshotDay
+				            }
+				        ),
+				
+				    // ============================================================
+				    // 8. Add Refresh Time
+				    // ============================================================
+				    AddedRefreshTime =
+				        Table.AddColumn(
+				            Combined,
+				            "refresh_time",
+				            each RefreshTime,
+				            type datetimezone
+				        ),
+				
+				    // ============================================================
+				    // 9. Add Snapshot Selection
+				    // ============================================================
+				    AddedSnapshotSelection =
+				        Table.AddColumn(
+				            AddedRefreshTime,
+				            "snapshot_selection",
+				            each
+				                if [source] = "live" then
+				                    "Latest (Live)"
+				                else if [source] = "snapshot" then
+				                    "Previous Month-End"
+				                else
+				                    null,
+				            type text
+				        ),
+				
+				    // ============================================================
+				    // 10. Set Final Data Types
+				    // ============================================================
+				    #"Changed Type" =
+				        Table.TransformColumnTypes(
+				            AddedSnapshotSelection,
+				            {
+				                {"monthly_installment_date", type date},
+				                {"installment_date", type date},
+				                {"snapshot_day", type date}
+				            }
+				        ),
+				
+				    // ============================================================
+				    // 11. UGANDA FILTER
+				    // ============================================================
+				    #"Filtered Rows" =
+				        Table.SelectRows(
+				            #"Changed Type",
+				            each [company_region] = "uganda"
+				        )
+				
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

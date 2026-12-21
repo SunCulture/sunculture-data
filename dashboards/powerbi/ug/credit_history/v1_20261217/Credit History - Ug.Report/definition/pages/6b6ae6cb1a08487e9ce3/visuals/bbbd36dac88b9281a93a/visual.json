@@ -1,0 +1,1840 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "bbbd36dac88b9281a93a",
+  "position": {
+    "x": 224,
+    "y": 158,
+    "z": 1000,
+    "height": 550,
+    "width": 1032,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "credit_schedule"
+                    }
+                  },
+                  "Property": "month_started"
+                }
+              },
+              "queryRef": "credit_schedule.month_started",
+              "nativeQueryRef": "Month Joined",
+              "active": true,
+              "displayName": "Month Joined"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "#clients"
+                }
+              },
+              "queryRef": "_Measures.#clients",
+              "nativeQueryRef": "PAYG Clients",
+              "displayName": "PAYG Clients"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "#current_balance"
+                }
+              },
+              "queryRef": "_Measures.#current_balance",
+              "nativeQueryRef": "Current Clients With Credit",
+              "displayName": "Current Clients With Credit"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "credit_sale"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.credit_sale)",
+              "displayName": "Credit Sale"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "downpayment_amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.downpayment_amount)",
+              "displayName": "Deposit"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "credit_sale_net"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.credit_sale_net)",
+              "displayName": "Net Credit"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "cumulative_total_month"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.cumulative_total_month)",
+              "displayName": "Total Repaid"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "net_cumulative_total_month"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.net_cumulative_total_month)",
+              "displayName": "Net Repaid"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "balance"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.balance)",
+              "displayName": "Balance"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "expected_payment"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.expected_payment)",
+              "displayName": "Expected PV Receivables"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% Repaid"
+                }
+              },
+              "queryRef": "_Measures.% Repaid",
+              "nativeQueryRef": "% Repaid"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "arrears"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.arrears)",
+              "displayName": "Arrears"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% At Risk"
+                }
+              },
+              "queryRef": "_Measures.% At Risk",
+              "nativeQueryRef": "% At Risk"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "#overdue_account"
+                }
+              },
+              "queryRef": "_Measures.#overdue_account",
+              "nativeQueryRef": "# Overdue Accounts",
+              "displayName": "# Overdue Accounts"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "%overdue_accounts"
+                }
+              },
+              "queryRef": "_Measures.%overdue_accounts",
+              "nativeQueryRef": "% Overdue Accounts",
+              "displayName": "% Overdue Accounts"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "arrears>30days"
+                }
+              },
+              "queryRef": "_Measures.arrears>30days",
+              "nativeQueryRef": "Arrears > 30 days",
+              "displayName": "Arrears > 30 days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% PAR15"
+                }
+              },
+              "queryRef": "_Measures.% PAR15",
+              "nativeQueryRef": "% PAR15"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% PAR30"
+                }
+              },
+              "queryRef": "_Measures.% PAR30",
+              "nativeQueryRef": "% PAR30"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% PAR60"
+                }
+              },
+              "queryRef": "_Measures.% PAR60",
+              "nativeQueryRef": "% PAR60"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% PAR90"
+                }
+              },
+              "queryRef": "_Measures.% PAR90",
+              "nativeQueryRef": "% PAR90"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% PAR120"
+                }
+              },
+              "queryRef": "_Measures.% PAR120",
+              "nativeQueryRef": "% PAR120"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "#loans_past_1st_payment"
+                }
+              },
+              "queryRef": "_Measures.#loans_past_1st_payment",
+              "nativeQueryRef": "# Loans Past 1st Pmt",
+              "displayName": "# Loans Past 1st Pmt"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "#current_no_arrears"
+                }
+              },
+              "queryRef": "_Measures.#current_no_arrears",
+              "nativeQueryRef": "# Current(No Arrears)",
+              "displayName": "# Current(No Arrears)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "0-30 Days"
+                }
+              },
+              "queryRef": "_Measures.0-30 Days",
+              "nativeQueryRef": "0-30 Days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "30-60 Days"
+                }
+              },
+              "queryRef": "_Measures.30-60 Days",
+              "nativeQueryRef": "30-60 Days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "60-90 Days"
+                }
+              },
+              "queryRef": "_Measures.60-90 Days",
+              "nativeQueryRef": "60-90 Days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "90-120 Days"
+                }
+              },
+              "queryRef": "_Measures.90-120 Days",
+              "nativeQueryRef": "90-120 Days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": ">120 Days"
+                }
+              },
+              "queryRef": "_Measures.>120 Days",
+              "nativeQueryRef": ">120 Days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "balance(30 days late)"
+                }
+              },
+              "queryRef": "_Measures.balance(30 days late)",
+              "nativeQueryRef": "Balance(30 days late)",
+              "displayName": "Balance(30 days late)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "expected_amount"
+                }
+              },
+              "queryRef": "_Measures.expected_amount",
+              "nativeQueryRef": "Expected Amount",
+              "displayName": "Expected Amount"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "month_installment_paid2"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.month_installment_paid2)",
+              "displayName": "Collections"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% Collected"
+                }
+              },
+              "queryRef": "_Measures.% Collected",
+              "nativeQueryRef": "% Collected"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "%arrears_growth"
+                }
+              },
+              "queryRef": "_Measures.%arrears_growth",
+              "nativeQueryRef": "%Arrears Growth",
+              "displayName": "%Arrears Growth"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "%collection_growth"
+                }
+              },
+              "queryRef": "_Measures.%collection_growth",
+              "nativeQueryRef": "%collection_growth"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "%credit_growth"
+                }
+              },
+              "queryRef": "_Measures.%credit_growth",
+              "nativeQueryRef": "%credit_growth"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "collection_continuous"
+                }
+              },
+              "queryRef": "_Measures.collection_continuous",
+              "nativeQueryRef": "Collections To Date",
+              "displayName": "Collections To Date"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "collection_continuous_cum"
+                }
+              },
+              "queryRef": "_Measures.collection_continuous_cum",
+              "nativeQueryRef": "Cumulative Collections",
+              "displayName": "Cumulative Collections"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "%collected_cum"
+                }
+              },
+              "queryRef": "_Measures.%collected_cum",
+              "nativeQueryRef": "Cumulative Collection Rate",
+              "displayName": "Cumulative Collection Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "amount_paid_actual"
+                }
+              },
+              "queryRef": "_Measures.amount_paid_actual",
+              "nativeQueryRef": "Actual Amount Paid",
+              "displayName": "Actual Amount Paid"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "%expected_amount_paid"
+                }
+              },
+              "queryRef": "_Measures.%expected_amount_paid",
+              "nativeQueryRef": "% of Expected Amount Paid",
+              "displayName": "% of Expected Amount Paid"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "fpd"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.fpd)",
+              "displayName": "First Payment Defaulters"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "downpayment_amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.downpayment_amount)",
+              "displayName": "Deposit"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "overpayments"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.overpayments)",
+              "nativeQueryRef": "Over Payments",
+              "displayName": "Over Payments"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "discount_amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.discount_amount)",
+              "nativeQueryRef": "Discount Amount",
+              "displayName": "Discount Amount"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "collection_continuous_cum"
+                }
+              },
+              "queryRef": "_Measures.collection_continuous_cum",
+              "nativeQueryRef": "Cumulative Collections",
+              "displayName": "Cumulative Collections"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "month_payment_amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.month_payment_amount)",
+              "nativeQueryRef": "Month Paid",
+              "displayName": "Month Paid"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "month_payment_amount_advance"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.month_payment_amount_advance)",
+              "nativeQueryRef": "Actual Collected (Advance)",
+              "displayName": "Actual Collected (Advance)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "month_payment_amount_current"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.month_payment_amount_current)",
+              "nativeQueryRef": "Actual Collected (Current)",
+              "displayName": "Actual Collected (Current)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "credit_schedule"
+                        }
+                      },
+                      "Property": "month_payment_amount_arrears"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(credit_schedule.month_payment_amount_arrears)",
+              "nativeQueryRef": "Actual Collected (Arrears)",
+              "displayName": "Actual Collected (Arrears)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "month_started"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {}
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ],
+      "total": [
+        {
+          "properties": {}
+        }
+      ],
+      "grid": [
+        {
+          "properties": {}
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "78.4D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(credit_schedule.downpayment_amount)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(credit_schedule.credit_sale)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "67.1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.#current_balance"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "55.3D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(credit_schedule.expected_payment)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "48.4D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(credit_schedule.discount_amount)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "58.5D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.collection_continuous_cum"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "68.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.%collected_cum"
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {}
+        }
+      ],
+      "columnTotal": [
+        {
+          "properties": {
+            "applyToHeaders": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table 1: Credit history by month joined'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "divider": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 8,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter8cd5374a15cc98319117",
+        "ordinal": 0,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "payg"
+              }
+            },
+            "Property": "expected_netrepaid_amount"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filterf3769a0fbe7003c2c1c0",
+        "ordinal": 1,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "payg"
+              }
+            },
+            "Property": "expected_number_of_payments"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filtercccc5611573cd2a40c40",
+        "ordinal": 2,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "account_id"
+              }
+            },
+            "Function": 2
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "d9a7ccb33a265844912c",
+        "ordinal": 3,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "first_status_change"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "1484ecb2efa94b5e1f95",
+        "ordinal": 4,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "credit_sale"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "befa6d38c9652edd22b4",
+        "ordinal": 5,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "downpayment_amount"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c6f47ad8cc22d970f3d2",
+        "ordinal": 6,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "credit_sale_net"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "dc5800629da78d620621",
+        "ordinal": 7,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "cumulative_total_month"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7927d27e6b531867d7ea",
+        "ordinal": 8,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "net_cumulative_total_month"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0b63dfec32433d01b128",
+        "ordinal": 9,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "balance"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8741b12da24a0259df87",
+        "ordinal": 10,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "expected_payment"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4d5255ed8d57d1df8942",
+        "ordinal": 11,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "arrears"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "58c5aba2efe18e668c5e",
+        "ordinal": 12,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "month_installment_paid2"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ed0a9434b12410ccbc00",
+        "ordinal": 13,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "fpd"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7f94c39d69fb652b6f7d",
+        "ordinal": 14,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "discount_amount"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d08ce5be264eb192a6d0",
+        "ordinal": 15,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "#clients"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "bbc834fd8965e907a3ba",
+        "ordinal": 16,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "#current_balance"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5a4231f6c06e2396f7a4",
+        "ordinal": 17,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "#new_clients"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "3b2aaba690d9d502ff13",
+        "ordinal": 18,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "% Repaid"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f74e56359327e166f6e6",
+        "ordinal": 19,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "% At Risk"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "33c09ace2824213d9275",
+        "ordinal": 20,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "#overdue_account"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "44bf31b00c7220c75483",
+        "ordinal": 21,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "%overdue_accounts"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7de3c7bd6d9a17824db4",
+        "ordinal": 22,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "arrears>30days"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "62d2b5018fe562f65394",
+        "ordinal": 23,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "% PAR15"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "49f0b4dfccadd95c9de8",
+        "ordinal": 24,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "% PAR30"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2c32c14923f564abf8fa",
+        "ordinal": 25,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "% PAR60"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8278b67ca1fc8ce6e96e",
+        "ordinal": 26,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "% PAR90"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "04ceffe2b8db28b578e4",
+        "ordinal": 27,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "% PAR120"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "065737fb1ac66e8abed2",
+        "ordinal": 28,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "#loans_past_1st_payment"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d6b3b503409c2150e743",
+        "ordinal": 29,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "#current_no_arrears"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "27d3a6184422b9755ed9",
+        "ordinal": 30,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "0-30 Days"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8b616b47da8b0c686cc2",
+        "ordinal": 31,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "30-60 Days"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "57347a9a9d8d10b1c029",
+        "ordinal": 32,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "60-90 Days"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9020d99dc1d15d698b58",
+        "ordinal": 33,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "90-120 Days"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d4315f98eae393eaf205",
+        "ordinal": 34,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": ">120 Days"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1477d99e2cfeb5b772e2",
+        "ordinal": 35,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "balance(30 days late)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8a61a676d2f7a2889498",
+        "ordinal": 36,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "expected_amount"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b74df6c0ba1dcf2fe440",
+        "ordinal": 37,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "% Collected"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7e5236ed9066eda2ccd9",
+        "ordinal": 38,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "%arrears_growth"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7b7576c019931abe6989",
+        "ordinal": 39,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "%collection_growth"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f2f05ccc5b559d9771b3",
+        "ordinal": 40,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "%credit_growth"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "16c65cdd30b913515016",
+        "ordinal": 41,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "collection_continuous"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4d14487b2a2ca0c42548",
+        "ordinal": 42,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "collection_continuous_cum"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "25aff87bd09bc4220528",
+        "ordinal": 43,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "%collected_cum"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "25a450af1dab98823703",
+        "ordinal": 44,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "amount_paid_actual"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4d18cb83325697658270",
+        "ordinal": 45,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "%expected_amount_paid"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "84a323116298eb636cbb",
+        "ordinal": 46,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "overpayments"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3e1bdd6ae72df5b67bd8",
+        "ordinal": 47,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "credit_schedule"
+              }
+            },
+            "Property": "end_month"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

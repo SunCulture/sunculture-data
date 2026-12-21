@@ -1,0 +1,535 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "cf4d737df91913b0fe34",
+  "position": {
+    "x": 224,
+    "y": 439,
+    "z": 0,
+    "height": 269,
+    "width": 1032,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "credit_schedule"
+                    }
+                  },
+                  "Property": "end_month"
+                }
+              },
+              "queryRef": "credit_schedule.end_month",
+              "nativeQueryRef": "end_month",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "%collection_rate CUNIT"
+                }
+              },
+              "queryRef": "_Measures.%collection_rate CUNIT",
+              "nativeQueryRef": "Collection Rate",
+              "displayName": "Collection Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "average_credit_period"
+                }
+              },
+              "queryRef": "_Measures.average_credit_period",
+              "nativeQueryRef": "Avg. Credit Period",
+              "displayName": "Avg. Credit Period"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "remaining_credit_period"
+                }
+              },
+              "queryRef": "_Measures.remaining_credit_period",
+              "nativeQueryRef": "Remaining Credit Period",
+              "displayName": "Remaining Credit Period"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "effective_credit_period"
+                }
+              },
+              "queryRef": "_Measures.effective_credit_period",
+              "nativeQueryRef": "Effective Credit Period",
+              "displayName": "Effective Credit Period"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "outstanding_receivables"
+                }
+              },
+              "queryRef": "_Measures.outstanding_receivables",
+              "nativeQueryRef": "Outstanding Receivables",
+              "displayName": "Outstanding Receivables"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "outstanding_receivables_growth_rate"
+                }
+              },
+              "queryRef": "_Measures.outstanding_receivables_growth_rate",
+              "nativeQueryRef": "Outstanding Receivables Growth Rate",
+              "displayName": "Outstanding Receivables Growth Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "average_monthly_revenue_user"
+                }
+              },
+              "queryRef": "_Measures.average_monthly_revenue_user",
+              "nativeQueryRef": "Avg. Monthly Revenue per User",
+              "displayName": "Avg. Monthly Revenue per User"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "average_total_expected_revenue"
+                }
+              },
+              "queryRef": "_Measures.average_total_expected_revenue",
+              "nativeQueryRef": "Avg. Total Expected Revenue",
+              "displayName": "Avg. Total Expected Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "repossession_rate"
+                }
+              },
+              "queryRef": "_Measures.repossession_rate",
+              "nativeQueryRef": "Repossession Rate",
+              "displayName": "Repossession Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "write_off_rate"
+                }
+              },
+              "queryRef": "_Measures.write_off_rate",
+              "nativeQueryRef": "Write Off Rate",
+              "displayName": "Write Off Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "fpd_rate"
+                }
+              },
+              "queryRef": "_Measures.fpd_rate",
+              "nativeQueryRef": "FPD Rate",
+              "displayName": "FPD Rate"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "end_month"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "valuesOnRow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "titleAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {}
+        }
+      ],
+      "grid": [
+        {
+          "properties": {}
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {}
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": -0.5
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "Row"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table 1: Credit and unit economics by month'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "divider": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 8,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "19a4c560f71c6149825b",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "credit_schedule"
+              }
+            },
+            "Property": "end_month"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8d99f8ad77e081a4b309",
+        "ordinal": 1,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "average_credit_period"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "47b7375c18238d6619f3",
+        "ordinal": 2,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "remaining_credit_period"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "61c0bbed591b5b80327d",
+        "ordinal": 3,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "effective_credit_period"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "335402b3257d13dd1dcc",
+        "ordinal": 4,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "outstanding_receivables"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "751891ed8546c479c942",
+        "ordinal": 5,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "outstanding_receivables_growth_rate"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b792f971628d0ac0d7c5",
+        "ordinal": 6,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "average_monthly_revenue_user"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "df7839c3b60260b2bc61",
+        "ordinal": 7,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "average_total_expected_revenue"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3225961726a8ee3b6861",
+        "ordinal": 8,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "repossession_rate"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4734b031f0154cefa7ce",
+        "ordinal": 9,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "write_off_rate"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f89bfca0475005f76509",
+        "ordinal": 10,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "fpd_rate"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2ac87e812094a117cfe2",
+        "ordinal": 11,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "%collection_rate CUNIT"
+          }
+        },
+        "type": "Advanced"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

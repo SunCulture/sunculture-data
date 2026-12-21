@@ -1,0 +1,19 @@
+{
+  "font_size": 8,
+  "sections": [
+    {"label": null, "pages": [{"page": "Monthly Credit History", "icon": "grid"}]},
+    {"label": "PORTFOLIO", "pages": [
+      {"page": "Credit & Unit Economics", "icon": "trending-up"},
+      {"page": "MFR Analysis", "icon": "bar-chart"},
+      {"page": "Outstanding Receivables", "icon": "receipt"},
+      {"page": "Receivables Aging Monthly", "icon": "calendar"}
+    ]},
+    {"label": "COLLECTIONS", "pages": [
+      {"page": "Collection Officer Performance", "label": "Officer Performance", "icon": "users"},
+      {"page": "Wallet Installment Payments", "icon": "wallet"}
+    ]},
+    {"label": "ACCOUNTS", "pages": [
+      {"page": "Amortization Schedule", "icon": "file-text"}
+    ]}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Credit History - Ug"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "774e10f3-204f-4bd5-b85a-436de0b491f6"
+  }
+}

@@ -1,0 +1,607 @@
+/// All report measures, in display folders. Holds no data.
+table _Measures
+	lineageTag: 8f471911-bb6e-4338-8e5f-69fac5f9e808
+
+	measure #clients =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(credit_schedule[account_id]),
+			    credit_schedule[period] >= 0
+			)
+		formatString: #,0
+		displayFolder: Accounts
+		lineageTag: 3e6903da-2bef-4138-bd1e-917a39f9ec23
+
+	measure #current_balance =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(credit_schedule[account_id]),
+			    credit_schedule[period] >= 0,
+			    credit_schedule[balance] > 10
+			)
+		formatString: #,0
+		displayFolder: Accounts
+		lineageTag: 66afd253-ebc8-4399-af5e-b399044c0183
+
+	measure #current_no_arrears =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(credit_schedule[account_id]),
+			    credit_schedule[period] >= 0,
+			    credit_schedule[late_client] = 0
+			)
+		formatString: #,0
+		displayFolder: Accounts
+		lineageTag: b7a06cf0-cb90-4947-b33c-e4e3cb652283
+
+	measure #loans_past_1st_payment = CALCULATE(DISTINCTCOUNT(credit_schedule[account_id]),credit_schedule[period]>1)
+		formatString: #,0
+		displayFolder: Accounts
+		lineageTag: 2a0b58af-05c3-422c-86bb-9888b76f3622
+
+	measure #new_clients =
+			
+			var last_m=CALCULATE(
+			TOTALMTD(COUNT(credit_schedule[account_id]),credit_schedule[end_month]),PARALLELPERIOD(credit_schedule[end_month],-1,MONTH))
+			var prev=CALCULATE (
+			    DISTINCTCOUNT(credit_schedule[account_id]),
+			    FILTER ( ALLSELECTED( credit_schedule ),  credit_schedule[index_month]= MAX ( credit_schedule[index_month] )-1 )
+			)
+			var r=[#clients]-prev
+			var t=CALCULATE(COUNT(credit_schedule[account_id]),credit_schedule[period]=0)
+			return
+			t
+		formatString: #,0
+		displayFolder: Accounts
+		lineageTag: 75c4c784-ba0e-4cb3-954a-345f034da19b
+
+	measure #overdue_account =
+			
+			CALCULATE(
+			    SUM(credit_schedule[late_client]),
+			    credit_schedule[period] >= 0
+			)
+		formatString: #,0
+		displayFolder: Accounts
+		lineageTag: 4863e458-e568-49c2-8c82-007e32e75b0b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% At Risk' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        SUM(credit_schedule[arrears]),
+			        credit_schedule[period] >= 0
+			    ),
+			    CALCULATE(
+			        SUM(credit_schedule[balance]),
+			        credit_schedule[period] >= 0
+			    ),
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Portfolio at Risk
+		lineageTag: 073ef396-3062-46d6-88f5-f293bb14d9aa
+
+	measure '% Collected' = DIVIDE(SUM(credit_schedule[month_installment_paid2]),[expected_amount],0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Collections
+		lineageTag: e6c106ea-20ae-434d-bd0d-4a93e9712c5b
+
+	measure expected_amount = ```
+			
+			CALCULATE(
+			    SUM(credit_schedule[expected_amount_ovw]),
+			    credit_schedule[period] >= 0
+			)
+			
+			```
+		formatString: #,0
+		displayFolder: Collections
+		lineageTag: df831413-130b-481e-9e82-ff3a515d20e2
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% Repaid' =
+			
+			IFERROR(
+			    CALCULATE(
+			        SUM(credit_schedule[net_cumulative_total_month]),
+			        credit_schedule[period] >= 0
+			    )
+			    /
+			    CALCULATE(
+			        SUM(credit_schedule[credit_sale_net]),
+			        credit_schedule[period] >= 0
+			    ),
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Collections
+		lineageTag: 6211f340-3f34-4c2d-a062-747e2a8e8c3e
+
+	measure %collected_cum = DIVIDE([collection_continuous_cum],[expected_amount_cum],0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Collections
+		lineageTag: 52c0ed52-9a7d-4391-99e0-0b5c5585de43
+
+	measure expected_amount_cum =
+			
+			var exp=CALCULATE(SUM(credit_schedule[installment_amount]),FILTER(credit_schedule,credit_schedule[period]>0),FILTER(credit_schedule,credit_schedule[monthly_installment_date]<=credit_schedule[end_date]))
+			var cum1=CALCULATE([expected_amount],
+			FILTER(ALLSELECTED(credit_schedule),credit_schedule[end_month]<=MAX(credit_schedule[end_month])))
+			return
+			cum1
+		displayFolder: Collections
+		lineageTag: 2101eed6-b681-407b-abe8-e97fb61f716e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure collection_continuous_cum =
+			
+			var cum1=CALCULATE([collection_continuous],
+			FILTER(ALLSELECTED(credit_schedule),credit_schedule[end_month]<=MAX(credit_schedule[end_month])))
+			return
+			cum1
+		formatString: #,0
+		displayFolder: Collections
+		lineageTag: 3d82968d-e9f8-45e0-a3dd-5ef01af85d46
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure collection_continuous = ```
+			
+			CALCULATE(
+			    SUM(credit_schedule[month_installment_paid]),
+			    credit_schedule[period] >= 0
+			)
+			
+			```
+		formatString: #,0
+		displayFolder: Collections
+		lineageTag: e0901ecd-a23f-4c1e-b7be-71cc64e46f37
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure %expected_amount_paid =
+			
+			var netrepaid=CALCULATE(sum(credit_schedule[net_cumulative_total_month]))
+			var r=DIVIDE([amount_paid_actual],[expected_amount],0)
+			return
+			r
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Collections
+		lineageTag: b433f034-01cc-45bd-996f-60ad3dbaf8d0
+
+	measure amount_paid_actual = ```
+			
+			CALCULATE(
+			    SUM(credit_schedule[actual_amount_paid]),
+			    credit_schedule[period] >= 0
+			)
+			
+			```
+		formatString: #,0
+		displayFolder: Collections
+		lineageTag: 05950a5c-79fb-409d-a3b8-d42e40dfe7b3
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure %overdue_accounts =
+			
+			DIVIDE(
+			    CALCULATE(
+			        SUM(credit_schedule[late_client]),
+			        credit_schedule[period] >= 0
+			    ),
+			    CALCULATE(
+			        DISTINCTCOUNT(credit_schedule[account_id]),
+			        credit_schedule[period] >= 0
+			    ),
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Accounts
+		lineageTag: cfb50536-bebf-4d62-bc93-51b1c118107a
+
+	measure '>120 Days' = CALCULATE(DISTINCTCOUNT(credit_schedule[account_id]),credit_schedule[days_late]>120)
+		formatString: #,0
+		displayFolder: Aging
+		lineageTag: 60adebd2-e997-42e5-b0f7-ca1e4ca29758
+
+	measure '0-30 Days' = CALCULATE(DISTINCTCOUNT(credit_schedule[account_id]),credit_schedule[days_late]>0,credit_schedule[days_late]<=30)
+		formatString: #,0
+		displayFolder: Aging
+		lineageTag: c6d73ae3-7fb1-400f-838b-4ba86cd315d3
+
+	measure '30-60 Days' = CALCULATE(DISTINCTCOUNT(credit_schedule[account_id]),credit_schedule[days_late]>30,credit_schedule[days_late]<=60)
+		formatString: #,0
+		displayFolder: Aging
+		lineageTag: c5380654-664a-4306-b66d-f11f0bb0b3eb
+
+	measure '60-90 Days' = CALCULATE(DISTINCTCOUNT(credit_schedule[account_id]),credit_schedule[days_late]>60,credit_schedule[days_late]<=90)
+		formatString: #,0
+		displayFolder: Aging
+		lineageTag: 6c32421d-73af-44b7-9fb6-ecc02d62e4fc
+
+	measure '90-120 Days' = CALCULATE(DISTINCTCOUNT(credit_schedule[account_id]),credit_schedule[days_late]>90,credit_schedule[days_late]<=120)
+		formatString: #,0
+		displayFolder: Aging
+		lineageTag: 33943256-a66a-45bd-a35c-2bd70f9e9982
+
+	measure arrears>30days = CALCULATE(sum(credit_schedule[arrears]),credit_schedule[days_late]>30)
+		formatString: #,0
+		displayFolder: Portfolio at Risk
+		lineageTag: 534d6900-c7a0-480d-a7cb-1efe022548f8
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'balance(30 days late)' = CALCULATE(SUM(credit_schedule[balance]),credit_schedule[days_late]>30)
+		formatString: #,0
+		displayFolder: Portfolio at Risk
+		lineageTag: e5e02de8-4e63-4357-aa96-95bf956914f2
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure balance50%&>30days =
+			
+			CALCULATE(SUM(credit_schedule[balance]),credit_schedule[%collection_rate]="<50%"&&credit_schedule[days_late]>30)
+		formatString: #,0
+		displayFolder: Portfolio at Risk
+		lineageTag: 33c11e1f-7e6f-465c-8bf6-a1b7fe05edcb
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure balance50%or>30days =
+			
+			CALCULATE(SUM(credit_schedule[balance]),credit_schedule[%collection_rate]="<50%"||credit_schedule[days_late]>30)
+		formatString: #,0
+		displayFolder: Portfolio at Risk
+		lineageTag: e54da8bf-8c27-4203-a542-4605d2cce019
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure average_credit_period =
+			
+			var a=CALCULATE(SUM(credit_schedule[total_number_payments]),credit_schedule[status_change]="active")
+			var b=CALCULATE(COUNT(credit_schedule[account_id]),credit_schedule[status_change]="active")
+			var c=DIVIDE(a,b)
+			RETURN
+			c
+		displayFolder: Unit Economics
+		lineageTag: aabbaf7e-563b-476d-b2a9-b1d6672864e8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure average_monthly_revenue_user =
+			
+			//var a=CALCULATE(SUM(schedule[month_paid]),schedule[status_change]="active")
+			var b=CALCULATE(COUNT(credit_schedule[account_id]),credit_schedule[status_change]="active")
+			var netrepaid=CALCULATE(SUM(credit_schedule[net_cumulative_total_month]),credit_schedule[status_change]="active")
+			var netrepaid_prev=CALCULATE(SUM(credit_schedule[netrepaid_previous]),credit_schedule[status_change]="active")
+			var r=IF(netrepaid-netrepaid_prev<0,0,netrepaid-netrepaid_prev)
+			var c=DIVIDE(r,b)
+			RETURN
+			c
+		displayFolder: Unit Economics
+		lineageTag: 21edfa5e-e42f-4fb7-ad81-198018e0be9f
+
+	measure average_total_expected_revenue = ```
+			
+			 var a=CALCULATE(SUM(credit_schedule[installment_amount]),FILTER(credit_schedule,credit_schedule[period]>0),FILTER(credit_schedule,credit_schedule[monthly_installment_date]<=credit_schedule[end_date]&&credit_schedule[status_change]="active"))
+			var b=CALCULATE(COUNT(credit_schedule[account_id]),credit_schedule[status_change]="active")
+			var c=DIVIDE(a,b)
+			RETURN
+			c
+			```
+		displayFolder: Unit Economics
+		lineageTag: 6b2f2e42-52b5-468d-9647-668845f26e69
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure effective_credit_period =
+			
+			var a=CALCULATE(SUM(credit_schedule[period]),credit_schedule[exited_clients]="yes",credit_schedule[status] IN {"complete","complete - over paid"})
+			var b=CALCULATE(COUNT(credit_schedule[account_id]),credit_schedule[exited_clients]="yes",credit_schedule[status] IN {"complete","complete - over paid"})
+			var c=DIVIDE(a,b)
+			RETURN
+			c
+		displayFolder: Unit Economics
+		lineageTag: 1c6965bf-b52e-477d-a1b3-de94c5d2a8e5
+
+	measure fpd_rate =
+			
+			var a=CALCULATE(SUM(credit_schedule[balance]),credit_schedule[fpd]=1&&credit_schedule[status_change]="active")
+			var b=CALCULATE(SUM(credit_schedule[balance]),credit_schedule[status_change]="active")
+			var c=DIVIDE(a,b)
+			RETURN
+			c
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: FPD
+		lineageTag: 3da0273f-481e-4d88-959f-73acf617c0f4
+
+	measure outstanding_receivables =
+			
+			var a=CALCULATE(SUM(credit_schedule[balance]),credit_schedule[status_change]="active")
+			RETURN
+			a
+		displayFolder: Receivables & Growth
+		lineageTag: 051bea1f-d329-4b31-b713-ee44d3d1ecb8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure outstanding_receivables_growth_rate =
+			
+			var a=[outstanding_receivables]
+			var b=CALCULATE(SUM(credit_schedule[balance_previous_active]))
+			var d= a-b
+			var c=DIVIDE(d,b)
+			RETURN
+			c
+		displayFolder: Receivables & Growth
+		lineageTag: c084f740-36bb-4c84-bd7d-722e8f55b215
+
+	measure remaining_credit_period =
+			
+			var a=CALCULATE(SUM(credit_schedule[total_number_payments])-SUM(credit_schedule[period]),credit_schedule[status_change]="active"&&credit_schedule[period]<=credit_schedule[total_number_payments])
+			var b=CALCULATE(COUNT(credit_schedule[account_id]),credit_schedule[status_change]="active")
+			var c=DIVIDE(a,b)
+			RETURN
+			c
+		displayFolder: Unit Economics
+		lineageTag: cfbcca18-4f45-4bbc-8d8b-72d25b9cb8be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure repossession_rate =
+			
+			var a=CALCULATE(SUM(credit_schedule[balance]),credit_schedule[exited_clients]="yes",credit_schedule[status] IN {"repossession"})
+			var b=CALCULATE(SUM(credit_schedule[balance]),credit_schedule[status_change]="active")
+			var c=DIVIDE(a,b)
+			RETURN
+			c
+		displayFolder: Unit Economics
+		lineageTag: 9873dd11-6972-4693-8fd1-125b4ab2ceda
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure write_off_rate =
+			
+			var a=CALCULATE(SUM(credit_schedule[balance]),credit_schedule[exited_clients]="yes",credit_schedule[status] IN {"write off"})
+			var b=CALCULATE(SUM(credit_schedule[balance]),credit_schedule[status_change]="active")
+			var c=DIVIDE(a,b)
+			RETURN
+			c
+		displayFolder: Unit Economics
+		lineageTag: d28c285e-b0c2-4976-8434-7e96b3426988
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure #fpd = CALCULATE(DISTINCTCOUNT(credit_schedule[account_id]),credit_schedule[fpd]=1)
+		formatString: 0
+		displayFolder: FPD
+		lineageTag: ffae73a4-13a4-4af7-a062-e95c1e6ec13d
+
+	measure fpd_arrears = CALCULATE(SUM(credit_schedule[arrears]),credit_schedule[fpd]=1)
+		formatString: #,0
+		displayFolder: FPD
+		lineageTag: f257f348-35ec-4e73-8a16-a752c1a3db2e
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure fpd_balance = CALCULATE(SUM(credit_schedule[balance]),credit_schedule[fpd]=1)
+		formatString: #,0
+		displayFolder: FPD
+		lineageTag: 5d014fc4-e24e-4f2f-84e4-8a8ef8fcf7e2
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure fpd_total_paid = CALCULATE(SUM(credit_schedule[cumulative_total_month]),credit_schedule[fpd]=1)
+		formatString: #,0
+		displayFolder: FPD
+		lineageTag: ec78e6e2-c205-4e7e-8b4a-3c8bd005ada8
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure fpd_total_paid_cum =
+			
+			var cum1=CALCULATE(SUM(credit_schedule[cumulative_total_month]),credit_schedule[fpd]=1,
+			FILTER(ALLSELECTED(credit_schedule),credit_schedule[monthly_installment_date]<=MAX(credit_schedule[monthly_installment_date])))
+			return
+			cum1
+		formatString: #,0
+		displayFolder: FPD
+		lineageTag: 0d119c77-78fd-45ce-bf81-f8d37b623e31
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure %arrears_growth =
+			
+			VAR a0 =
+			    CALCULATE(
+			        SUM(credit_schedule[arrears]),
+			        credit_schedule[period] >= 0
+			    )
+			VAR a1 =
+			    CALCULATE(
+			        SUM(credit_schedule[arrears_previous]),
+			        credit_schedule[period] >= 0
+			    )
+			VAR result =
+			    DIVIDE(a0 - a1, a1, 0)
+			RETURN
+			    result
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Receivables & Growth
+		lineageTag: 3c1bf429-6dc0-4816-8c9a-6997aafb41cf
+
+	measure %collection_growth =
+			
+			var prev=CALCULATE (
+			    SUM(credit_schedule[month_installment_paid2]),
+			    FILTER ( ALLSELECTED(credit_schedule ),  credit_schedule[index_month]= MAX ( credit_schedule[index_month] )-1 )
+			)
+			var cur=CALCULATE(SUM(credit_schedule[month_installment_paid2]))
+			return
+			DIVIDE(cur-prev,prev,0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Receivables & Growth
+		lineageTag: ff02a29a-27c9-4468-af01-de974a684be7
+
+	measure %credit_growth =
+			
+			VAR prev =
+			    CALCULATE(
+			        SUM(credit_schedule[credit_sale]),
+			        FILTER(
+			            ALLSELECTED(credit_schedule),
+			            credit_schedule[index_month] = MAX(credit_schedule[index_month]) - 1
+			                && credit_schedule[period] >= 0
+			        )
+			    )
+			VAR cur =
+			    CALCULATE(
+			        SUM(credit_schedule[credit_sale]),
+			        credit_schedule[period] >= 0
+			    )
+			RETURN
+			    DIVIDE(cur - prev, prev, 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Receivables & Growth
+		lineageTag: 41eac8c1-5739-41bf-bb77-6c4dd0542ba5
+
+	measure '% PAR120' =
+			
+			VAR balance_late_clients = CALCULATE(SUM(credit_schedule[balance]),credit_schedule[days_late]>120)
+			VAR total_balance=CALCULATE(SUM(credit_schedule[balance]))
+			return
+			IFERROR(balance_late_clients/total_balance,0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Portfolio at Risk
+		lineageTag: d7a3e18b-db6b-44a1-8597-55de4be20a62
+
+	measure '% PAR15' =
+			
+			VAR balance_late_clients = CALCULATE(SUM(credit_schedule[balance]),credit_schedule[days_late]>15)
+			VAR total_balance=CALCULATE(SUM(credit_schedule[balance]))
+			return
+			IFERROR(balance_late_clients/total_balance,0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Portfolio at Risk
+		lineageTag: f7a9a27e-8b30-4d10-8ca5-6868a5244358
+
+	measure '% PAR30' =
+			
+			VAR balance_late_clients = CALCULATE(SUM(credit_schedule[balance]),credit_schedule[days_late]>30)
+			VAR total_balance=CALCULATE(SUM(credit_schedule[balance]))
+			return
+			DIVIDE(balance_late_clients,total_balance,0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Portfolio at Risk
+		lineageTag: 745a085d-49d7-4de8-9399-38f8f52c2842
+
+	measure '% PAR60' =
+			
+			VAR balance_late_clients = CALCULATE(SUM(credit_schedule[balance]),credit_schedule[days_late]>60)
+			VAR total_balance=CALCULATE(SUM(credit_schedule[balance]))
+			return
+			IFERROR(balance_late_clients/total_balance,0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Portfolio at Risk
+		lineageTag: 202574d0-67e3-4e9c-9696-a60d0275fd6b
+
+	measure '% PAR90' =
+			
+			VAR balance_late_clients = CALCULATE(SUM(credit_schedule[balance]),credit_schedule[days_late]>90)
+			VAR total_balance=CALCULATE(SUM(credit_schedule[balance]))
+			return
+			IFERROR(balance_late_clients/total_balance,0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Portfolio at Risk
+		lineageTag: 68066cf0-1c0b-413c-8117-e7ade7389526
+
+	measure receivables_aging =
+			
+			var exp_monthly=CALCULATE(SUM(credit_schedule[installment_amount]),FILTER(credit_schedule,credit_schedule[monthly_installment_date]<=credit_schedule[end_date]),FILTER(credit_schedule,credit_schedule[period]>0))
+			var m_total=IF(MAX(credit_schedule[monthly_installment_date])<=MAX(credit_schedule[end_date])&&MAX(credit_schedule[period])>0,sum(credit_schedule[installment_amount]),0)
+			var exp_cum=CALCULATE(SUM(credit_schedule[expected_payment]))
+			var bal_cum=CALCULATE(SUM(credit_schedule[balance]))
+			var result = SWITCH(
+			    SELECTEDVALUE(analysis_type[index]),
+			8,exp_monthly,
+			9,exp_cum,
+			11,bal_cum,
+			13,[amount_paid_actual],
+			14,[#clients]
+			)
+			return
+			result
+		formatString: #,0
+		displayFolder: Aging
+		lineageTag: 171c0823-1aef-4fa6-bc46-2d148a89a46a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '%collection_rate CUNIT' =
+			
+			var a= CALCULATE([%expected_amount_paid],credit_schedule[status_change]="active")
+			var netrepaid=CALCULATE(sum(credit_schedule[net_cumulative_total_month]))
+			var r=DIVIDE([amount_paid_actual],[expected_amount],0)
+			return
+			a
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Collections
+		lineageTag: 74d71b47-ff72-4a5d-826c-4af24b284b63
+
+	measure %overall = DIVIDE(SUM(credit_schedule[month_payment_amount]),SUM(credit_schedule[monthly_expected_collections]))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Collections
+		lineageTag: adeed8e3-bc1d-409e-bbe0-36cbbc00d8e3
+
+	measure %Current = DIVIDE(SUM(credit_schedule[month_payment_amount_current]),SUM(credit_schedule[monthly_expected_collections_current]))
+		formatString: 0%;-0%;0%
+		displayFolder: Collections
+		lineageTag: 57ca366a-0b13-47e3-a4d5-41bfe4da7878
+
+	measure %Arrears = DIVIDE(SUM(credit_schedule[month_payment_amount_arrears]),SUM(credit_schedule[monthly_expected_collections_arrears]))
+		formatString: 0%;-0%;0%
+		displayFolder: Collections
+		lineageTag: d2d0692b-e0d6-405e-90d1-76298eea76fd
+
+	measure 'Weighted Average Sequence Days' =
+			
+			VAR Accounts =
+			    SUMMARIZE(
+			        credit_schedule,
+			        credit_schedule[account_id],
+			        "Sequence", MAX(credit_schedule[total_number_payments])
+			    )
+			RETURN
+			    SUMX(
+			        Accounts,
+			        DIVIDE(
+			            1,
+			            COUNTROWS(Accounts)
+			        ) * [Sequence] * 30
+			    )
+		formatString: #,0
+		displayFolder: Unit Economics
+		lineageTag: 68ed0172-0833-4d7f-b7f4-da3b66dc2059
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Last refreshed' = "Data refreshed " & FORMAT ( MAX ( 'Last Refresh'[Date] ), "d mmm yyyy, HH:mm" ) & " EAT"
+		displayFolder: Report Info
+		lineageTag: 6b8380dc-d557-4778-ac2a-43aad2f38084
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+

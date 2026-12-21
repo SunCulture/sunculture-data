@@ -1,0 +1,88 @@
+{
+  "title": "Credit History",
+  "subtitle": "Uganda · Credit",
+  "refreshed": "_Measures.Last refreshed",
+  "drop_bookmarks": true,
+  "nav": "nav.json",
+  "labels": {
+    "credit_schedule.snapshot_selection": "Snapshot", "credit_schedule.as_of": "Snapshot date", "credit_schedule.snapshot_date": "Snapshot date",
+    "credit_schedule.end_month": "Month", "credit_schedule.end_date": "Month", "Date.MonthYear": "Month",
+    "credit_schedule.region": "Region", "credit_schedule.company_region": "Company region", "credit_schedule.product": "Product", "installment_payments.product": "Product",
+    "credit_schedule.status": "Account status", "installment_payments.status": "Account status", "credit_schedule.status_change": "Status change",
+    "credit_schedule.Relationship officer": "Relationship officer", "credit_schedule.account_ref": "Account ref", "installment_payments.accountRef": "Account ref",
+    "analysis_type.type": "Analysis type", "credit_schedule.transition_type": "Transition type", "installment_payments.paidDate": "Wallet allocation date",
+    "installment_payments.customer_name": "Customer name", "installment_payments.Projects": "Project", "credit_schedule.month_started": "Month joined",
+    "credit_schedule.installment_date": "Installment date"
+  },
+  "slicer_settings": {
+    "credit_schedule.snapshot_selection": {"single": true, "default": "Latest (Live)", "sort": "credit_schedule.snapshot_selection", "add": true},
+    "credit_schedule.end_month": {"descending": true},
+    "credit_schedule.end_date": {"descending": true},
+    "Date.MonthYear": {"descending": true}
+  },
+  "table_dates_desc": ["credit_schedule.end_month", "credit_schedule.end_date", "credit_schedule.month_started", "credit_schedule.month_year_no",
+                       "Date.EndofMonth", "installment_payments.Month Year"],
+  "pages": {
+    "Monthly Credit History": {
+      "slicers": ["credit_schedule.snapshot_selection", "credit_schedule.end_month", "credit_schedule.region", "credit_schedule.product", "credit_schedule.status", "credit_schedule.status_change"],
+      "titles": {"7e8359f8": "Table 1: Monthly credit history"}
+    },
+    "Collection Officer Performance": {
+      "slicers": ["credit_schedule.snapshot_selection","credit_schedule.end_month", "credit_schedule.Relationship officer", "credit_schedule.region", "credit_schedule.product", "credit_schedule.status"],
+      "grid": {"Table 1": [224, 158, 1032, 269], "Table 2": [224, 439, 1032, 269]},
+      "titles": {"faab6ddd": "Table 1: Monthly credit history by relationship officer", "69ef0e80": "Table 2: Monthly credit history by customer"}
+    },
+    "Cohort Status": {
+      "slicers": ["credit_schedule.snapshot_selection","credit_schedule.end_date", "credit_schedule.month_started", "credit_schedule.region", "credit_schedule.product", "credit_schedule.status"],
+      "titles": {"bbbd36da": "Table 1: Credit history by month joined"}
+    },
+    "Aging Monthly": {
+      "slicers": ["credit_schedule.snapshot_selection","credit_schedule.end_month", "credit_schedule.month_started", "credit_schedule.region", "credit_schedule.product", "credit_schedule.status"],
+      "titles": {"da4c745f": "Table 1: Monthly credit history by aging band"}
+    },
+    "Receivables Aging Monthly": {
+      "slicers": ["analysis_type.type", "Date.MonthYear", "credit_schedule.snapshot_selection","credit_schedule.product", "credit_schedule.status", "credit_schedule.transition_type"],
+      "grid": {"Table 1": [224, 158, 1032, 250], "Table 2": [224, 420, 1032, 288]},
+      "titles": {"39f0b7a7": "Table 1: Receivables aging by month", "c3dcd8a1": "Table 2: Receivables aging movement by month"}
+    },
+    "Amortization Schedule": {
+      "slicers": ["credit_schedule.snapshot_selection","credit_schedule.end_month", "credit_schedule.account_ref", "credit_schedule.Relationship officer", "credit_schedule.region", "credit_schedule.status"],
+      "titles": {"72398cc0": "Table 1: Amortization schedule by account"}
+    },
+    "Wallet Installment Payments": {
+      "slicers": ["installment_payments.paidDate", "installment_payments.accountRef", "installment_payments.customer_name", "installment_payments.product", "installment_payments.status", "installment_payments.Projects"],
+      "grid": {"Table 1": [224, 158, 1032, 269], "Table 2": [224, 439, 1032, 269]},
+      "titles": {"69912cd6": "Table 1: Wallet installment payments by month and aging band", "e23dfaed": "Table 2: Wallet installment payments by account"}
+    },
+    "Outstanding Receivables": {
+      "slicers": ["credit_schedule.snapshot_selection","credit_schedule.end_month", "credit_schedule.company_region", "credit_schedule.product", "credit_schedule.status", "credit_schedule.status_change"],
+      "grid": {"Table 1": [224, 158, 630, 550], "Table 2": [866, 158, 390, 550]},
+      "titles": {"2054a520": "Table 1: Outstanding receivables by collection rate",
+                 "9d219a63": "Table 2: Gross outstanding receivables, collection rate < 50% and/or > 30 consecutive days unpaid"}
+    },
+    "FPD Analysis": {
+      "slicers": ["credit_schedule.snapshot_selection", "credit_schedule.installment_date"],
+      "grid": {"Table 1": [224, 158, 336, 242], "Table 2": [572, 158, 336, 242], "Table 3": [920, 158, 336, 242], "Table 4": [224, 412, 336, 296], "Table 5": [572, 412, 684, 296]},
+      "titles": {"a6fda26b": "Table 1: FPD accounts > 30 days", "b24313cd": "Table 2: FPD accounts by status",
+                 "f07f21df": "Table 3: Cumulative amount paid by status", "ebf61f3f": "Table 4: FPD summary",
+                 "ea731129": "Table 5: Total amount paid by status"}
+    },
+    "PAR 30 Over Time": {
+      "slicers": ["credit_schedule.snapshot_selection", "credit_schedule.end_month", "credit_schedule.status_change"],
+      "grid": {"PAR 30 by": [224, 158, 510, 269], "PAR 30 vs": [746, 158, 510, 269], "PAR 30, 60": [224, 439, 1032, 269]},
+      "titles": {"40fd9ccd": "PAR 30 by month", "0c868891": "PAR 30 vs collection rate by month", "3ce6e1dd": "PAR 30, 60, 90 and 120 by month"}
+    },
+    "Credit & Unit Economics": {
+      "slicers": ["credit_schedule.snapshot_selection","credit_schedule.end_month", "credit_schedule.region", "credit_schedule.product", "credit_schedule.status_change"],
+      "grid": {"PAR 30, 60": [224, 158, 510, 269], "PAR 30 vs": [746, 158, 510, 269], "Table 1": [224, 439, 1032, 269]},
+      "titles": {"c94329a8": "PAR 30, 60, 90 and 120 by month", "4bf23c4c": "PAR 30 vs collection rate by month",
+                 "cf4d737d": "Table 1: Credit and unit economics by month"}
+    },
+    "MFR Analysis": {
+      "slicers": ["credit_schedule.snapshot_selection","credit_schedule.end_month", "credit_schedule.month_started", "credit_schedule.region", "credit_schedule.product", "credit_schedule.status"],
+      "grid": {"Table 1": [224, 158, 216, 550], "Table 2": [452, 158, 396, 550], "Table 3": [860, 158, 396, 550]},
+      "titles": {"532e8e7f": "Table 1: New units by month joined", "10b8fe54": "Table 2: Expected amount by month joined and month",
+                 "a9913529": "Table 3: Payments by month joined and month"}
+    }
+  }
+}
