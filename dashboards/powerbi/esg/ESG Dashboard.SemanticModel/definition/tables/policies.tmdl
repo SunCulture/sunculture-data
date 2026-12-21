@@ -1,0 +1,63 @@
+table policies
+	lineageTag: 36072268-cff9-4846-8709-5f57b73d4b5b
+
+	/// Insurance customer ID number (matched to accounts_mv[identification_number] when a country is picked)
+	column idNumber
+		dataType: string
+		lineageTag: 1124256c-f46a-465a-9563-93c541c72277
+		summarizeBy: none
+		sourceColumn: idNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Hospicash (Family Care), Life (Credit Linked), Device (Gadget), Climate, Other or Unmatched, from the product name
+	column 'Cover Type'
+		dataType: string
+		lineageTag: dcc1c2e7-adac-4ad7-90ce-e432e774b695
+		summarizeBy: none
+		sourceColumn: Cover Type
+
+		annotation SummarizationSetBy = Automatic
+
+	/// First start of this cover for the person (activation date, else created date)
+	column 'Policy Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b215bb35-8e89-403e-9622-a51e1ad95b2f
+		summarizeBy: none
+		sourceColumn: Policy Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition policies = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"ad0b1dd8-fab7-4e5e-8bd5-a380f89cf63d" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="ad0b1dd8-fab7-4e5e-8bd5-a380f89cf63d"]}[Data],
+				    mart_insurance_ = #"ad0b1dd8-fab7-4e5e-8bd5-a380f89cf63d"{[entity="mart_insurance",version=""]}[Data],
+				    // Only the columns needed to place each person's cover (mart_insurance: one row per policy, latest version)
+				    #"Kept Columns" = Table.SelectColumns ( mart_insurance_, {"customerIdNumber", "productName", "policyStatus", "policyCreatedAt", "dateActivated"} ),
+				    // The dashboard only counts ACTIVE cover
+				    #"Active Only" = Table.SelectRows ( #"Kept Columns", each [policyStatus] <> null and Text.Upper ( Text.Trim ( [policyStatus] ) ) = "ACTIVE" ),
+				    // Cover type from the product name
+				    #"With Cover" = Table.AddColumn ( #"Active Only", "Cover Type", each
+				        if [productName] = null then "Unmatched"
+				        else if Text.Contains ( [productName], "Family Care", Comparer.OrdinalIgnoreCase ) then "Hospicash"
+				        else if Text.Contains ( [productName], "Credit Linked", Comparer.OrdinalIgnoreCase ) then "Life"
+				        else if Text.Contains ( [productName], "Gadget", Comparer.OrdinalIgnoreCase ) then "Device"
+				        else if Text.Contains ( [productName], "Climate", Comparer.OrdinalIgnoreCase ) then "Climate"
+				        else "Other", type text ),
+				    #"With Start" = Table.AddColumn ( #"With Cover", "start", each if [dateActivated] <> null then [dateActivated] else [policyCreatedAt] ),
+				    #"Renamed Id" = Table.RenameColumns ( #"With Start", {{"customerIdNumber", "idNumber"}} ),
+				    // One row per person and cover type, dated from the first start (renewals and repeat products collapse)
+				    #"One Row per Person and Cover" = Table.Group ( #"Renamed Id", {"idNumber", "Cover Type"}, {{"Policy Date", each List.Min ( [start] )}} ),
+				    #"As DateTime" = Table.TransformColumnTypes ( #"One Row per Person and Cover", {{"idNumber", type text}, {"Cover Type", type text}, {"Policy Date", type datetime}} ),
+				    #"Typed" = Table.TransformColumnTypes ( #"As DateTime", {{"Policy Date", type date}} )
+				in
+				    #"Typed"
+

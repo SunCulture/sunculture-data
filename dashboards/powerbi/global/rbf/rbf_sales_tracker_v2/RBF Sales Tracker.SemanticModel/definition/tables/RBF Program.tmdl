@@ -1,0 +1,54 @@
+/// Programme list for slicers and chart axes. Single programmes include every account they submitted (shared customers too). Combined entries such as 'ABINDEV + GreenMax' list only the accounts claimed by exactly that set of programmes - built automatically for any number of programmes.
+table 'RBF Program'
+	lineageTag: a59cf3f0-4c22-455b-9423-66def5e35038
+
+	column Program
+		lineageTag: a9694022-0a7b-472c-81bd-625478f5eb85
+		isNameInferred
+		sourceColumn: [Program]
+		sortByColumn: 'Program Sort'
+
+	/// 1 = single programme, 2/3/4 = customers claimed by that many programmes, 0 = Unfunded Unit.
+	column 'Programmes in Entry'
+		formatString: 0
+		lineageTag: 45fe71a2-28fd-4001-8645-407f67151214
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Programmes in Entry]
+
+	/// Single programme, Multiple programmes (double/triple allocation) or Unfunded.
+	column 'Entry Type'
+		lineageTag: fc303cea-c4fb-43d8-99fc-a2ab82434641
+		isNameInferred
+		sourceColumn: [Entry Type]
+
+	column 'Program Sort'
+		isHidden
+		lineageTag: 494e80c3-a28f-4a6f-bde5-4ce8df377b63
+		isNameInferred
+		sourceColumn: [Program Sort]
+
+	partition 'RBF Program' = calculated
+		mode: import
+		source =
+				VAR P =
+				    DISTINCT ( SELECTCOLUMNS ( 'RBF Account Program', "Program", 'RBF Account Program'[Program] ) )
+				VAR WithCount =
+				    ADDCOLUMNS (
+				        P,
+				        "Programmes in Entry",
+				            IF (
+				                [Program] = "Unfunded Unit",
+				                0,
+				                ( LEN ( [Program] ) - LEN ( SUBSTITUTE ( [Program], " + ", "" ) ) ) / 3 + 1
+				            )
+				    )
+				RETURN
+				    ADDCOLUMNS (
+				        WithCount,
+				        "Entry Type",
+				            SWITCH ( TRUE (), [Programmes in Entry] = 0, "Unfunded", [Programmes in Entry] = 1, "Single programme", "Multiple programmes" ),
+				        "Program Sort",
+				            IF ( [Programmes in Entry] = 0, "9", FORMAT ( [Programmes in Entry], "0" ) ) & "|" & [Program]
+				    )
+

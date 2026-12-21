@@ -1,0 +1,29 @@
+# Grant submissions hold customer data and keys. Only scripts, templates and docs are committed.
+
+# Keys and credentials
+*credentials*.json
+*-key.json
+gcp-vision-key.json
+.env
+
+# Raw inputs, outputs and caches (customer data, ID photos, OCR of IDs)
+input/
+output/
+images/
+cache/
+models/
+Rejected sales/
+Results/
+clasp_standing/
+vision_facts.json
+ueccc_ocr_cache.json
+*.db
+*.log
+*.zip
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.onnx
+*.csv
+!sales_data_from_backoffice_form_template*.csv

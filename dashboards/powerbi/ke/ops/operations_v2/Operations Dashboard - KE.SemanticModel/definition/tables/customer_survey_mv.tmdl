@@ -1,0 +1,548 @@
+table customer_survey_mv
+	lineageTag: d216ca95-f267-42a9-a4c5-f1c061e6a4a8
+
+	column Id
+		dataType: int64
+		formatString: 0
+		lineageTag: e2ce8603-e085-474c-8a52-d80bdc3d6651
+		summarizeBy: count
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadId
+		dataType: string
+		lineageTag: 39382eb4-7719-4cd2-8597-542727d53ad2
+		summarizeBy: none
+		sourceColumn: leadId
+
+		annotation SummarizationSetBy = Automatic
+
+	column idNumber
+		dataType: string
+		lineageTag: 771a7daa-c249-4014-b32d-7c4459190304
+		summarizeBy: none
+		sourceColumn: idNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CDS1_Date__c
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3b0f4320-17ec-4792-8e92-f2d3f81933d6
+		summarizeBy: none
+		sourceColumn: CDS1_Date__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column CDS2_Date__c
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 26245c99-55ab-4545-8125-8b830192a7c3
+		summarizeBy: none
+		sourceColumn: CDS2_Date__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column New_Credit_Score__c
+		dataType: string
+		lineageTag: 28363326-44f2-4bf0-bb41-3bb1a86eaa0b
+		summarizeBy: none
+		sourceColumn: New_Credit_Score__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column New_Credit_Check_Result_Status__c
+		dataType: string
+		lineageTag: a8494f51-2e94-4baa-abdd-3ed24dab180b
+		summarizeBy: none
+		sourceColumn: New_Credit_Check_Result_Status__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account_Number__c
+		dataType: string
+		lineageTag: 97c785d1-dfdd-4f50-9759-103df00aaf65
+		summarizeBy: none
+		sourceColumn: Account_Number__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column AMT_Customer_Id__c
+		dataType: string
+		lineageTag: 119e0654-abe5-4904-b78f-a7fac133cd36
+		summarizeBy: none
+		sourceColumn: AMT_Customer_Id__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender__c
+		dataType: string
+		lineageTag: 9fca7b54-59e9-4993-963e-e720db60af51
+		summarizeBy: none
+		sourceColumn: Gender__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lead_Record__c
+		dataType: string
+		lineageTag: 4fe9c4ed-33f1-4c2c-9c9d-aac0aa139669
+		summarizeBy: none
+		sourceColumn: Lead_Record__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Own_the_land_for_product_installation__c
+		dataType: string
+		lineageTag: 9a776814-1985-4a65-8d98-cc96c67e61cb
+		summarizeBy: none
+		sourceColumn: Own_the_land_for_product_installation__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ready_to_make_the_deposit_on__c
+		dataType: string
+		lineageTag: daf4d933-bbde-458f-a251-109c6d0f517c
+		summarizeBy: none
+		sourceColumn: Ready_to_make_the_deposit_on__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column How_long_have_you_had_the_same_phone_No__c
+		dataType: string
+		lineageTag: 51754a5a-6048-43f1-b182-f31bf169591b
+		summarizeBy: none
+		sourceColumn: How_long_have_you_had_the_same_phone_No__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column How_long_have_you_been_a_farmer__c
+		dataType: string
+		lineageTag: 618482f4-2cbe-4084-ae8d-f2dd8e04e8f6
+		summarizeBy: none
+		sourceColumn: How_long_have_you_been_a_farmer__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Did_you_previously_own_a_water_pump__c
+		dataType: string
+		lineageTag: 31ab6696-a367-447b-a2e8-fcdcf578a90f
+		summarizeBy: none
+		sourceColumn: Did_you_previously_own_a_water_pump__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column carbon_credit_which_pump_type__c
+		dataType: string
+		lineageTag: adcd2094-8d15-4a9c-bca8-98c57a23fe35
+		summarizeBy: none
+		sourceColumn: carbon_credit_which_pump_type__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Overall_Risk_Assessment__c
+		dataType: string
+		lineageTag: cb7c41f5-5551-4556-8e02-9523507da380
+		summarizeBy: none
+		sourceColumn: Overall_Risk_Assessment__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Income__c
+		dataType: int64
+		formatString: 0
+		lineageTag: 230af241-f715-4e76-9f02-6c456ae6b9a4
+		summarizeBy: sum
+		sourceColumn: Total_Income__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Expenses__c
+		dataType: int64
+		formatString: 0
+		lineageTag: 28fa5c5e-fa77-43da-933a-f1cfdc8220d8
+		summarizeBy: sum
+		sourceColumn: Total_Expenses__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Remaining_Income_after_Expenses__c
+		dataType: string
+		lineageTag: 92df70d6-5b9b-4373-bb50-241f32adbfa0
+		summarizeBy: none
+		sourceColumn: Remaining_Income_after_Expenses__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Next_of_Kin_Name__c
+		dataType: string
+		lineageTag: bee8df75-dfd1-4174-90ba-3895eb003178
+		summarizeBy: none
+		sourceColumn: Next_of_Kin_Name__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Next_of_Kin_Surname__c
+		dataType: string
+		lineageTag: caebbc51-d78e-466e-b422-c95f401596ee
+		summarizeBy: none
+		sourceColumn: Next_of_Kin_Surname__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Next_of_Kin_Phone_Number__c
+		dataType: string
+		lineageTag: a780f85f-2038-4ac6-9b89-5589af60507e
+		summarizeBy: none
+		sourceColumn: Next_of_Kin_Phone_Number__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Relation_with_next_of_kin__c
+		dataType: string
+		lineageTag: 63795c6c-0e6b-4e81-abc2-dfb6ecbc184b
+		summarizeBy: none
+		sourceColumn: Relation_with_next_of_kin__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Main_purpose_of_acquiring_the_product__c
+		dataType: string
+		lineageTag: 911c0514-3205-4b21-85e6-1761aaed8827
+		summarizeBy: none
+		sourceColumn: Main_purpose_of_acquiring_the_product__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Primary_decision_maker_to_buy_product__c
+		dataType: string
+		lineageTag: 4e9a8e82-a265-4377-8e30-6c50e566a865
+		summarizeBy: none
+		sourceColumn: Primary_decision_maker_to_buy_product__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Do_you_have_animals__c
+		dataType: string
+		lineageTag: d5f1b739-6050-41c4-8b65-3b2cf67290a3
+		summarizeBy: none
+		sourceColumn: Do_you_have_animals__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Farm_acreage__c
+		dataType: string
+		lineageTag: b0c6ce8c-b3f5-4b8e-a111-33091e23084a
+		summarizeBy: none
+		sourceColumn: Farm_acreage__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Types_of_crops_grown__c
+		dataType: string
+		lineageTag: 62d95e9f-c981-4161-8c5e-861b6276b3d7
+		summarizeBy: none
+		sourceColumn: Types_of_crops_grown__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account__c
+		dataType: string
+		lineageTag: b1129913-2527-4134-bad8-e625b338342f
+		summarizeBy: none
+		sourceColumn: Account__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDeleted
+		dataType: string
+		lineageTag: 08e9d3d9-d507-47f7-a651-11b35b285e32
+		summarizeBy: none
+		sourceColumn: IsDeleted
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number_of_Cows__c
+		dataType: string
+		lineageTag: 541cc1fd-a46c-44d2-a670-96a018053ca3
+		summarizeBy: none
+		sourceColumn: Number_of_Cows__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number_of_Goats__c
+		dataType: string
+		lineageTag: fb9227cb-bd88-4318-849f-02fe0383215b
+		summarizeBy: none
+		sourceColumn: Number_of_Goats__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number_of_Pigs__c
+		dataType: string
+		lineageTag: 884f758f-d082-41a5-bc71-fdb5d23b8e95
+		summarizeBy: none
+		sourceColumn: Number_of_Pigs__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number_of_Sheep__c
+		dataType: string
+		lineageTag: 3df540f5-f032-479e-b630-0d3990900607
+		summarizeBy: none
+		sourceColumn: Number_of_Sheep__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Main_source_of_income__c
+		dataType: string
+		lineageTag: 9f5d24e1-09ca-4ee2-9705-fb1ffbc91090
+		summarizeBy: none
+		sourceColumn: Main_source_of_income__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Average_monthly_income__c
+		dataType: int64
+		formatString: 0
+		lineageTag: 82ac6c1b-533a-4c0e-807b-6d5891606ffd
+		summarizeBy: sum
+		sourceColumn: Average_monthly_income__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number_of_Household_Members__c
+		dataType: int64
+		formatString: 0
+		lineageTag: 04e3a50d-afef-4628-bbf1-1c6c82bde540
+		summarizeBy: sum
+		sourceColumn: Number_of_Household_Members__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason_for_decline__c
+		dataType: string
+		lineageTag: 4a36e36b-612e-4fa7-9791-162268c449cc
+		summarizeBy: none
+		sourceColumn: Reason_for_decline__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_of_Birth__c
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8e3c3753-6f54-433d-99c3-470103b05144
+		summarizeBy: none
+		sourceColumn: Date_of_Birth__c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column LastModifiedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 07c96a5a-6afb-4d9a-99db-cf8960837d09
+		summarizeBy: none
+		sourceColumn: LastModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column rnk
+		dataType: int64
+		formatString: 0
+		lineageTag: e3a738ff-dcea-4e2f-8cb5-04bb1dcf7f3e
+		summarizeBy: sum
+		sourceColumn: rnk
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_LastModifiedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6961cf44-7091-4f02-9406-f459d9ca5ff7
+		summarizeBy: none
+		sourceColumn: customer_LastModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Water_Source__c
+		dataType: string
+		lineageTag: 89f13b88-5c86-4ad2-93c7-81383322b621
+		summarizeBy: none
+		sourceColumn: Water_Source__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Credit_Score__c
+		dataType: double
+		lineageTag: 1ce5632b-893b-481f-87e8-2fcf4dfd1f9a
+		summarizeBy: sum
+		sourceColumn: Credit_Score__c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Credit_Check_Result_Status__c
+		dataType: string
+		lineageTag: dcbbac0c-2026-4388-a4a0-60be21e5a768
+		summarizeBy: none
+		sourceColumn: Credit_Check_Result_Status__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_name
+		dataType: string
+		lineageTag: 64dcf46d-adf9-426f-979c-6f30850a68c3
+		summarizeBy: none
+		sourceColumn: Customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		lineageTag: ce6d8fc2-ad74-4fe5-b631-94f6c7204f09
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Maize_sale__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 443c14aa-e2db-4b23-a2fe-c237f811f2bc
+		summarizeBy: none
+		sourceColumn: Maize_sale__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tomatoes_sale__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: faa19bb3-1d3f-4032-8e35-374e0c7ed3ad
+		summarizeBy: none
+		sourceColumn: Tomatoes_sale__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Beans_sale__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 680f8af2-6f06-4845-9dc8-9092bceb9ce6
+		summarizeBy: none
+		sourceColumn: Beans_sale__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Wheat_sale__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bcdc9593-6bdd-4fc3-98d8-50b3fa00c0a4
+		summarizeBy: none
+		sourceColumn: Wheat_sale__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Irish_potatoes_sale__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f22e4faf-06f9-4781-a6de-6bb43067ed64
+		summarizeBy: none
+		sourceColumn: Irish_potatoes_sale__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Green_beans_sale__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fa276f1c-c2a9-4ceb-b448-9720fc8e24a1
+		summarizeBy: none
+		sourceColumn: Green_beans_sale__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Onion_sale__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3d986055-e986-4257-8dc0-6e53cc20c640
+		summarizeBy: none
+		sourceColumn: Onion_sale__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Spinach_sale__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 52f64761-8e38-4bef-a8bb-bb7020046a1c
+		summarizeBy: none
+		sourceColumn: Spinach_sale__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sunflower_sale__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 861093d9-0e45-40e6-a30d-d598d2bb0b5c
+		summarizeBy: none
+		sourceColumn: Sunflower_sale__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Paddy_sale__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4c109ea2-ffaf-4f60-af48-460871a3a2ed
+		summarizeBy: none
+		sourceColumn: Paddy_sale__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Groundnuts_sale__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4a84e4e9-19e6-4b33-8e27-e1910cad8a83
+		summarizeBy: none
+		sourceColumn: Groundnuts_sale__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cabbage_sale__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dacb934c-8373-4639-a910-451366054158
+		summarizeBy: none
+		sourceColumn: Cabbage_sale__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cassava_sale__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9ff6ff99-98ee-45f2-957b-8bbb8d40f47e
+		summarizeBy: none
+		sourceColumn: Cassava_sale__c
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customer_survey_mv = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"2a9fe196-dfc5-4aa8-8680-f773a6072409" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="2a9fe196-dfc5-4aa8-8680-f773a6072409"]}[Data],
+				    customer_survey_mv_ = #"2a9fe196-dfc5-4aa8-8680-f773a6072409"{[entity="customer_survey_mv",version=""]}[Data],
+				    #"Removed Duplicates" = Table.Distinct(customer_survey_mv_, {"idNumber"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

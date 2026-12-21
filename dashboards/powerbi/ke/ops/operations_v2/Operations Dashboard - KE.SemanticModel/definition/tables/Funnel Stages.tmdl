@@ -1,0 +1,324 @@
+table 'Funnel Stages'
+	lineageTag: 19e443a6-61f7-44f8-be6e-24ff2945780a
+
+	measure 'Funnel Value' =
+			
+			VAR _stage =
+			    SELECTEDVALUE('Funnel Stages'[Stage])
+			
+			VAR _sign =
+			    SELECTEDVALUE('Funnel Stages'[Sign], 1)
+			
+			VAR _value =
+			    SWITCH(
+			        TRUE(),
+			
+			        -- Gross Sales
+			        _stage = "Gross Sales",
+			            [Gross sales],
+			
+			        -- Net Sales
+			        _stage = "Net Sales",
+			            [sales_ir],
+			
+			        -- Refunded
+			        _stage = "Refunded",
+			            [refunded],
+			
+			        -- PAYG Complete
+			        _stage = "PAYG Complete",
+			            CALCULATE(
+			                SUM(points[units]),
+			                points[status] = "Complete",
+			                points[accountType] = "PAYG"
+			            ),
+			
+			        -- PAYG Writeoff
+			        _stage = "PAYG Writeoff",
+			            CALCULATE(
+			                SUM(points[units]),
+			                points[status] = "Write Off",
+			                points[accountType] = "PAYG"
+			            ),
+			
+			        -- Cash Dispatched Missing on AMT
+			        _stage = "Cash Dispatched Missing on AMT",
+			            CALCULATE(
+			                SUM(points[units]),
+			                NOT(ISBLANK(points[sale_date])),
+			                ISBLANK(points[dispatchdate]),
+			                points[accountType] = "CASH",
+			                NOT(points[customerType] IN {"Distributor", "Project"}),
+			                (
+			                    points[funnel_status] = BLANK()
+			                    || points[funnel_status] = ""
+			                )
+			            ),
+			
+			        -- Distributor Dispatch
+			        _stage = "Distributor Dispatch",
+			            CALCULATE(
+			                SUM(points[units]),
+			                USERELATIONSHIP(points[dispatchdate], 'calendar'[Date]),
+			                NOT(ISBLANK(points[sale_date])),
+			                NOT(points[status] IN {"refunded", "rejected"}),
+			                points[customerType] IN {"Distributor", "Project"}
+			            ),
+			
+			        -- Direct Dispatch
+			        _stage = "Direct Dispatch",
+			            CALCULATE(
+			                SUM(points[units]),
+			                USERELATIONSHIP(points[dispatchdate], 'calendar'[Date]),
+			                NOT(ISBLANK(points[sale_date])),
+			                NOT(ISBLANK(points[dispatchdate])),
+			                NOT(points[status] IN {"refunded", "rejected"}),
+			                NOT(points[customerType] IN {"Distributor", "Project"})
+			            ),
+			
+			        -- Dispatched Non-Pumps
+			        _stage = "Dispatched Non-Pumps",
+			            CALCULATE(
+			                SUM(points[units]),
+			                USERELATIONSHIP(points[dispatchdate], 'calendar'[Date]),
+			                NOT(ISBLANK(points[sale_date])),
+			                NOT(ISBLANK(points[dispatchdate])),
+			
+			                (
+			                    points[Engineer_Recommendation] = BLANK()
+			                    || points[Engineer_Recommendation] = ""
+			                ),
+			
+			                (
+			                    points[funnel_status] = BLANK()
+			                    || points[funnel_status] = ""
+			                ),
+			
+			                NOT(points[customerType] IN {"Distributor", "Project"}),
+			
+			                points[category] IN {"Add-On", "Other"}
+			            ),
+			
+			        -- On Hold
+			        _stage = "On Hold",
+			            CALCULATE(
+			                SUM(points[units]),
+			                points[funnel_status] = "On Hold"
+			            ),
+			
+			        -- Assignment Pending
+			        _stage = "Assignment Pending",
+			            CALCULATE(
+			                SUM(points[units]),
+			                points[funnel_status] = "Assignment Pending"
+			            ),
+			
+			        -- Repossession Pending before Installation
+			        _stage = "Repossession Pending before Installation",
+			            CALCULATE(
+			                SUM(points[units]),
+			                points[funnel_status] = "Repossession Pending before Installation"
+			            ),
+			
+			        -- Installation Pending
+			        _stage = "Installation Pending",
+			            CALCULATE(
+			                SUM(points[units]),
+			                points[funnel_status] = "Installation Pending"
+			            ),
+			
+			        -- Installed Missing On FMA
+			        _stage = "Installed Missing On FMA",
+			            CALCULATE(
+			                SUM(points[units]),
+			                USERELATIONSHIP(points[dispatchdate], 'calendar'[Date]),
+			                NOT(ISBLANK(points[sale_date])),
+			                NOT(ISBLANK(points[dispatchdate])),
+			
+			                (
+			                    points[Engineer_Recommendation] = BLANK()
+			                    || points[Engineer_Recommendation] = ""
+			                ),
+			
+			                (
+			                    points[funnel_status] = BLANK()
+			                    || points[funnel_status] = ""
+			                ),
+			
+			                NOT(points[customerType] IN {"Distributor", "Project"}),
+			
+			                points[category] = "Pump"
+			            ),
+			
+			        -- Cash Installed
+			        _stage = "Cash Installed",
+			            CALCULATE(
+			                SUM(points[units]),
+			                USERELATIONSHIP('calendar'[Date], points[jsf_date]),
+			                NOT(ISBLANK(points[jsf_date])),
+			                NOT(ISBLANK(points[sale_date])),
+			                NOT(points[status] IN {"refunded", "rejected"}),
+			                points[Engineer_Recommendation] = "Installed",
+			                points[accountType] = "CASH"
+			            ),
+			
+			        -- PAYG Installed
+			        _stage = "PAYG Installed",
+			            CALCULATE(
+			                SUM(points[units]),
+			                USERELATIONSHIP('calendar'[Date], points[jsf_date]),
+			                NOT(ISBLANK(points[jsf_date])),
+			                NOT(ISBLANK(points[sale_date])),
+			                NOT(points[status] IN {"refunded", "rejected"}),
+			                points[Engineer_Recommendation] = "Installed",
+			                points[accountType] = "PAYG"
+			            ),
+			
+			        -- PAYG Repossessed
+			        _stage = "PAYG Repossessed",
+			            CALCULATE(
+			                SUM(points[units]),
+			                points[funnel_status] = "Repossessed",
+			                points[accountType] = "PAYG"
+			            ),
+			
+			        -- PAYG Active
+			        _stage = "PAYG Active",
+			            CALCULATE(
+			                SUM(points[units]),
+			                USERELATIONSHIP('calendar'[Date], points[jsf_date]),
+			                NOT(ISBLANK(points[jsf_date])),
+			                NOT(points[status] IN {"refunded", "rejected"}),
+			                points[Engineer_Recommendation] = "Installed",
+			                points[accountType] = "PAYG"
+			            )
+			            -
+			            CALCULATE(
+			                SUM(points[units]),
+			                points[status] = "Write Off",
+			                points[accountType] = "PAYG"
+			            )
+			            -
+			            CALCULATE(
+			                SUM(points[units]),
+			                points[funnel_status] = "Repossessed",
+			                points[accountType] = "PAYG"
+			            )
+			            -
+			            CALCULATE(
+			                SUM(points[units]),
+			                points[funnel_status] = "Repossession On Hold",
+			                points[accountType] = "PAYG"
+			            )
+			            -
+			            CALCULATE(
+			                SUM(points[units]),
+			                points[funnel_status] = "Repossession Pending After Installation",
+			                points[accountType] = "PAYG"
+			            )
+			            -
+			            CALCULATE(
+			                SUM(points[units]),
+			                points[status] = "Complete",
+			                points[accountType] = "PAYG"
+			            ),
+			
+			        -- Default funnel mapping
+			        CALCULATE(
+			            SUM(points[units]),
+			            points[funnel_status] = _stage
+			        )
+			    )
+			
+			RETURN
+			    COALESCE(_value, 0) * _sign
+		formatString: #,0
+		lineageTag: 82e7a35e-c8ed-4866-ad52-cc4a02907434
+
+	column Stage
+		lineageTag: 31dd525a-3878-4f60-b250-915157a5c223
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Stage]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		formatString: 0
+		lineageTag: c2436fbb-e634-4042-967f-efb9170a305b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sign
+		formatString: 0
+		lineageTag: 96909f18-e383-4928-a0da-7631da57f948
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sign]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Funnel Stages' = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "Stage", STRING,
+				    "Order", INTEGER,
+				    "Sign", INTEGER,
+				{
+				    {"Gross Sales", 1, 1},
+				    {"Refunded", 2, -1},
+				    {"Net Sales", 3, 1},
+				
+				    {"CDS1 Pending", 4, -1},
+				    {"CDS2 Pending", 5, -1},
+				
+				    {"Dispatch Pending", 6, -1},
+				
+				    -- MOVED
+				    {"Assignment Pending", 7, -1},
+				
+				    {"Dispatch Missing", 8, -1},
+				
+				    -- NEW
+				    {"Cash Dispatched Missing on AMT", 9, -1},
+				
+				    {"Distributor Dispatch", 10, -1},
+				    {"Direct Dispatch", 11, 1},
+				
+				    -- NEW
+				    {"Dispatched Non-Pumps", 12, -1},
+				
+				    {"On Hold", 13, -1},
+				
+				    {"Repossession Pending before Installation", 14, -1},
+				    {"Installation Pending", 15, -1},
+				
+				    -- NEW
+				    {"Installed Missing On FMA", 16, -1},
+				
+				    {"Cash Installed", 17, -1},
+				    {"PAYG Installed", 18, 1},
+				
+				    -- MOVED
+				    {"CDS1 Missing", 19, -1},
+				    {"CDS2 Missing", 20, -1},
+				
+				    {"PAYG Writeoff", 21, -1},
+				    {"PAYG Repossessed", 22, -1},
+				    {"Repossession On Hold", 23, -1},
+				    {"Repossession Pending after Installation", 24, -1},
+				    {"PAYG Complete", 25, -1},
+				    {"PAYG Active", 26, 1}
+				}
+				)
+				
+				```
+
+	annotation PBI_Id = c4501238200140228de29d380d623e00
+

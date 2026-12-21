@@ -1,0 +1,36 @@
+table days_to_fail_index
+	lineageTag: 9ffe2712-fa44-4214-aa42-8566fdf2d0ee
+
+	column index
+		dataType: int64
+		formatString: 0
+		lineageTag: 311cc734-92fa-49fd-adaa-6f22b47552c1
+		summarizeBy: sum
+		sourceColumn: index
+
+		annotation SummarizationSetBy = Automatic
+
+	column group
+		dataType: string
+		lineageTag: 084fbab2-b46b-4764-b1cc-c80595d01ae1
+		summarizeBy: none
+		sourceColumn: group
+		sortByColumn: index
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition days_to_fail_index = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUTI2UHBJrCxWitWJVjIC83XNkISMgUJGusYKvvl5JRkQIROQKl0zZCFToBBMQNdQITI1sQgsbgYUN9Q1AgtAVJqDzTPSM0USswCJ6ZkCbUGIWQLF/MtSixTggrEA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [index = _t, group = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"index", Int64.Type}, {"group", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

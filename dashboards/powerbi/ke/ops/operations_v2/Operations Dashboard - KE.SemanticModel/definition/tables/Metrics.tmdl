@@ -1,0 +1,39 @@
+table Metrics
+	lineageTag: 3e73c86d-a88d-486d-98c5-4c2d435dcbd7
+
+	column Metric
+		lineageTag: 8f7db546-6661-429b-8130-eadc39773da6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		formatString: 0
+		lineageTag: 48753137-a042-4c8d-8f5a-bfb7471442c7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrics = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Metric", STRING,
+				    "Sort", INTEGER,
+				    {
+				        {"Installations", 5},
+				        {"Gross Sales", 1},
+				        {"Net Sales", 3},
+				        {"Refunded", 2},
+				        {"Dispatches", 4}
+				    }
+				)
+
+	annotation PBI_Id = 2c4eb2789efb4da980266b00f46cbcb7
+

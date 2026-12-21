@@ -1,0 +1,7 @@
+pandas
+gspread
+google-auth
+clickhouse-connect
+requests
+openpyxl
+python-dotenv

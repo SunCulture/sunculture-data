@@ -1,0 +1,67 @@
+/// Leads (dataflow leads_tunda) for the Sales Funnel report; linked to points on the phone number, as in the original model.
+table leads_tunda
+	lineageTag: 9c129fdb-f00b-4792-99b7-47af1093269f
+
+	column mobilePhone
+		dataType: string
+		isHidden
+		lineageTag: ab2fb108-ed0a-4dfc-b6ed-377b6a4cf2f8
+		summarizeBy: none
+		sourceColumn: mobilePhone
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadAmtCustomerId
+		dataType: string
+		lineageTag: e7aa7f9e-3b3d-4874-8deb-5522810e2dbf
+		summarizeBy: none
+		sourceColumn: leadAmtCustomerId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'leads.Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e397403-4747-4e7e-b64a-0597682dc987
+		summarizeBy: none
+		sourceColumn: leads.Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'leads.createdAt'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 2a405f91-82e7-47e9-adf7-0ade94969aad
+		summarizeBy: none
+		sourceColumn: leads.createdAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'leads.leadId'
+		dataType: string
+		lineageTag: 8aa4650d-72e7-48f4-89d6-3ae9d0b6c0ad
+		summarizeBy: none
+		sourceColumn: leads.leadId
+
+		annotation SummarizationSetBy = Automatic
+
+	partition leads_tunda = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"c756ace5-7d90-46be-a2a5-97f36d578aa0" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="c756ace5-7d90-46be-a2a5-97f36d578aa0"]}[Data],
+				    leads_tunda_ = #"c756ace5-7d90-46be-a2a5-97f36d578aa0"{[entity="leads_tunda",version=""]}[Data],
+				    // Only the columns the Sales Funnel report uses
+				    #"Kept Columns" = Table.SelectColumns(leads_tunda_, {"mobilePhone", "leadAmtCustomerId", "leads.Id", "leads.createdAt", "leads.leadId"})
+				in
+				    #"Kept Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
