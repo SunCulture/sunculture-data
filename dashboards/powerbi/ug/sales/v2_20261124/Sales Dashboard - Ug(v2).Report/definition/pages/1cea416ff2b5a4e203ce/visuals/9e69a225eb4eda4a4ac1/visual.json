@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "9e69a225eb4eda4a4ac1",
   "position": {
-    "x": 0,
-    "y": 629.27939317319851,
+    "x": 224,
+    "y": 822,
     "z": 6000,
-    "height": 205.9039190897598,
-    "width": 425.6890012642225,
+    "height": 280,
+    "width": 510,
     "tabOrder": 5000
   },
   "visual": {
@@ -68,53 +68,16 @@
     "objects": {
       "values": [
         {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "columnHeaders": [
         {
           "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1CAC78'"
-                    }
-                  }
-                }
-              }
-            },
             "bold": {
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#F2F2F2'"
-                    }
-                  }
                 }
               }
             }
@@ -127,7 +90,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "89.7250154735963D"
+                  "Value": "50.6D"
                 }
               }
             }
@@ -141,7 +104,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "236.40905288612953D"
+                  "Value": "133.3D"
                 }
               }
             }
@@ -155,7 +118,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "87.11756817975899D"
+                  "Value": "49.1D"
                 }
               }
             }
@@ -207,6 +170,11 @@
             }
           }
         }
+      ],
+      "total": [
+        {
+          "properties": {}
+        }
       ]
     },
     "visualContainerObjects": {
@@ -223,62 +191,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Table 1: Sales Summary x Agrio-Dealer'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
-                }
-              }
-            },
-            "italic": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "underline": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "'Table 1: Sales Summary by Agro-dealer'"
                 }
               }
             }

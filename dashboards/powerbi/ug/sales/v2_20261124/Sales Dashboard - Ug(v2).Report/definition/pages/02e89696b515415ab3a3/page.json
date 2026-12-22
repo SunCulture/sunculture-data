@@ -1,10 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "02e89696b515415ab3a3",
-  "displayName": "Ipos Leads Analysis - Ug",
+  "displayName": "iPos Leads",
   "displayOption": "FitToWidth",
-  "height": 1200,
-  "width": 1368,
+  "height": 1142,
+  "width": 1280,
   "filterConfig": {
     "filters": [
       {
@@ -68,8 +68,63 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "2a22fddb48704315a51c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "leads_validation"
+              }
+            },
+            "Property": "is_migrated"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "74c330412d2946a69ed3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "leads_validation"
+              }
+            },
+            "Property": "leadId"
+          }
+        },
+        "type": "Categorical"
       }
     ],
     "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 9,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "75D"
+              }
+            }
+          }
+        }
+      }
+    ]
   }
 }

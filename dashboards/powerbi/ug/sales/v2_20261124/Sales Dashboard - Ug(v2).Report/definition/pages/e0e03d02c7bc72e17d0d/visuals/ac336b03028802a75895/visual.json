@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "ac336b03028802a75895",
   "position": {
-    "x": 311.11777944486124,
-    "y": 84.261065266316592,
+    "x": 400,
+    "y": 86,
     "z": 5000,
-    "height": 158.79969992498127,
-    "width": 1639.8499624906228,
+    "height": 112,
+    "width": 856,
     "tabOrder": 5000
   },
   "visual": {
@@ -334,7 +334,7 @@
             "titleFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "8D"
                 }
               }
             }
@@ -377,7 +377,7 @@
             "titleFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "8D"
                 }
               }
             }
@@ -406,7 +406,7 @@
             "titleFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "8D"
                 }
               }
             }
@@ -435,7 +435,7 @@
             "titleFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "8D"
                 }
               }
             }
@@ -464,7 +464,7 @@
             "titleFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "8D"
                 }
               }
             }
@@ -519,7 +519,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "9.6D"
                 }
               }
             }
@@ -541,7 +541,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "9.6D"
                 }
               }
             }
@@ -563,7 +563,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "9.6D"
                 }
               }
             }
@@ -578,7 +578,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "9.6D"
                 }
               }
             },
@@ -607,7 +607,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "9.6D"
                 }
               }
             },
@@ -642,6 +642,24 @@
       "value": [
         {
           "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
@@ -652,7 +670,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "16D"
                 }
               }
             },
@@ -660,6 +678,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -676,6 +701,13 @@
                   "Value": "1D"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
             }
           },
           "selector": {
@@ -688,6 +720,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'0'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -806,6 +852,54 @@
               "expr": {
                 "Literal": {
                   "Value": "'below'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "accentBar": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }

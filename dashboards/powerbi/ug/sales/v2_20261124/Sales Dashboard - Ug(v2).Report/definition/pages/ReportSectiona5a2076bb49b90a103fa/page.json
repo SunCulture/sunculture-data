@@ -1,22 +1,52 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "ReportSectiona5a2076bb49b90a103fa",
-  "displayName": "Sellling vs Working Agents",
+  "displayName": "Selling vs Working",
   "displayOption": "FitToWidth",
-  "height": 1020,
-  "width": 1460,
+  "height": 803,
+  "width": 1280,
   "objects": {
-    "outspacePane": [
+    "background": [
       {
         "properties": {
-          "width": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 9,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
             "expr": {
               "Literal": {
-                "Value": "197L"
+                "Value": "75D"
               }
             }
           }
         }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b5547f727597473f8d6f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SupervisorsNew"
+              }
+            },
+            "Property": "gender"
+          }
+        },
+        "type": "Categorical"
       }
     ]
   }

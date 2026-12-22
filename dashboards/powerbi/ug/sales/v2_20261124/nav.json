@@ -1,0 +1,78 @@
+{
+  "sections": [
+    {
+      "label": null,
+      "pages": [
+        {
+          "page": "Sales Overview",
+          "icon": "grid"
+        }
+      ]
+    },
+    {
+      "label": "SALES",
+      "pages": [
+        {
+          "page": "Sales Details",
+          "icon": "bar-chart"
+        },
+        {
+          "page": "Monthly Sales",
+          "icon": "calendar"
+        },
+        {
+          "page": "Weekly Tracker",
+          "icon": "trending-up"
+        },
+        {
+          "page": "Daily Sales Tracker",
+          "icon": "receipt"
+        }
+      ]
+    },
+    {
+      "label": "AGENTS",
+      "pages": [
+        {
+          "page": "Selling vs Working",
+          "icon": "users"
+        },
+        {
+          "page": "LGAs & Super Agents",
+          "icon": "clipboard-check"
+        }
+      ]
+    },
+    {
+      "label": "LEADS",
+      "pages": [
+        {
+          "page": "Leads Analysis",
+          "icon": "file-text"
+        }
+      ]
+    },
+    {
+      "label": "IPOS",
+      "pages": [
+        {
+          "page": "iPos Sales",
+          "icon": "wallet"
+        },
+        {
+          "page": "iPos Leads",
+          "icon": "smartphone"
+        }
+      ]
+    },
+    {
+      "label": "REFUNDS",
+      "pages": [
+        {
+          "page": "Refunds",
+          "icon": "undo"
+        }
+      ]
+    }
+  ]
+}

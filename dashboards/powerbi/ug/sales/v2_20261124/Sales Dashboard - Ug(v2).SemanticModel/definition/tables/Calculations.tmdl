@@ -47,7 +47,7 @@ table Calculations
 			    )
 			)
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 99eb45ec-eb48-4763-bee3-6bd0489552c0
 
 	measure SalesInSelectedMonth = ```
@@ -65,7 +65,7 @@ table Calculations
 			    )
 			)
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 2d2fab0a-b24a-4c87-8a74-c1f2364f22ab
 
 	measure 'Employee Created Date' = ```
@@ -87,21 +87,22 @@ table Calculations
 			    1
 			)
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 708ef7b7-def5-4bf0-bb9b-53fd4bc86ff4
 
 	measure 'PayG Sales' = CALCULATE([SalesInSelectedMonth],FILTER(accounts,accounts[sc_account_type]="PAYG"))
-		formatString: 0
+		formatString: #,0
 		lineageTag: 145a9686-7421-4c56-934a-ecf9160a7f03
 
 	measure 'Cash Sales' = CALCULATE([SalesInSelectedMonth],FILTER(accounts,accounts[sc_account_type]="CASH"))
-		formatString: 0
+		formatString: #,0
 		lineageTag: e288d8d4-7e2c-4abe-85a2-c3ad14272bf0
 
 	measure Productivity = ```
 			IFERROR( DIVIDE( [SalesInSelectedMonth], [Total FSA's] ), 0 )
 			
 			```
+		formatString: #,0.0
 		lineageTag: 34c03581-f6ff-472e-bd97-b206eba7570d
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -121,21 +122,21 @@ table Calculations
 			    )
 			)
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 65a34d13-067a-46d8-86de-f39f7dfc9c66
 
 	measure 'Selling/Working Agents' = [Selling Agents]/[Working Agents]
-		formatString: 0.00%;-0.00%;0.00%
+		formatString: 0.0%
 		lineageTag: b56d5e23-14dd-4c60-a695-a7508c95c62d
 
 	measure Conversion = [SalesInSelectedMonth]/[LeadsInSelectedMonth]
-		formatString: 0.00%;-0.00%;0.00%
+		formatString: 0.0%
 		lineageTag: 8f8a8b25-dce2-48f7-896a-41b6c7dcc649
 
 	measure 'Previous Year' =
 			
 			CALCULATE([Unit sales], SAMEPERIODLASTYEAR('calendar2'[Date]))
-		formatString: 0
+		formatString: #,0
 		lineageTag: 940262bd-89f4-4dc0-b9da-3a9ac02233b2
 
 	measure LeadsInSelectedMonth1 = ```
@@ -157,7 +158,7 @@ table Calculations
 			RETURN 
 			IF(ISBLANK(_leads), 0, _leads)
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 2e704970-af6d-4656-abc9-3c6699f8b892
 
 	measure SalesInSelectedMonth1 = ```
@@ -178,7 +179,7 @@ table Calculations
 			RETURN 
 			IF(ISBLANK(_sales), 0, _sales)
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: e91ddc86-10a6-4d83-89df-ac4a54c47317
 
 	measure Inactive_Agents =
@@ -190,7 +191,7 @@ table Calculations
 			        [SalesInSelectedMonth] = 0 && [LeadsInSelectedMonth_New] = 0 &&SupervisorsNew[Agent_status]="Active"
 			    )
 			)
-		formatString: 0
+		formatString: #,0
 		lineageTag: ef899fa8-1769-43bc-9e49-424f99c1ecc5
 
 	measure Monthly_sales_vs_Target = ```
@@ -222,7 +223,7 @@ table Calculations
 			)
 			
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: fdd135c1-c2d3-4e34-85dc-2c8e2cabc964
 
 	measure This_Week_Sales = ```
@@ -236,7 +237,7 @@ table Calculations
 			)
 			
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 6bea33b1-3527-43e2-9389-7dec70b27c9a
 
 	measure Today_Sales = ```
@@ -264,7 +265,7 @@ table Calculations
 			)
 			
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 7ad48c57-d5d6-41e6-8763-62d7a00cbfcc
 
 	measure Sales_This_Month = ```
@@ -286,7 +287,7 @@ table Calculations
 			)
 			
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 4de203f3-8f13-40b0-abb9-09a91232cda2
 
 	measure Sales_Last_Year = ```
@@ -321,7 +322,7 @@ table Calculations
 			)
 			
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 681e1216-e4ca-4bd7-b8df-c4367824eddd
 
 	measure Monthly_sales_vs_target_color = ```
@@ -350,7 +351,7 @@ table Calculations
 			    )
 			
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: bf6c334c-7d0c-4933-827f-a87b2de365fb
 
 	measure Sales_Per_Day_Last_30 = ```
@@ -368,7 +369,7 @@ table Calculations
 			)
 			
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 38eb9a59-bdbc-4f2c-a06c-27c0395e06d8
 
 	measure Last_30_days_color =
@@ -397,8 +398,276 @@ table Calculations
 			    )
 			)
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: d97bf490-ae29-4389-9871-a581eb5d1039
+
+	measure 'Data Refreshed' = "Data as of " & FORMAT ( CALCULATE ( MAX ( accounts[Refresh_Time] ), ALL ( accounts ) ), "d mmm yyyy" )
+		displayFolder: Report
+		lineageTag: f3e5e06e-e23d-4a47-bed5-e9997fa85f52
+
+	measure 'DT Title Table 1' = "Table 1: Summary by group · " & FORMAT ( [DT Month Start], "mmm yyyy" ) & " MTD (1–" & DAY ( [DT As Of] ) & ") · Q" & QUARTER ( [DT As Of] ) & " " & YEAR ( [DT As Of] ) & " QTD"
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: 9dd2a1ff-565c-4ac7-8905-2dcb94000c3e
+
+	measure 'DT Title Table 2' = "Table 2: Field Sales STLs · " & FORMAT ( [DT Month Start], "mmm yyyy" ) & " MTD (1–" & DAY ( [DT As Of] ) & ") · Q" & QUARTER ( [DT As Of] ) & " " & YEAR ( [DT As Of] ) & " QTD"
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: 8e90a0fb-df6a-4d75-97f4-d65c817adf1a
+
+	measure 'DT Title Table 3' = "Table 3: SCAs · " & FORMAT ( [DT Month Start], "mmm yyyy" ) & " MTD (1–" & DAY ( [DT As Of] ) & ") · Q" & QUARTER ( [DT As Of] ) & " " & YEAR ( [DT As Of] ) & " QTD"
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: bf7d68cc-5eb0-4735-a655-fdc5b11e82a3
+
+	measure 'DT Title Table 4' = "Table 4: TSAs · " & FORMAT ( [DT Month Start], "mmm yyyy" ) & " MTD (1–" & DAY ( [DT As Of] ) & ") · Q" & QUARTER ( [DT As Of] ) & " " & YEAR ( [DT As Of] ) & " QTD"
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: d63464e2-53cb-4592-a5e1-d19a0b2076ac
+
+	measure 'DT As Of' =
+			-- the tracker runs to yesterday so a part-loaded day doesn't pull the percentages down
+			TODAY () - 1
+		formatString: d mmm yyyy
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: fb4197a0-906e-4ade-84ee-de77c877c27a
+
+	measure 'DT Month Start' = DATE ( YEAR ( [DT As Of] ), MONTH ( [DT As Of] ), 1 )
+		formatString: d mmm yyyy
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: f6c5612f-0c9c-41b5-bd19-ea14411b17d9
+
+	measure 'DT Quarter Start' = DATE ( YEAR ( [DT As Of] ), ( QUARTER ( [DT As Of] ) - 1 ) * 3 + 1, 1 )
+		formatString: d mmm yyyy
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: 8facccfd-d437-46cd-a1a8-a4489e64ed99
+
+	measure 'DT WD Month' =
+			-- working days are Monday to Saturday
+			VAR s = [DT Month Start]
+			RETURN COUNTROWS ( FILTER ( CALENDAR ( s, EOMONTH ( s, 0 ) ), WEEKDAY ( [Date], 2 ) <= 6 ) )
+		formatString: #,0
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: cf8f24ed-c35d-46fb-9567-bbfc39892400
+
+	measure 'DT WD Month Elapsed' =
+			VAR s = [DT Month Start]
+			VAR e = [DT As Of]
+			RETURN COUNTROWS ( FILTER ( CALENDAR ( s, e ), WEEKDAY ( [Date], 2 ) <= 6 ) )
+		formatString: #,0
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: dc3bda70-287e-4bad-b34b-1af47dab5bec
+
+	measure 'DT WD Quarter' =
+			VAR s = [DT Quarter Start]
+			RETURN COUNTROWS ( FILTER ( CALENDAR ( s, EOMONTH ( s, 2 ) ), WEEKDAY ( [Date], 2 ) <= 6 ) )
+		formatString: #,0
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: 29822236-3cba-4000-820c-21bde7f1d825
+
+	measure 'DT WD Quarter Elapsed' =
+			VAR s = [DT Quarter Start]
+			VAR e = [DT As Of]
+			RETURN COUNTROWS ( FILTER ( CALENDAR ( s, e ), WEEKDAY ( [Date], 2 ) <= 6 ) )
+		formatString: #,0
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: efbb2d05-f0e3-437f-ba3e-31139e74d201
+
+	measure 'MTD Sales' =
+			VAR s = [DT Month Start]
+			VAR e = [DT As Of]
+			RETURN CALCULATE ( [Unit sales], REMOVEFILTERS ( calendar2 ), calendar2[Date] >= s, calendar2[Date] <= e )
+		formatString: #,0
+		displayFolder: Daily Tracker
+		lineageTag: 563134a9-4ace-4242-9c7b-03fce4868c4f
+
+	measure 'MTD Cash Sales' = CALCULATE ( [MTD Sales], accounts[sc_account_type] = "CASH" )
+		formatString: #,0
+		displayFolder: Daily Tracker
+		lineageTag: 584b3b23-cdb6-481d-8f8b-bbf9131ea8f1
+
+	measure 'MTD PayG Sales' = CALCULATE ( [MTD Sales], accounts[sc_account_type] = "PAYG" )
+		formatString: #,0
+		displayFolder: Daily Tracker
+		lineageTag: 2559b489-c861-4306-ac76-720671ae1dbc
+
+	measure 'Same Period Last Month' =
+			VAR s = EDATE ( [DT Month Start], -1 )
+			VAR e = EDATE ( [DT As Of], -1 )
+			RETURN CALCULATE ( [Unit sales], REMOVEFILTERS ( calendar2 ), calendar2[Date] >= s, calendar2[Date] <= e )
+		formatString: #,0
+		displayFolder: Daily Tracker
+		lineageTag: 02bd9c84-35be-4e34-8422-1992252ff30c
+
+	measure 'Growth vs Last Month' = DIVIDE ( [MTD Sales] - [Same Period Last Month], [Same Period Last Month] )
+		formatString: ▲ 0.0%;▼ 0.0%;► 0.0%
+		displayFolder: Daily Tracker
+		lineageTag: 587f3ffb-6a89-4033-a5e8-7a81caf54799
+
+	measure 'QTD Sales' =
+			VAR s = [DT Quarter Start]
+			VAR e = [DT As Of]
+			RETURN CALCULATE ( [Unit sales], REMOVEFILTERS ( calendar2 ), calendar2[Date] >= s, calendar2[Date] <= e )
+		formatString: #,0
+		displayFolder: Daily Tracker
+		lineageTag: 66b8a7ad-7fad-4787-a167-17c0aee4ed92
+
+	measure 'STL Month Target' =
+			-- STL / SCA targets for the Field Sales and SCA groups, TSA targets for the TSA group (matched on name)
+			VAR p = FORMAT ( [DT As Of], "mmm-yyyy" )
+			VAR stlPart = CALCULATE ( SUM ( Targets[target] ), REMOVEFILTERS ( Targets ), Targets[period] = p,
+			    TREATAS ( CALCULATETABLE ( VALUES ( SupervisorsNew[STL] ), KEEPFILTERS ( SupervisorsNew[Tracker Group] IN { "Field Sales STLs", "SCAs" } ) ), Targets[employee name] ) )
+			VAR tsaPart = CALCULATE ( SUM ( Targets[target] ), REMOVEFILTERS ( Targets ), Targets[period] = p,
+			    TREATAS ( CALCULATETABLE ( VALUES ( SupervisorsNew[TSA field agents] ), KEEPFILTERS ( SupervisorsNew[Tracker Group] = "TSAs" ) ), Targets[employee name] ) )
+			RETURN stlPart + tsaPart
+		formatString: #,0
+		displayFolder: Daily Tracker
+		lineageTag: 68acd526-4ec0-4dfb-8472-f087640e8865
+
+	measure 'STL Quarter Target' =
+			-- STL / SCA targets for the Field Sales and SCA groups, TSA targets for the TSA group (matched on name)
+			VAR s = [DT Quarter Start]
+			VAR ps = { FORMAT ( s, "mmm-yyyy" ), FORMAT ( EDATE ( s, 1 ), "mmm-yyyy" ), FORMAT ( EDATE ( s, 2 ), "mmm-yyyy" ) }
+			VAR stlPart = CALCULATE ( SUM ( Targets[target] ), REMOVEFILTERS ( Targets ), Targets[period] IN ps,
+			    TREATAS ( CALCULATETABLE ( VALUES ( SupervisorsNew[STL] ), KEEPFILTERS ( SupervisorsNew[Tracker Group] IN { "Field Sales STLs", "SCAs" } ) ), Targets[employee name] ) )
+			VAR tsaPart = CALCULATE ( SUM ( Targets[target] ), REMOVEFILTERS ( Targets ), Targets[period] IN ps,
+			    TREATAS ( CALCULATETABLE ( VALUES ( SupervisorsNew[TSA field agents] ), KEEPFILTERS ( SupervisorsNew[Tracker Group] = "TSAs" ) ), Targets[employee name] ) )
+			RETURN stlPart + tsaPart
+		formatString: #,0
+		displayFolder: Daily Tracker
+		lineageTag: 977a889b-589c-4e2c-9aa2-309d0d3310ca
+
+	measure 'Expected Sales MTD' =
+			VAR t = [STL Month Target]
+			RETURN IF ( NOT ISBLANK ( t ), t * DIVIDE ( [DT WD Month Elapsed], [DT WD Month] ) )
+		formatString: #,0
+		displayFolder: Daily Tracker
+		lineageTag: c6dbc209-484f-4f08-95a6-2c134f6fdd62
+
+	measure 'Var MTD' = IF ( NOT ISBLANK ( [Expected Sales MTD] ), [MTD Sales] - [Expected Sales MTD] )
+		formatString: #,0
+		displayFolder: Daily Tracker
+		lineageTag: c873fbb4-0a7e-4a4e-a446-56b4234b772e
+
+	measure 'Weekly Run Rate' =
+			-- sales still needed to reach the month target
+			IF ( NOT ISBLANK ( [STL Month Target] ), [STL Month Target] - [MTD Sales] )
+		formatString: #,0
+		displayFolder: Daily Tracker
+		lineageTag: d8a4106a-8b37-4a82-9c81-efe4a2dc9462
+
+	measure '% of Expected MTD' = DIVIDE ( [MTD Sales], [Expected Sales MTD] )
+		formatString: 0.0%
+		displayFolder: Daily Tracker
+		lineageTag: 552c3d2f-9363-471b-95ee-f332c4d23494
+
+	measure '% of Month Target' = DIVIDE ( [MTD Sales], [STL Month Target] )
+		formatString: 0.0%
+		displayFolder: Daily Tracker
+		lineageTag: a09b1150-01d4-48de-8f74-453b74b2cb44
+
+	measure 'Expected Sales QTD' =
+			VAR t = [STL Quarter Target]
+			RETURN IF ( NOT ISBLANK ( t ), t * DIVIDE ( [DT WD Quarter Elapsed], [DT WD Quarter] ) )
+		formatString: #,0
+		displayFolder: Daily Tracker
+		lineageTag: cf28f7d0-6618-4aa2-948a-ac2d26b62fcd
+
+	measure '% of Quarter Target' = DIVIDE ( [QTD Sales], [STL Quarter Target] )
+		formatString: 0.0%
+		displayFolder: Daily Tracker
+		lineageTag: c018757a-98a1-461f-b8f1-cd4ea5a8a843
+
+	measure 'Var QTD' = IF ( NOT ISBLANK ( [STL Quarter Target] ), [QTD Sales] - [STL Quarter Target] )
+		formatString: #,0
+		displayFolder: Daily Tracker
+		lineageTag: c483b5fc-a7e6-4783-9575-50820a8678a0
+
+	measure 'DT Colour % Expected MTD' =
+			VAR p = [% of Expected MTD]
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), BLANK (), p >= 1, "#2F7D0A", p >= 0.8, "#F3D500", "#C42B17" )
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: 603c2db6-a863-478b-afa8-6fd6ad4b2743
+
+	measure 'DT Colour % Month Target' =
+			VAR p = [% of Month Target]
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), BLANK (), p >= 1, "#2F7D0A", p >= 0.8, "#F3D500", "#C42B17" )
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: 5e356aea-85e2-4489-91a8-c32f21cec09b
+
+	measure 'DT Colour % Quarter Target' =
+			VAR p = [% of Quarter Target]
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), BLANK (), p >= 1, "#2F7D0A", p >= 0.8, "#F3D500", "#C42B17" )
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: 129f29fe-4f7e-4ab1-94af-316f7cd2f27b
+
+	measure 'DT Text % Expected MTD' =
+			VAR p = [% of Expected MTD]
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), BLANK (), p >= 0.8 && p < 1, "#1F2326", "#FFFFFF" )
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: b326eb8a-1f00-48cf-9941-4cbc0c10c372
+
+	measure 'DT Text % Month Target' =
+			VAR p = [% of Month Target]
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), BLANK (), p >= 0.8 && p < 1, "#1F2326", "#FFFFFF" )
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: 05dda7c8-b982-4cb8-96af-75c8105a3bc4
+
+	measure 'DT Text % Quarter Target' =
+			VAR p = [% of Quarter Target]
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), BLANK (), p >= 0.8 && p < 1, "#1F2326", "#FFFFFF" )
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: 91991be6-f17e-405a-bd9f-c8a7c40e1e84
+
+	measure 'DT Colour Growth' =
+			VAR g = [Growth vs Last Month]
+			RETURN SWITCH ( TRUE (), ISBLANK ( g ), BLANK (), g > 0, "#2F7D0A", g < 0, "#C42B17", "#636569" )
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: 6991b15b-0093-468d-b3c1-25508ae583f9
+
+	measure 'DT Note' =
+			VAR anyTarget = CALCULATE ( [STL Month Target], REMOVEFILTERS ( SupervisorsNew ) )
+			RETURN
+			    IF ( ISBLANK ( anyTarget ),
+			        "No STL targets loaded for " & FORMAT ( [DT As Of], "mmm yyyy" ) & ": target, expected and % columns stay empty until they are in the Targets dataflow.",
+			        "As of " & FORMAT ( [DT As Of], "d mmm yyyy" ) & " · working days Mon–Sat · targets from the Targets dataflow, matched on STL name." )
+		isHidden
+		displayFolder: Daily Tracker
+		lineageTag: e61e930c-1423-4d76-95e3-c47ce7c12e91
+
+	measure '# Refunds' = DISTINCTCOUNT ( refunds[account_id] )
+		formatString: #,0
+		displayFolder: Refunds
+		lineageTag: 6e1d2c3b-7a4f-4e8d-b9c1-2f3a4b5c6d7e
+
+	measure '% of Refunds' =
+			-- share of refunded accounts per row, out of all refunds in the current selection (works for any grouping)
+			DIVIDE ( [# Refunds], CALCULATE ( [# Refunds], ALLSELECTED ( refunds ) ) )
+		formatString: 0.0%
+		displayFolder: Refunds
+		lineageTag: 9b8a7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+
+	measure 'Unit sales colour' =
+			-- light grey for months with no or zero unit sales, only in rows that have sales in the selected period
+			VAR v = [Unit sales]
+			VAR rowTotal = CALCULATE ( [Unit sales], ALLSELECTED ( calendar2 ) )
+			RETURN IF ( NOT ISBLANK ( rowTotal ) && COALESCE ( v, 0 ) = 0, "#E3E5E0" )
+		displayFolder: Formatting
+		lineageTag: 5c0e7a3e-2b8f-4d7c-9a51-6f1e2d3c4b5a
 
 	column Column
 		formatString: 0

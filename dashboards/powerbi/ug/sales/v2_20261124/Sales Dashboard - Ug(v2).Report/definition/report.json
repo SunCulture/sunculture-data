@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY18SU07",
@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "SunCulture_Official9413187234397732.json",
+      "name": "SunCulture.json",
       "reportVersionAtImport": {
         "visual": "2.11.0",
         "report": "3.4.0",
@@ -37,7 +37,7 @@
           "visible": {
             "expr": {
               "Literal": {
-                "Value": "false"
+                "Value": "true"
               }
             }
           }
@@ -65,8 +65,128 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "SunCulture_Official9413187234397732.json",
-          "path": "SunCulture_Official9413187234397732.json",
+          "name": "header-sidebar.png",
+          "path": "header-sidebar.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav-bar-chart-dim.svg",
+          "path": "nav-bar-chart-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-bar-chart-on.svg",
+          "path": "nav-bar-chart-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-calendar-dim.svg",
+          "path": "nav-calendar-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-calendar-on.svg",
+          "path": "nav-calendar-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-clipboard-check-dim.svg",
+          "path": "nav-clipboard-check-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-clipboard-check-on.svg",
+          "path": "nav-clipboard-check-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-file-text-dim.svg",
+          "path": "nav-file-text-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-file-text-on.svg",
+          "path": "nav-file-text-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-grid-dim.svg",
+          "path": "nav-grid-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-grid-on.svg",
+          "path": "nav-grid-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-receipt-dim.svg",
+          "path": "nav-receipt-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-receipt-on.svg",
+          "path": "nav-receipt-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-smartphone-dim.svg",
+          "path": "nav-smartphone-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-smartphone-on.svg",
+          "path": "nav-smartphone-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-trending-up-dim.svg",
+          "path": "nav-trending-up-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-trending-up-on.svg",
+          "path": "nav-trending-up-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-undo-dim.svg",
+          "path": "nav-undo-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-undo-on.svg",
+          "path": "nav-undo-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-users-dim.svg",
+          "path": "nav-users-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-users-on.svg",
+          "path": "nav-users-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-wallet-dim.svg",
+          "path": "nav-wallet-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-wallet-on.svg",
+          "path": "nav-wallet-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "sunculture-logo-stacked.png",
+          "path": "sunculture-logo-stacked.png",
+          "type": "Image"
+        },
+        {
+          "name": "SunCulture.json",
+          "path": "SunCulture.json",
           "type": "Image"
         }
       ]
@@ -87,5 +207,6 @@
     "isFilterSelectionsButtonEnabled": false,
     "isFieldWellButtonEnabled": false,
     "isApplyAllButtonEnabled": false
-  }
+  },
+  "linguisticSchemaSyncVersion": 2
 }

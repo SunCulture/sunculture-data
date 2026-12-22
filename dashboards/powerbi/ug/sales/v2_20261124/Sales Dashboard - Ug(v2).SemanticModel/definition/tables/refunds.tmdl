@@ -3,6 +3,7 @@ table refunds
 
 	column refundAmount
 		dataType: double
+		formatString: #,0
 		lineageTag: 34411807-3f12-4e92-8890-789897678ef3
 		summarizeBy: sum
 		sourceColumn: refundAmount
@@ -157,28 +158,20 @@ table refunds
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Refund Year' = YEAR([RefundDate])
-		dataType: int64
-		formatString: 0
-		lineageTag: 9ca54d7c-bf5c-403a-a0a0-2337bed3d24e
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Refund Month No' = MONTH([RefundDate])
+	column 'Refund Year Month No' = YEAR([RefundDate]) * 100 + MONTH([RefundDate])
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: ede8b431-b512-4f97-9cd3-2fa4f73d6bee
+		lineageTag: 8d2f4c1a-6b3e-4f7a-9c5d-1e2a3b4c5d6e
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Refund Month' = FORMAT([RefundDate], "MMMM")
+	column 'Refund Year Month' = FORMAT([RefundDate], "mmm yy")
 		dataType: string
-		lineageTag: 106a2aaf-3b52-4bb9-8c6d-3fdf20919a47
+		lineageTag: 3a7b9e2d-4c6f-4b1a-8e3d-7f5c2a9b1d4e
 		summarizeBy: none
-		sortByColumn: 'Refund Month No'
+		sortByColumn: 'Refund Year Month No'
 
 		annotation SummarizationSetBy = Automatic
 

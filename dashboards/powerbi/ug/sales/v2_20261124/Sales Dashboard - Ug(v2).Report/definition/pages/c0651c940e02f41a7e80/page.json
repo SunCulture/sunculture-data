@@ -1,8 +1,67 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "c0651c940e02f41a7e80",
-  "displayName": "Leads Analysis - Ug",
+  "displayName": "Leads Analysis",
   "displayOption": "FitToWidth",
-  "height": 1600,
-  "width": 2000
+  "height": 1108,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ff08601036e94fdc94dc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "leads_validation"
+              }
+            },
+            "Property": "Converted_Customers"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d71a66c4fd4e46cf878f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "leads_validation"
+              }
+            },
+            "Property": "idNumber"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 9,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "75D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
 }

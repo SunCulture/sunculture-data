@@ -1,10 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "b4e17e3012029a333b36",
-  "displayName": "Sales Analysis - Ug",
+  "displayName": "Sales Details",
   "displayOption": "FitToWidth",
-  "height": 2400,
-  "width": 2160,
+  "height": 2074,
+  "width": 1280,
   "filterConfig": {
     "filters": [
       {
@@ -155,6 +155,34 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "ce186f0bbcf545a0b119",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "accounts"
+              }
+            },
+            "Property": "referralType"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "dbf757e5074a4cbbb189",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "accounts"
+              }
+            },
+            "Property": "account_ref"
+          }
+        },
+        "type": "Categorical"
       }
     ],
     "filterSortOrder": "Custom"
@@ -166,13 +194,25 @@
     "referenceScope": "CrossReport"
   },
   "objects": {
-    "outspacePane": [
+    "background": [
       {
         "properties": {
-          "width": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 9,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
             "expr": {
               "Literal": {
-                "Value": "183L"
+                "Value": "75D"
               }
             }
           }

@@ -1,10 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "1cea416ff2b5a4e203ce",
-  "displayName": "Ipos Sales Analysis - Ug",
+  "displayName": "iPos Sales",
   "displayOption": "FitToWidth",
-  "height": 1220,
-  "width": 1830,
+  "height": 1538,
+  "width": 1280,
   "filterConfig": {
     "filters": [
       {
@@ -163,6 +163,90 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "989be9e0ce3343a3964c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "accounts"
+              }
+            },
+            "Property": "sc_account_type"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "68050d2847b644f18250",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "accounts"
+              }
+            },
+            "Property": "Region"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b0ee151fd30b425f899a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "accounts"
+              }
+            },
+            "Property": "status"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ed8ff97fb4324267a8f8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "leads_validation"
+              }
+            },
+            "Property": "Agro_dealer"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "359d7ffaf0aa43caa976",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "accounts"
+              }
+            },
+            "Property": "account_id"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "cdfa5953538a489e99c9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "accounts"
+              }
+            },
+            "Property": "account_ref"
+          }
+        },
+        "type": "Categorical"
       }
     ],
     "filterSortOrder": "Custom"
@@ -174,13 +258,25 @@
     "referenceScope": "CrossReport"
   },
   "objects": {
-    "outspacePane": [
+    "background": [
       {
         "properties": {
-          "width": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 9,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
             "expr": {
               "Literal": {
-                "Value": "183L"
+                "Value": "75D"
               }
             }
           }

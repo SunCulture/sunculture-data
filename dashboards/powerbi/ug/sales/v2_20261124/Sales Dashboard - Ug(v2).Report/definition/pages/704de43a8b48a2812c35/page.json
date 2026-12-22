@@ -1,10 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "704de43a8b48a2812c35",
-  "displayName": "Weekly Sales Tracker - Ug",
+  "displayName": "Weekly Tracker",
   "displayOption": "FitToWidth",
-  "height": 1020,
-  "width": 1460,
+  "height": 1233,
+  "width": 1280,
   "filterConfig": {
     "filters": [
       {
@@ -112,13 +112,25 @@
     "referenceScope": "CrossReport"
   },
   "objects": {
-    "outspacePane": [
+    "background": [
       {
         "properties": {
-          "width": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 9,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
             "expr": {
               "Literal": {
-                "Value": "188L"
+                "Value": "75D"
               }
             }
           }

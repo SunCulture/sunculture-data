@@ -57,6 +57,7 @@ table calendar
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [MonthYear]
+		sortByColumn: YearMonthNo
 
 		annotation SummarizationSetBy = Automatic
 

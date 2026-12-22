@@ -22,7 +22,7 @@ table 'Month on Month Leads + Sales'
 			        'Month on Month Leads + Sales'[Year Month Sort] <= MaxMonth
 			    )
 			)
-		formatString: 0
+		formatString: #,0
 		lineageTag: 88e820a4-be4a-4bca-bc5d-a7c31a6cbf2f
 
 	measure 'Cumulative selling agents' =
@@ -46,7 +46,7 @@ table 'Month on Month Leads + Sales'
 			        'Month on Month Leads + Sales'[Year Month Sort] <= MaxMonth
 			    )
 			)
-		formatString: 0
+		formatString: #,0
 		lineageTag: 791b0aa8-1c87-4801-9f7d-49b0deb01a79
 
 	column 'Year Month'
