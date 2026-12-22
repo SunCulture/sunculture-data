@@ -1,0 +1,851 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "a1bdb477e5fa523cbee1",
+  "position": {
+    "x": 336,
+    "y": 543,
+    "z": 2300,
+    "height": 525,
+    "width": 1548,
+    "tabOrder": 2300
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "customer_id"
+                }
+              },
+              "queryRef": "payg_clients.customer_id",
+              "nativeQueryRef": "Customer ID",
+              "displayName": "Customer Id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "account_ref"
+                }
+              },
+              "queryRef": "payg_clients.account_ref",
+              "nativeQueryRef": "Account ref",
+              "displayName": "Account Ref"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "account_id"
+                }
+              },
+              "queryRef": "payg_clients.account_id",
+              "nativeQueryRef": "Account ID",
+              "displayName": "Account ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "customer_names"
+                }
+              },
+              "queryRef": "payg_clients.customer_names",
+              "nativeQueryRef": "Customer name",
+              "displayName": "Customer Names"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "phone_number"
+                }
+              },
+              "queryRef": "payg_clients.phone_number",
+              "nativeQueryRef": "Phone number",
+              "displayName": "Phone Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "product"
+                }
+              },
+              "queryRef": "payg_clients.product",
+              "nativeQueryRef": "Product",
+              "displayName": "Product"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "payplan_name"
+                }
+              },
+              "queryRef": "payg_clients.payplan_name",
+              "nativeQueryRef": "Payplan",
+              "displayName": "Payplan"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "relationship_manager"
+                }
+              },
+              "queryRef": "payg_clients.relationship_manager",
+              "nativeQueryRef": "Relationship manager",
+              "displayName": "Relation Manager"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Credit Sale"
+                }
+              },
+              "queryRef": "_Measures.Credit Sale",
+              "nativeQueryRef": "Credit sale",
+              "displayName": "Credit Sale"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Repaid"
+                }
+              },
+              "queryRef": "_Measures.Total Repaid",
+              "nativeQueryRef": "Total repaid",
+              "displayName": "Total Repaid"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Repaid"
+                }
+              },
+              "queryRef": "_Measures.Net Repaid",
+              "nativeQueryRef": "Net repaid",
+              "displayName": "Net Repaid"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Outstanding Balance"
+                }
+              },
+              "queryRef": "_Measures.Outstanding Balance",
+              "nativeQueryRef": "Balance",
+              "displayName": "Balance"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% Repaid"
+                }
+              },
+              "queryRef": "_Measures.% Repaid",
+              "nativeQueryRef": "% repaid",
+              "displayName": "% Repaid"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Deposits"
+                }
+              },
+              "queryRef": "_Measures.Deposits",
+              "nativeQueryRef": "Deposit",
+              "displayName": "Deposits"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "installment_amount"
+                }
+              },
+              "queryRef": "payg_clients.installment_amount",
+              "nativeQueryRef": "Installment",
+              "displayName": "Installment Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "Expected_start_pay_date"
+                }
+              },
+              "queryRef": "payg_clients.Expected_start_pay_date",
+              "nativeQueryRef": "First installment due",
+              "displayName": "First Installment Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "expected_payment_date2"
+                }
+              },
+              "queryRef": "payg_clients.expected_payment_date2",
+              "nativeQueryRef": "Latest installment due",
+              "displayName": "Expected Payment Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "sale_date"
+                }
+              },
+              "queryRef": "payg_clients.sale_date",
+              "nativeQueryRef": "Sale date",
+              "displayName": "Sale Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "dispatchDate"
+                }
+              },
+              "queryRef": "payg_clients.dispatchDate",
+              "nativeQueryRef": "Dispatch date",
+              "displayName": "Dispatch Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "jsfDate"
+                }
+              },
+              "queryRef": "payg_clients.jsfDate",
+              "nativeQueryRef": "JSF date",
+              "displayName": "JSF Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "expected_number_of_payments2"
+                }
+              },
+              "queryRef": "payg_clients.expected_number_of_payments2",
+              "nativeQueryRef": "Installments due to date",
+              "displayName": "Expected Number of Payments"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "Must Pay"
+                }
+              },
+              "queryRef": "payg_clients.Must Pay",
+              "nativeQueryRef": "Next payment",
+              "displayName": "Expected Payment Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "total_number_payments"
+                }
+              },
+              "queryRef": "payg_clients.total_number_payments",
+              "nativeQueryRef": "Plan length, months",
+              "displayName": "Total Number of Payments"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "account_balance"
+                }
+              },
+              "queryRef": "payg_clients.account_balance",
+              "nativeQueryRef": "AMT balance",
+              "displayName": "AMT Balance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "PowerBI_balance"
+                }
+              },
+              "queryRef": "payg_clients.PowerBI_balance",
+              "nativeQueryRef": "Warehouse balance",
+              "displayName": "Power BI Balance"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Arrears"
+                }
+              },
+              "queryRef": "_Measures.Total Arrears",
+              "nativeQueryRef": "Arrears",
+              "displayName": "Arrears"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "days_late_current"
+                }
+              },
+              "queryRef": "payg_clients.days_late_current",
+              "nativeQueryRef": "Days late",
+              "displayName": "Days Late"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "employee_name"
+                }
+              },
+              "queryRef": "payg_clients.employee_name",
+              "nativeQueryRef": "Sales agent",
+              "displayName": "Sales Agent"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "supervisor_name"
+                }
+              },
+              "queryRef": "payg_clients.supervisor_name",
+              "nativeQueryRef": "Supervisor",
+              "displayName": "Supervisor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "jsf_engineer"
+                }
+              },
+              "queryRef": "payg_clients.jsf_engineer",
+              "nativeQueryRef": "Engineer",
+              "displayName": "JSF Engineer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "payg_clients.status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "funnel_status"
+                }
+              },
+              "queryRef": "payg_clients.funnel_status",
+              "nativeQueryRef": "Funnel status",
+              "displayName": "Funnel Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "available_balance"
+                }
+              },
+              "queryRef": "payg_clients.available_balance",
+              "nativeQueryRef": "Wallet balance",
+              "displayName": "Wallet Balance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "deviceId"
+                }
+              },
+              "queryRef": "payg_clients.deviceId",
+              "nativeQueryRef": "Device ID",
+              "displayName": "Device ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "payg_clients.Region",
+              "nativeQueryRef": "Region",
+              "displayName": "Region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "town"
+                }
+              },
+              "queryRef": "payg_clients.town",
+              "nativeQueryRef": "Town",
+              "displayName": "Town"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "discountAmount"
+                }
+              },
+              "queryRef": "payg_clients.discountAmount",
+              "nativeQueryRef": "Discount",
+              "displayName": "Discount Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "latest_ptp_date"
+                }
+              },
+              "queryRef": "payg_clients.latest_ptp_date",
+              "nativeQueryRef": "Latest PTP date",
+              "displayName": "Latest PTP Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "latest_ptp_amount"
+                }
+              },
+              "queryRef": "payg_clients.latest_ptp_amount",
+              "nativeQueryRef": "PTP amount",
+              "displayName": "PTP Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "payg_clients"
+                    }
+                  },
+                  "Property": "days_since_ptp_update_date"
+                }
+              },
+              "queryRef": "payg_clients.days_since_ptp_update_date",
+              "nativeQueryRef": "Days since PTP update",
+              "displayName": "Days since PTP update date"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "payg_clients"
+                  }
+                },
+                "Property": "account_ref"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ECEEEA'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Calibri'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Calibri'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Calibri'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Accounts'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.5D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Calibri'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2326'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

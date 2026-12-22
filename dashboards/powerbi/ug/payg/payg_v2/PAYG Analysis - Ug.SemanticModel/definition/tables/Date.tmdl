@@ -1,0 +1,71 @@
+/// The one Date table. Filters installments by due date and FPD by check date.
+table Date
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column 'Month No'
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month No]
+
+	column Month
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month No'
+
+	column 'Month Year No'
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Year No]
+
+	column 'Month Year'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Year]
+		sortByColumn: 'Month Year No'
+
+	/// Month and year; the current month reads "This month".
+	column 'Due Month'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Due Month]
+		sortByColumn: 'Month Year No'
+
+	partition Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    CALENDAR (
+				        DATE ( YEAR ( MIN ( payg_clients[first_payment_date] ) ), 1, 1 ),
+				        DATE ( YEAR ( MAX ( installment_schedules[expectedDate] ) ), 12, 31 )
+				    ),
+				    "Year", YEAR ( [Date] ),
+				    "Month No", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "mmm" ),
+				    "Month Year No", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				    "Month Year", FORMAT ( [Date], "mmm yyyy" ),
+				    "Due Month",
+				        IF (
+				            EOMONTH ( [Date], 0 ) = EOMONTH ( TODAY (), 0 ),
+				            "This month",
+				            FORMAT ( [Date], "mmm yyyy" )
+				        )
+				)
+

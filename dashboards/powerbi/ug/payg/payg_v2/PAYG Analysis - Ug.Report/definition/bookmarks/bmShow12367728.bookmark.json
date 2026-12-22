@@ -1,0 +1,42 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Show filters – Expected Payments",
+  "name": "bmShow12367728",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "paneGrp12367728",
+      "paneBg12367728",
+      "paneReset12367728",
+      "paneHide12367728",
+      "bd3a0000f23db44878d5",
+      "cebfd1b859b405214dc5",
+      "cfc45d2691d8da66a51c",
+      "cd050461986ca2e90ace",
+      "a83b69b55f565f56f96a",
+      "fbcf1560877516defe70",
+      "551fdef595f3a00ea47c",
+      "0219beff4ca179f62d0c",
+      "d4c16a5e8311be1427e3",
+      "188f4b211c0965465654",
+      "b6d01012a359eb98588e",
+      "a3d9ee8223077e2934c9",
+      "9cb3430b1fb9cea98772"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "2b776255e5f4c3486811",
+    "sections": {
+      "2b776255e5f4c3486811": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "paneGrp12367728": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

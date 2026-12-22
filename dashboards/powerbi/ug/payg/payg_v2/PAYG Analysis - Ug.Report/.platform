@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "PAYG Analysis - Ug"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "11023c8d-859a-50e1-b8a5-872ac74d90a8"
+  }
+}

@@ -1,0 +1,53 @@
+/// Promises to pay. Read by the latest_ptp columns on payg_clients.
+table ptps
+	isHidden
+
+	column accountId
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: accountId
+
+		annotation SummarizationSetBy = User
+
+	column ptpDate
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: ptpDate
+
+		annotation SummarizationSetBy = User
+
+	column ptpAmount
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ptpAmount
+
+		annotation SummarizationSetBy = User
+
+	column updatedAt
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: updatedAt
+
+		annotation SummarizationSetBy = User
+
+	partition ptps = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    Dataflow = Workspace{[dataflowId="9690591e-63f6-4eee-979c-524b7527c3eb"]}[Data],
+				    Data = Dataflow{[entity="ptps",version=""]}[Data],
+				    #"Columns used by the report" = Table.SelectColumns(Data, {"accountId", "ptpDate", "ptpAmount", "updatedAt"}),
+				    #"Key as text" = Table.TransformColumnTypes(#"Columns used by the report", {{"accountId", type text}}),
+				    #"Uganda PAYG only" = Table.RemoveColumns(Table.NestedJoin(#"Key as text", {"accountId"}, UG_accounts, {"account_id"}, "ug", JoinKind.Inner), {"ug"})
+				in
+				    #"Uganda PAYG only"
+

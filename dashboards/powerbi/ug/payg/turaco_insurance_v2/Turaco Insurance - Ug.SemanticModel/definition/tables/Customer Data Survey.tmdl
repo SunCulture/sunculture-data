@@ -1,0 +1,67 @@
+/// Survey answers used for the insurance list.
+table 'Customer Data Survey'
+	isHidden
+
+	column Account_Number__c
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Account_Number__c
+
+		annotation SummarizationSetBy = User
+
+	column AMT_Customer_Id__c
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: AMT_Customer_Id__c
+
+		annotation SummarizationSetBy = User
+
+	column Date_of_Birth__c
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: Date_of_Birth__c
+
+		annotation SummarizationSetBy = User
+
+	column Next_of_Kin_Name__c
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Next_of_Kin_Name__c
+
+		annotation SummarizationSetBy = User
+
+	column Next_of_Kin_Phone_Number__c
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Next_of_Kin_Phone_Number__c
+
+		annotation SummarizationSetBy = User
+
+	column Relation_with_next_of_kin__c
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Relation_with_next_of_kin__c
+
+		annotation SummarizationSetBy = User
+
+	partition 'Customer Data Survey' = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    Dataflow = Workspace{[dataflowId="2a9fe196-dfc5-4aa8-8680-f773a6072409"]}[Data],
+				    Data = Dataflow{[entity="customer_survey_mv",version=""]}[Data],
+				    #"Removed Duplicates" = Table.Distinct(Data, {"Account_Number__c"}),
+				    #"Columns used by the report" = Table.SelectColumns(#"Removed Duplicates", {"Account_Number__c", "AMT_Customer_Id__c", "Date_of_Birth__c", "Next_of_Kin_Name__c", "Next_of_Kin_Phone_Number__c", "Relation_with_next_of_kin__c"})
+				in
+				    #"Columns used by the report"
+

@@ -1,0 +1,19 @@
+/// Time of the last refresh, Kampala time.
+table 'Last Refresh'
+	isHidden
+
+	column Refreshed
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Refreshed
+
+	partition 'Last Refresh' = m
+		mode: import
+		source =
+				let
+				    Now = DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.UtcNow(), 3)),
+				    Source = #table(type table [Refreshed = datetime], {{Now}})
+				in
+				    Source
+

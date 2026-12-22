@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Show filters – FPD",
+  "name": "bmShowc4278bad",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "paneGrpc4278bad",
+      "paneBgc4278bad",
+      "paneResetc4278bad",
+      "paneHidec4278bad",
+      "d57a081ed3520f9fe943",
+      "4585d4b66686b8354d96",
+      "2b3febe74e0648563326",
+      "5d5f1decf54b7a84defd",
+      "861128d56b2833c87cf2",
+      "dc18e6276d56d5d251aa"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "b014a9c02b7aa221de8a",
+    "sections": {
+      "b014a9c02b7aa221de8a": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "paneGrpc4278bad": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

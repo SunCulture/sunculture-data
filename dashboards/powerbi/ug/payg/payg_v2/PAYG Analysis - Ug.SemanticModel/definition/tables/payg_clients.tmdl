@@ -1,0 +1,586 @@
+/// One row per Uganda PAYG account (accounts_mv).
+table payg_clients
+
+	column account_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = User
+
+	column account_ref
+		dataType: string
+		summarizeBy: none
+		sourceColumn: account_ref
+
+		annotation SummarizationSetBy = User
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = User
+
+	column customer_names
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_names
+
+		annotation SummarizationSetBy = User
+
+	column phone_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: phone_number
+
+		annotation SummarizationSetBy = User
+
+	column product
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = User
+
+	column payplan_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payplan_name
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column funnel_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: funnel_status
+
+		annotation SummarizationSetBy = User
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = User
+
+	column town
+		dataType: string
+		summarizeBy: none
+		sourceColumn: town
+
+		annotation SummarizationSetBy = User
+
+	column relationship_manager
+		dataType: string
+		summarizeBy: none
+		sourceColumn: relationship_manager
+
+		annotation SummarizationSetBy = User
+
+	column employee_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: employee_name
+
+		annotation SummarizationSetBy = User
+
+	column supervisor_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: supervisor_name
+
+		annotation SummarizationSetBy = User
+
+	column jsf_engineer
+		dataType: string
+		summarizeBy: none
+		sourceColumn: jsf_engineer
+
+		annotation SummarizationSetBy = User
+
+	column deviceId
+		dataType: string
+		summarizeBy: none
+		sourceColumn: deviceId
+
+		annotation SummarizationSetBy = User
+
+	column sale_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: sale_date
+
+		annotation SummarizationSetBy = User
+
+	column dispatchDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: dispatchDate
+
+		annotation SummarizationSetBy = User
+
+	column jsfDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: jsfDate
+
+		annotation SummarizationSetBy = User
+
+	column installment_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: installment_date
+
+		annotation SummarizationSetBy = User
+
+	column first_payment_date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: first_payment_date
+
+		annotation SummarizationSetBy = User
+
+	column downpayment_amount
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: downpayment_amount
+
+		annotation SummarizationSetBy = User
+
+	column installment_amount
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: installment_amount
+
+		annotation SummarizationSetBy = User
+
+	column total_number_payments
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: total_number_payments
+
+		annotation SummarizationSetBy = User
+
+	column expected_payments_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: expected_payments_number
+
+		annotation SummarizationSetBy = User
+
+	column total_payment
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: total_payment
+
+		annotation SummarizationSetBy = User
+
+	column total_payment_minus_deposit
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: total_payment_minus_deposit
+
+		annotation SummarizationSetBy = User
+
+	column account_balance
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: account_balance
+
+		annotation SummarizationSetBy = User
+
+	column PowerBI_balance
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: PowerBI_balance
+
+		annotation SummarizationSetBy = User
+
+	column available_balance
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: available_balance
+
+		annotation SummarizationSetBy = User
+
+	column discountAmount
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: discountAmount
+
+		annotation SummarizationSetBy = User
+
+	column arrears
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: arrears
+
+		annotation SummarizationSetBy = User
+
+	column days_late_current
+		dataType: double
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: days_late_current
+
+		annotation SummarizationSetBy = User
+
+	/// Net credit: installment x number of installments, without the deposit.
+	column credit_sale_no_deposit = payg_clients[installment_amount] * payg_clients[total_number_payments]
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Deposit plus all installments.
+	column credit_sale = payg_clients[downpayment_amount] + payg_clients[credit_sale_no_deposit]
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Credit sale minus everything paid, never below 0.
+	column balance = MAX ( 0, payg_clients[credit_sale] - payg_clients[total_payment] )
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Net credit still to be repaid over the rest of the plan.
+	column amount_due = MAX ( 0, payg_clients[credit_sale_no_deposit] - payg_clients[total_payment_minus_deposit] )
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Installments due to date (source count, capped at the plan length).
+	column expected_number_of_payments2 =
+			IF (
+			    payg_clients[installment_date] > TODAY (),
+			    0,
+			    MIN ( payg_clients[expected_payments_number], payg_clients[total_number_payments] )
+			)
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Installment value due to date.
+	column expected_payment_amount2 = payg_clients[installment_amount] * payg_clients[expected_number_of_payments2]
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Date of the latest installment due.
+	column expected_payment_date2 =
+			IF (
+			    payg_clients[expected_number_of_payments2] <> 0,
+			    EDATE ( payg_clients[installment_date], payg_clients[expected_number_of_payments2] )
+			)
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Paid ahead of what is due to date.
+	column Advance_payments = MAX ( 0, payg_clients[total_payment_minus_deposit] - ( payg_clients[expected_payment_amount2] - payg_clients[arrears] ) )
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Next payment: one installment plus arrears, or less what is already paid ahead.
+	column 'Must Pay' =
+			IF (
+			    payg_clients[expected_number_of_payments2] <> 0
+			        && payg_clients[installment_amount] > payg_clients[Advance_payments],
+			    IF (
+			        payg_clients[Advance_payments] <= 10,
+			        payg_clients[installment_amount] + payg_clients[arrears],
+			        payg_clients[installment_amount] - payg_clients[Advance_payments]
+			    )
+			)
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// 1 when arrears are UGX 10 or more.
+	column late_client = IF ( payg_clients[arrears] >= 10, 1, 0 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column late_category = IF ( payg_clients[late_client] = 1, "Late", "Current" )
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Late among accounts in Arrears, Current or Full Deposit.
+	column late_payg_clients = IF ( payg_clients[arrears] > 0 && payg_clients[status] IN { "Arrears", "Current", "Full Deposit" }, "Late", "Not Late" )
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Yes when the installment date is this month or earlier.
+	column month_before =
+			IF (
+			    NOT ISBLANK ( payg_clients[installment_date] )
+			        && payg_clients[installment_date] <= EOMONTH ( TODAY (), 0 ),
+			    "Yes",
+			    "No"
+			)
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Day of the month the installment falls on.
+	column date_amortization = DAY ( payg_clients[installment_date] )
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Date the first installment is due: one month after the installment date.
+	column Expected_start_pay_date = IF ( NOT ISBLANK ( payg_clients[installment_date] ), EDATE ( payg_clients[installment_date], 1 ) )
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Days since the first installment was due.
+	column Days_from_expected_start = DATEDIFF ( payg_clients[Expected_start_pay_date], TODAY (), DAY )
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Days_from_first_expected_payment_date =
+			VAR d = payg_clients[Days_from_expected_start]
+			RETURN
+			    SWITCH ( TRUE (), d >= 91, "91+ Days", d >= 31, "31-90 Days", d >= 1, "1-30 Days" )
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Team that follows up an account in arrears, by days since the first installment was due.
+	column Cus_Follow_up_Team =
+			VAR d = payg_clients[Days_from_expected_start]
+			RETURN
+			    IF (
+			        payg_clients[arrears] > 0,
+			        SWITCH ( TRUE (), d > 90, "Credit", d > 30, "Sales-Team", d > 0, "Customer-Care" )
+			    )
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Funding project, read from the payplan name.
+	column Projects =
+			SWITCH (
+			    TRUE (),
+			    CONTAINSSTRING ( payg_clients[payplan_name], "UECCC" ), "UECCC",
+			    CONTAINSSTRING ( payg_clients[payplan_name], "Ayuda" ), "Ayuda",
+			    CONTAINSSTRING ( payg_clients[payplan_name], "BGFA" ), "BGFA",
+			    "Sunculture"
+			)
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Wallet Status' = IF ( payg_clients[available_balance] <= 10, "Zero", "Positive" )
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Latest promise-to-pay date.
+	column latest_ptp_date = CALCULATE ( MAX ( ptps[ptpDate] ), FILTER ( ALL ( ptps ), ptps[accountId] = payg_clients[account_id] ) )
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column latest_ptp_amount = CALCULATE ( MAX ( ptps[ptpAmount] ), FILTER ( ALL ( ptps ), ptps[accountId] = payg_clients[account_id] && ptps[ptpDate] = payg_clients[latest_ptp_date] ) )
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column days_since_ptp_update_date =
+			VAR updated = CALCULATE ( MAX ( ptps[updatedAt] ), FILTER ( ALL ( ptps ), ptps[accountId] = payg_clients[account_id] ) )
+			RETURN
+			    DATEDIFF ( updated, TODAY (), DAY )
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Active, Inactive (completed, repossessed, written off) or Unassigned (not started). Rule unchanged from v1.
+	column status_change =
+			VAR changed = LOOKUPVALUE ( account_status_change[status_date], account_status_change[account_id], payg_clients[account_id] )
+			VAR monthEnd = EOMONTH ( TODAY (), 0 )
+			VAR s = payg_clients[status]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        changed <= monthEnd && s IN { "Repossession", "Write Off" }, "Inactive",
+			        EDATE ( changed, 1 ) <= monthEnd && s IN { "Complete", "Complete - Over Paid" }, "Inactive",
+			        EDATE ( changed, 1 ) <= monthEnd && s = "Pending Repossession" && ISBLANK ( payg_clients[jsfDate] ), "Unassigned",
+			        s IN { "cash", "convert to cash", "no deposit", "", "Partial Deposit", "Full deposit", "partial refunded", "refunded", "rejected", "on hold", "Pending Installation", BLANK () }, "Unassigned",
+			        "Active"
+			    )
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Year of the first payment.
+	column 'Joined Year' = YEAR ( payg_clients[first_payment_date] )
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// 1 when the first installment is due, so first payment default can be judged.
+	column fpd_assessed =
+			IF (
+			    payg_clients[total_payment] > 0
+			        && NOT ISBLANK ( payg_clients[installment_date] )
+			        && NOT payg_clients[status] IN { "Refunded", "Rejected" }
+			        && NOT payg_clients[product] IN { BLANK (), "", "Samsung Galaxy A11" }
+			        && NOT CONTAINSSTRINGEXACT ( payg_clients[customer_names], "Test" )
+			        && payg_clients[Expected_start_pay_date] <= TODAY (),
+			    1,
+			    0
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Everything paid, deposit included, up to the end of the first due month.
+	column fpd_paid_by_check =
+			IF (
+			    payg_clients[fpd_assessed] = 1,
+			    SUMX (
+			        FILTER (
+			            ALL ( installment_payments ),
+			            installment_payments[accountId] = payg_clients[account_id]
+			                && installment_payments[paidDate] < EOMONTH ( payg_clients[installment_date], 1 ) + 1
+			        ),
+			        installment_payments[amtPaid]
+			    )
+			)
+		dataType: double
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// First installment still unpaid at the end of the month it was due.
+	column fpd_arrears =
+			IF (
+			    payg_clients[fpd_assessed] = 1,
+			    MAX (
+			        0,
+			        MIN ( payg_clients[installment_amount], payg_clients[credit_sale_no_deposit] )
+			            - MAX ( 0, payg_clients[fpd_paid_by_check] - payg_clients[downpayment_amount] )
+			    )
+			)
+		dataType: double
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// 1 when more than UGX 10 of the first installment was unpaid at the end of the month it was due.
+	column fpd_client = IF ( payg_clients[fpd_arrears] > 10, 1, 0 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// First payment default flag, for slicers.
+	column fpd = IF ( payg_clients[fpd_client] = 1, "FPD client" )
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition payg_clients = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    Dataflow = Workspace{[dataflowId="e6f716db-6042-41b8-b4b1-633806e1dd39"]}[Data],
+				    Data = Dataflow{[entity="accounts_mv",version=""]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Data, {{"Total_Paid", "total_payment"}, {"accountRef", "account_ref"}, {"accountType", "account_type"}, {"companyRegion", "company_region"}, {"customerId", "customer_id"}, {"customer_name", "customer_names"}, {"phoneNumber", "phone_number"}}),
+				    #"Uganda PAYG" = Table.SelectRows(#"Renamed Columns", each ([account_type] = "PAYG") and ([company_region] = "uganda")),
+				    #"One row per account" = Table.Distinct(Table.Distinct(#"Uganda PAYG", {"account_id"}), {"account_ref"}),
+				    #"Columns used by the report" = Table.SelectColumns(#"One row per account", {"account_id", "account_ref", "customer_id", "customer_names", "phone_number", "product", "payplan_name", "status", "funnel_status", "Region", "town", "relationship_manager", "employee_name", "supervisor_name", "jsf_engineer", "deviceId", "sale_date", "dispatchDate", "jsfDate", "installment_date", "first_payment_date", "downpayment_amount", "installment_amount", "total_number_payments", "expected_payments_number", "total_payment", "total_payment_minus_deposit", "account_balance", "PowerBI_balance", "available_balance", "discountAmount", "arrears", "days_late_current"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Columns used by the report", {{"account_id", type text}, {"customer_id", type text}, {"installment_date", type date}, {"jsfDate", type date}}),
+				    #"Gaps labelled" = Table.TransformColumns(#"Changed Type", {{"Region", each if _ = null or _ = "" then "Not recorded" else _, type text}, {"relationship_manager", each if _ = null or _ = "" then "No manager" else _, type text}})
+				in
+				    #"Gaps labelled"
+

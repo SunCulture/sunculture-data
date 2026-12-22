@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Show filters – PAYG Analysis",
+  "name": "bmShowdb02b0ca",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "paneGrpdb02b0ca",
+      "paneBgdb02b0ca",
+      "paneResetdb02b0ca",
+      "paneHidedb02b0ca",
+      "bcc47ec61ec2fdb5f81c",
+      "4b9e26164185857b32e0",
+      "1202f823c32842ba8612",
+      "f166cb0fb77848de0efb",
+      "d19d6f7c47520c198051",
+      "81e7c45a42adb56d4571",
+      "f0ed7526e056dabcab9c",
+      "bfd282ac7fe33bf0ed44"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "b979a6ccfe0d39548cc3",
+    "sections": {
+      "b979a6ccfe0d39548cc3": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "paneGrpdb02b0ca": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

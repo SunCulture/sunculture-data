@@ -1,0 +1,228 @@
+/// One row per Uganda PAYG account (accounts_mv).
+table payg_clients
+
+	column account_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = User
+
+	column account_ref
+		dataType: string
+		summarizeBy: none
+		sourceColumn: account_ref
+
+		annotation SummarizationSetBy = User
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = User
+
+	column customer_names
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_names
+
+		annotation SummarizationSetBy = User
+
+	column phone_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: phone_number
+
+		annotation SummarizationSetBy = User
+
+	column identification_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: identification_number
+
+		annotation SummarizationSetBy = User
+
+	column gender
+		dataType: string
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = User
+
+	column District
+		dataType: string
+		summarizeBy: none
+		sourceColumn: District
+
+		annotation SummarizationSetBy = User
+
+	column product
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = User
+
+	column payplan_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payplan_name
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column installment_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: installment_date
+
+		annotation SummarizationSetBy = User
+
+	column jsfDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: jsfDate
+
+		annotation SummarizationSetBy = User
+
+	column installment_amount
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: installment_amount
+
+		annotation SummarizationSetBy = User
+
+	column total_number_payments
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: total_number_payments
+
+		annotation SummarizationSetBy = User
+
+	column expected_payments_number
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: expected_payments_number
+
+		annotation SummarizationSetBy = User
+
+	column total_payment_minus_deposit
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: total_payment_minus_deposit
+
+		annotation SummarizationSetBy = User
+
+	column arrears
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: arrears
+
+		annotation SummarizationSetBy = User
+
+	/// Net credit: installment x number of installments, without the deposit.
+	column credit_sale_no_deposit = payg_clients[installment_amount] * payg_clients[total_number_payments]
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// 1 when at least one installment has fallen due and the account has not defaulted on the first one. Rule unchanged from v1 (Turaco_credible).
+	column insurance_eligible =
+			VAR firstPaymentDefault =
+			    payg_clients[total_payment_minus_deposit] < payg_clients[installment_amount]
+			        && NOT ISBLANK ( payg_clients[installment_date] )
+			        && payg_clients[status] IN { "Arrears", "Repossession", "Pending Repossession" }
+			        && payg_clients[arrears] > 0
+			RETURN
+			    IF ( payg_clients[expected_payments_number] >= 1 && NOT firstPaymentDefault, 1, 0 )
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Premium per product, UGX. Typed in; to be moved to a maintained source.
+	column Insurance_Premium =
+			SWITCH (
+			    payg_clients[product],
+			    "CSD+RM2S", 57627,
+			    "CSD+RM2S MAX", 65126,
+			    "CSB+RM2S", 94094,
+			    "CSD+RM2CK", 67191,
+			    "CSB+RM2C", 90940,
+			    "CSD + Surface Pump", 73023,
+			    "CSD+RM2CK 7.5", 62829
+			)
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// First day of the month of the JSF date.
+	column 'Disbursement Month' = IF ( NOT ISBLANK ( payg_clients[jsfDate] ), EOMONTH ( payg_clients[jsfDate], -1 ) + 1 )
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Next of Kin Name' = CALCULATE ( MAX ( 'Customer Data Survey'[Next_of_Kin_Name__c] ), FILTER ( ALL ( 'Customer Data Survey' ), 'Customer Data Survey'[Account_Number__c] = payg_clients[identification_number] ) )
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column next_of_kin_phone_number = CALCULATE ( MAX ( 'Customer Data Survey'[Next_of_Kin_Phone_Number__c] ), FILTER ( ALL ( 'Customer Data Survey' ), 'Customer Data Survey'[Account_Number__c] = payg_clients[identification_number] ) )
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Relation to Next of Kin' = CALCULATE ( MAX ( 'Customer Data Survey'[Relation_with_next_of_kin__c] ), FILTER ( ALL ( 'Customer Data Survey' ), 'Customer Data Survey'[AMT_Customer_Id__c] = payg_clients[customer_id] ) )
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Date of Birth' = CALCULATE ( MAX ( 'Customer Data Survey'[Date_of_Birth__c] ), FILTER ( ALL ( 'Customer Data Survey' ), 'Customer Data Survey'[AMT_Customer_Id__c] = payg_clients[customer_id] ) )
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition payg_clients = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    Dataflow = Workspace{[dataflowId="e6f716db-6042-41b8-b4b1-633806e1dd39"]}[Data],
+				    Data = Dataflow{[entity="accounts_mv",version=""]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(Data, {{"Total_Paid", "total_payment"}, {"accountRef", "account_ref"}, {"accountType", "account_type"}, {"companyRegion", "company_region"}, {"customerId", "customer_id"}, {"customer_name", "customer_names"}, {"phoneNumber", "phone_number"}}),
+				    #"Uganda PAYG" = Table.SelectRows(#"Renamed Columns", each ([account_type] = "PAYG") and ([company_region] = "uganda")),
+				    #"One row per account" = Table.Distinct(Table.Distinct(#"Uganda PAYG", {"account_id"}), {"account_ref"}),
+				    #"Columns used by the report" = Table.SelectColumns(#"One row per account", {"account_id", "account_ref", "customer_id", "customer_names", "phone_number", "identification_number", "gender", "District", "product", "payplan_name", "status", "installment_date", "jsfDate", "installment_amount", "total_number_payments", "expected_payments_number", "total_payment_minus_deposit", "arrears"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Columns used by the report", {{"account_id", type text}, {"customer_id", type text}, {"installment_date", type date}, {"jsfDate", type date}})
+				in
+				    #"Changed Type"
+
