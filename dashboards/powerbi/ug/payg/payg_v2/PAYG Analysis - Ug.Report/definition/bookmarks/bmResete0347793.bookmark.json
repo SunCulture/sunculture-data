@@ -1,0 +1,861 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Reset filters – PAYG Clients",
+  "name": "bmResete0347793",
+  "options": {
+    "targetVisualNames": [
+      "0b3c831d073760bef744",
+      "0586ab7f32f1bf7a0769",
+      "be43a592d12833145ba7",
+      "314c95c5e7b2d4d20370",
+      "621c96cf2185cbee9d48",
+      "6a6e925622e70f5c8a77",
+      "a7e841b24e1896ee8ff7",
+      "d430296a2a7985ca6545",
+      "b2ec238d2bd2d10c8dce",
+      "c5b77477f81f5ce5ca1b",
+      "68a5a655d59f434e44c8",
+      "b9507d0aeaec683a3756",
+      "50bc5a405ec5ec2e0a7e",
+      "b3ba2c83e9daaf4f0052",
+      "56d3c67707fc8dbeca4b"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "b96366ecaec5558592e3",
+    "sections": {
+      "b96366ecaec5558592e3": {
+        "visualContainers": {
+          "b9507d0aeaec683a3756": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a7fa59642eff5a1539b4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "account_ref"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "account_ref"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "314c95c5e7b2d4d20370": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b55491384b780fb71ba6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "product"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "product"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "0586ab7f32f1bf7a0769": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "03e022a1be4c642ef540",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "Projects"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "Projects"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "56d3c67707fc8dbeca4b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "0ecbfed4bbcf2803c0de",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "relationship_manager"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "relationship_manager"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "a7e841b24e1896ee8ff7": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "72d6d5ca1bd7432658bc",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "status"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "status"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "6a6e925622e70f5c8a77": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "76ac3767723147e4de16",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "fpd"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "fpd"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "0b3c831d073760bef744": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "5a483f54d727ae3344e0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "Wallet Status"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "Wallet Status"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "be43a592d12833145ba7": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "bb8219b0717088a9dcdd",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "jsfDate"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Between'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "jsfDate"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "621c96cf2185cbee9d48": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a1f019aec2fbfc90bf40",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "funnel_status"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "funnel_status"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "d430296a2a7985ca6545": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "185d530198b5245fbd96",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "days_late_current"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "days_late_current"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "b2ec238d2bd2d10c8dce": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4e4ea9283dd95f3e48f6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "month_before"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "month_before"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "c5b77477f81f5ce5ca1b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a4b8a1fd3eeb9d7aa621",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "status_change"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "status_change"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "68a5a655d59f434e44c8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "747f090e2f17f49b0dd4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "late_payg_clients"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "late_payg_clients"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "50bc5a405ec5ec2e0a7e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "3ca3560ec31078ad0b45",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "sale_date"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Between'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "sale_date"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "b3ba2c83e9daaf4f0052": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "827c861e68071b632f8a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "date_amortization"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "payg_clients"
+                        }
+                      },
+                      "Property": "date_amortization"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+/// One row per payment allocated to an installment.
+table installment_payments
+	isHidden
+
+	column accountId
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: accountId
+
+		annotation SummarizationSetBy = User
+
+	column instalmentScheduleId
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: instalmentScheduleId
+
+		annotation SummarizationSetBy = User
+
+	column amtPaid
+		dataType: double
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: amtPaid
+
+		annotation SummarizationSetBy = User
+
+	column paidDate
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: paidDate
+
+		annotation SummarizationSetBy = User
+
+	partition installment_payments = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    Dataflow = Workspace{[dataflowId="ba27ca22-30fc-4920-82b3-709c7e16e4ad"]}[Data],
+				    Data = Dataflow{[entity="installment_payments",version=""]}[Data],
+				    #"Columns used by the report" = Table.SelectColumns(Data, {"accountId", "instalmentScheduleId", "amtPaid", "paidDate"}),
+				    #"Key as text" = Table.TransformColumnTypes(#"Columns used by the report", {{"accountId", type text}}),
+				    #"Uganda PAYG only" = Table.RemoveColumns(Table.NestedJoin(#"Key as text", {"accountId"}, UG_accounts, {"account_id"}, "ug", JoinKind.Inner), {"ug"})
+				in
+				    #"Uganda PAYG only"
+

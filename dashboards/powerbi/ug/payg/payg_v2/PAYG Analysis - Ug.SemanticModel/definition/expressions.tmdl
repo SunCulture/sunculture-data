@@ -1,0 +1,13 @@
+/// Uganda PAYG account ids. Used to keep only Uganda rows in the other tables.
+expression UG_accounts =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    Workspace = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+		    Dataflow = Workspace{[dataflowId="e6f716db-6042-41b8-b4b1-633806e1dd39"]}[Data],
+		    Data = Dataflow{[entity="accounts_mv",version=""]}[Data],
+		    #"Uganda PAYG" = Table.SelectRows(Data, each ([accountType] = "PAYG") and ([companyRegion] = "uganda")),
+		    Ids = Table.Distinct(Table.TransformColumnTypes(Table.SelectColumns(#"Uganda PAYG", {"account_id"}), {{"account_id", type text}}))
+		in
+		    Ids
+

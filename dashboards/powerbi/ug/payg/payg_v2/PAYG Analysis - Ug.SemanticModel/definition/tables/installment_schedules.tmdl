@@ -1,0 +1,106 @@
+/// One row per scheduled installment.
+table installment_schedules
+
+	column id
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column accountId
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: accountId
+
+		annotation SummarizationSetBy = User
+
+	column expectedDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: expectedDate
+
+		annotation SummarizationSetBy = User
+
+	column expectedAmount
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: expectedAmount
+
+		annotation SummarizationSetBy = User
+
+	column paymentSequence
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: paymentSequence
+
+		annotation SummarizationSetBy = User
+
+	/// Paid against this installment to date.
+	column Amtpaid = SUMX ( RELATEDTABLE ( installment_payments ), installment_payments[amtPaid] )
+		dataType: double
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Paid against an installment that is already due.
+	column AmountPaid = IF ( installment_schedules[expectedDate] <= TODAY (), MIN ( installment_schedules[Amtpaid], installment_schedules[expectedAmount] ) )
+		dataType: double
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Unpaid part of an installment that is already due.
+	column Arrears = IF ( installment_schedules[expectedDate] <= TODAY (), MAX ( 0, installment_schedules[expectedAmount] - installment_schedules[Amtpaid] ) )
+		dataType: double
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Paid against an installment that is not due yet.
+	column 'Advance Payment' = IF ( installment_schedules[expectedDate] > TODAY (), MIN ( installment_schedules[Amtpaid], installment_schedules[expectedAmount] ) )
+		dataType: double
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Yes for the first installment of the plan.
+	column 'First Installment' = IF ( installment_schedules[paymentSequence] = 1, "Yes", "No" )
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition installment_schedules = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    Dataflow = Workspace{[dataflowId="ac0db57c-a636-41c7-aad8-eee9c45d040a"]}[Data],
+				    Data = Dataflow{[entity="installment_schedules",version=""]}[Data],
+				    #"Columns used by the report" = Table.SelectColumns(Data, {"id", "accountId", "expectedDate", "expectedAmount", "paymentSequence"}),
+				    #"Key as text" = Table.TransformColumnTypes(#"Columns used by the report", {{"accountId", type text}}),
+				    #"Uganda PAYG only" = Table.RemoveColumns(Table.NestedJoin(#"Key as text", {"accountId"}, UG_accounts, {"account_id"}, "ug", JoinKind.Inner), {"ug"}),
+				    #"With a due date" = Table.SelectRows(#"Uganda PAYG only", each [expectedDate] <> null),
+				    #"One row per installment" = Table.Distinct(Table.TransformColumnTypes(#"With a due date", {{"expectedDate", type date}}), {"id"})
+				in
+				    #"One row per installment"
+

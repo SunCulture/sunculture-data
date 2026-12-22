@@ -1,0 +1,32 @@
+/// All measures.
+table _Measures
+
+	/// Accounts on the insurance list.
+	measure 'Insured Customers' = COUNTROWS ( payg_clients )
+		formatString: #,0
+		displayFolder: Insurance
+
+	/// Net credit, UGX.
+	measure 'Loan Amount' = SUM ( payg_clients[credit_sale_no_deposit] )
+		formatString: #,0
+		displayFolder: Insurance
+
+	/// Premium by product, UGX.
+	measure 'Insurance Premium' = SUM ( payg_clients[Insurance_Premium] )
+		formatString: #,0
+		displayFolder: Insurance
+
+	/// Sidebar text: last model refresh, Kampala time.
+	measure 'Data refreshed' = "Refreshed " & FORMAT ( MAX ( 'Last Refresh'[Refreshed] ), "d mmm yyyy, HH:mm" ) & " EAT"
+		displayFolder: Report
+
+	column Column
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Column]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Column", BLANK () )
+

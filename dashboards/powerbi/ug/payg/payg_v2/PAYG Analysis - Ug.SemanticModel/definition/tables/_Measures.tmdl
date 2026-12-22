@@ -1,0 +1,260 @@
+/// All measures.
+table _Measures
+
+	/// Number of PAYG accounts.
+	measure Accounts = COUNTROWS ( payg_clients )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Number of different customers.
+	measure Customers = DISTINCTCOUNT ( payg_clients[customer_id] )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Accounts that still owe something.
+	measure 'Accounts with a Balance' = COUNTROWS ( FILTER ( payg_clients, payg_clients[balance] > 0 ) )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Accounts with status Complete or Complete - Over Paid.
+	measure 'Completed Accounts' = CALCULATE ( [Accounts], KEEPFILTERS ( payg_clients[status] IN { "Complete", "Complete - Over Paid" } ) )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Accounts with arrears of UGX 10 or more.
+	measure 'Late Accounts' = SUM ( payg_clients[late_client] )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Late accounts as a share of accounts.
+	measure '% Late Accounts' = DIVIDE ( [Late Accounts], [Accounts] )
+		formatString: 0.0%
+		displayFolder: Portfolio
+
+	/// Deposit plus all installments, UGX.
+	measure 'Credit Sale' = SUM ( payg_clients[credit_sale] )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Installments only, without the deposit, UGX.
+	measure 'Net Credit' = SUM ( payg_clients[credit_sale_no_deposit] )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Deposits agreed, UGX.
+	measure Deposits = SUM ( payg_clients[downpayment_amount] )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Everything paid, deposit included, UGX.
+	measure 'Total Repaid' = SUM ( payg_clients[total_payment] )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Paid after the deposit, UGX.
+	measure 'Net Repaid' = SUM ( payg_clients[total_payment_minus_deposit] )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Outstanding balance today, UGX.
+	measure 'Outstanding Balance' = SUM ( payg_clients[balance] )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Net credit still to be repaid over the rest of the plan, UGX.
+	measure 'Amount Due' = SUM ( payg_clients[amount_due] )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Installments that have fallen due to date, UGX.
+	measure 'Expected to Date' = SUM ( payg_clients[expected_payment_amount2] )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Money in customer wallets, UGX.
+	measure 'Wallet Balance' = SUM ( payg_clients[available_balance] )
+		formatString: #,0
+		displayFolder: Portfolio
+
+	/// Net repaid as a share of net credit.
+	measure '% Repaid' = DIVIDE ( [Net Repaid], [Net Credit] )
+		formatString: 0.0%
+		displayFolder: Portfolio
+
+	/// Overdue amount today, UGX (from the source).
+	measure 'Total Arrears' = SUM ( payg_clients[arrears] )
+		formatString: #,0
+		displayFolder: Arrears and PAR
+
+	/// Arrears as a share of the outstanding balance.
+	measure '% Arrears on Balance' = DIVIDE ( [Total Arrears], [Outstanding Balance] )
+		formatString: 0.0%
+		displayFolder: Arrears and PAR
+
+	/// Arrears as a share of what has fallen due.
+	measure '% Arrears on Due' = DIVIDE ( [Total Arrears], [Expected to Date] )
+		formatString: 0.0%
+		displayFolder: Arrears and PAR
+
+	/// Accounts more than UGX 10 behind at the end of the month their first installment was due.
+	measure 'FPD Accounts' = SUM ( fpd_accounts[is_fpd] )
+		formatString: #,0
+		displayFolder: First payment default
+
+	/// Accounts whose first installment has fallen due.
+	measure 'FPD Base Accounts' = COUNTROWS ( fpd_accounts )
+		formatString: #,0
+		displayFolder: First payment default
+
+	/// FPD accounts as a share of accounts whose first installment has fallen due.
+	measure '% FPD (accounts)' = DIVIDE ( [FPD Accounts], [FPD Base Accounts] )
+		formatString: 0.0%
+		displayFolder: First payment default
+
+	/// First installment unpaid at the end of the month it was due, defaulted accounts, UGX.
+	measure 'FPD Arrears' = CALCULATE ( SUM ( fpd_accounts[arrears] ), KEEPFILTERS ( fpd_accounts[is_fpd] = 1 ) )
+		formatString: #,0
+		displayFolder: First payment default
+
+	/// Balance of defaulted accounts at the end of the month their first installment was due, UGX.
+	measure 'FPD Balance' = CALCULATE ( SUM ( fpd_accounts[balance] ), KEEPFILTERS ( fpd_accounts[is_fpd] = 1 ) )
+		formatString: #,0
+		displayFolder: First payment default
+
+	/// Balance of every assessed account at the end of the month its first installment was due, UGX.
+	measure 'First Due Balance' = SUM ( fpd_accounts[balance] )
+		formatString: #,0
+		displayFolder: First payment default
+
+	/// FPD balance as a share of the first due balance.
+	measure '% FPD (balance)' = DIVIDE ( [FPD Balance], [First Due Balance] )
+		formatString: 0.0%
+		displayFolder: First payment default
+
+	/// First installment amount, UGX.
+	measure 'First Installment Due' = SUM ( fpd_accounts[installment] )
+		formatString: #,0
+		displayFolder: First payment default
+
+	/// Paid during the month the first installment was due, UGX.
+	measure 'Paid in First Due Month' = SUM ( fpd_accounts[paid_in_month] )
+		formatString: #,0
+		displayFolder: First payment default
+
+	/// Accounts with an installment due in the selected period.
+	measure 'Accounts with an Installment' = DISTINCTCOUNT ( installment_schedules[accountId] )
+		formatString: #,0
+		displayFolder: Installments
+
+	/// Installments due in the selected period, UGX.
+	measure 'Installments Expected' = SUM ( installment_schedules[expectedAmount] )
+		formatString: #,0
+		displayFolder: Installments
+
+	/// Paid against installments already due, UGX.
+	measure 'Installments Paid' = SUM ( installment_schedules[AmountPaid] )
+		formatString: #,0
+		displayFolder: Installments
+
+	/// Unpaid part of installments already due, UGX.
+	measure 'Installment Arrears' = SUM ( installment_schedules[Arrears] )
+		formatString: #,0
+		displayFolder: Installments
+
+	/// Paid against installments not due yet, UGX.
+	measure 'Installments Paid in Advance' = SUM ( installment_schedules[Advance Payment] )
+		formatString: #,0
+		displayFolder: Installments
+
+	/// Accounts that paid more than UGX 1,000 against an installment not due yet.
+	measure 'Installment Advance Payers' = CALCULATE ( DISTINCTCOUNT ( installment_schedules[accountId] ), KEEPFILTERS ( installment_schedules[Advance Payment] > 1000 ) )
+		formatString: #,0
+		displayFolder: Installments
+
+	/// Number of slicers in the pane currently narrowing the Overview page.
+	measure 'Active Filters (Overview)' =
+			INT ( ISFILTERED ( payg_clients[Projects] ) )
+			    + INT ( ISFILTERED ( payg_clients[product] ) )
+			    + INT ( ISFILTERED ( payg_clients[status_change] ) )
+			    + INT ( ISFILTERED ( payg_clients[Region] ) )
+			    + INT ( ISFILTERED ( payg_clients[relationship_manager] ) )
+			    + INT ( ISFILTERED ( payg_clients[Joined Year] ) )
+		formatString: 0
+		displayFolder: Report\Slicer Pane
+
+	/// Number of slicers in the pane currently narrowing the PAYG Analysis page.
+	measure 'Active Filters (PAYG Analysis)' =
+			INT ( ISFILTERED ( payg_clients[Projects] ) )
+			    + INT ( ISFILTERED ( payg_clients[town] ) )
+			    + INT ( ISFILTERED ( payg_clients[Joined Year] ) )
+			    + INT ( ISFILTERED ( payg_clients[Region] ) )
+			    + INT ( ISFILTERED ( payg_clients[status] ) )
+			    + INT ( ISFILTERED ( payg_clients[status_change] ) )
+			    + INT ( ISFILTERED ( payg_clients[product] ) )
+			    + INT ( ISFILTERED ( payg_clients[month_before] ) )
+		formatString: 0
+		displayFolder: Report\Slicer Pane
+
+	/// Number of slicers in the pane currently narrowing the PAYG Clients page.
+	measure 'Active Filters (PAYG Clients)' =
+			INT ( ISFILTERED ( payg_clients[Wallet Status] ) )
+			    + INT ( ISFILTERED ( payg_clients[Projects] ) )
+			    + INT ( ISFILTERED ( payg_clients[jsfDate] ) )
+			    + INT ( ISFILTERED ( payg_clients[product] ) )
+			    + INT ( ISFILTERED ( payg_clients[funnel_status] ) )
+			    + INT ( ISFILTERED ( payg_clients[fpd] ) )
+			    + INT ( COUNTROWS ( FILTERS ( payg_clients[status] ) ) < COUNTROWS ( ALL ( payg_clients[status] ) ) - 1 )
+			    + INT ( ISFILTERED ( payg_clients[days_late_current] ) )
+			    + INT ( ISFILTERED ( payg_clients[month_before] ) )
+			    + INT ( ISFILTERED ( payg_clients[status_change] ) )
+			    + INT ( ISFILTERED ( payg_clients[late_payg_clients] ) )
+			    + INT ( ISFILTERED ( payg_clients[account_ref] ) )
+			    + INT ( ISFILTERED ( payg_clients[sale_date] ) )
+			    + INT ( ISFILTERED ( payg_clients[date_amortization] ) )
+			    + INT ( ISFILTERED ( payg_clients[relationship_manager] ) )
+		formatString: 0
+		displayFolder: Report\Slicer Pane
+
+	/// Number of slicers in the pane currently narrowing the Expected Payments page.
+	measure 'Active Filters (Expected Payments)' =
+			INT ( ISFILTERED ( payg_clients[customer_names] ) )
+			    + INT ( ISFILTERED ( payg_clients[supervisor_name] ) )
+			    + INT ( ISFILTERED ( installment_schedules[First Installment] ) )
+			    + INT ( ISFILTERED ( payg_clients[Days_from_first_expected_payment_date] ) )
+			    + INT ( ISFILTERED ( payg_clients[Region] ) )
+			    + INT ( ISFILTERED ( payg_clients[product] ) )
+			    + INT ( ISFILTERED ( payg_clients[status] ) )
+			    + INT ( ISFILTERED ( payg_clients[account_id] ) )
+			    + INT ( ISFILTERED ( payg_clients[Projects] ) )
+			    + INT ( ISFILTERED ( payg_clients[Cus_Follow_up_Team] ) )
+			    + INT ( ISFILTERED ( payg_clients[status_change] ) )
+			    + INT ( ISFILTERED ( 'Date'[Due Month] ) )
+			    + INT ( ISFILTERED ( payg_clients[relationship_manager] ) )
+		formatString: 0
+		displayFolder: Report\Slicer Pane
+
+	/// Number of slicers in the pane currently narrowing the FPD page.
+	measure 'Active Filters (FPD)' =
+			INT ( ISFILTERED ( payg_clients[status_change] ) )
+			    + INT ( ISFILTERED ( payg_clients[product] ) )
+			    + INT ( ISFILTERED ( payg_clients[status] ) )
+			    + INT ( ISFILTERED ( 'Date'[Date] ) )
+			    + INT ( ISFILTERED ( fpd_accounts[First Payment Status] ) )
+			    + INT ( ISFILTERED ( payg_clients[relationship_manager] ) )
+		formatString: 0
+		displayFolder: Report\Slicer Pane
+
+	/// Sidebar text: last model refresh, Kampala time.
+	measure 'Data refreshed' = "Refreshed " & FORMAT ( MAX ( 'Last Refresh'[Refreshed] ), "d mmm yyyy, HH:mm" ) & " EAT"
+		displayFolder: Report
+
+	column Column
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Column]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Column", BLANK () )
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Turaco Insurance - Ug"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a802cb3c-637b-5858-9f91-358d4ed06093"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Hide filters – Overview",
+  "name": "bmHide8dcfb3a8",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "paneGrp8dcfb3a8",
+      "paneBg8dcfb3a8",
+      "paneReset8dcfb3a8",
+      "paneHide8dcfb3a8",
+      "d03565e028493f0bf1b8",
+      "b5b9c2a8d92a26ee8911",
+      "74b748c2ea3076d4a20c",
+      "920199d261496073291d",
+      "734a6ac57aa195aa0189",
+      "1b341caa846d855ac159"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "fbbd7d9aa94b22f4ca06",
+    "sections": {
+      "fbbd7d9aa94b22f4ca06": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "paneGrp8dcfb3a8": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

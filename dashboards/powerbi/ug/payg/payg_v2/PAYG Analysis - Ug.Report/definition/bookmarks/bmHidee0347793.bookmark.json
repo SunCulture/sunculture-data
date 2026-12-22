@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Hide filters – PAYG Clients",
+  "name": "bmHidee0347793",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "paneGrpe0347793",
+      "paneBge0347793",
+      "paneResete0347793",
+      "paneHidee0347793",
+      "0b3c831d073760bef744",
+      "0586ab7f32f1bf7a0769",
+      "be43a592d12833145ba7",
+      "314c95c5e7b2d4d20370",
+      "621c96cf2185cbee9d48",
+      "6a6e925622e70f5c8a77",
+      "a7e841b24e1896ee8ff7",
+      "d430296a2a7985ca6545",
+      "b2ec238d2bd2d10c8dce",
+      "c5b77477f81f5ce5ca1b",
+      "68a5a655d59f434e44c8",
+      "b9507d0aeaec683a3756",
+      "50bc5a405ec5ec2e0a7e",
+      "b3ba2c83e9daaf4f0052",
+      "56d3c67707fc8dbeca4b"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "b96366ecaec5558592e3",
+    "sections": {
+      "b96366ecaec5558592e3": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "paneGrpe0347793": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

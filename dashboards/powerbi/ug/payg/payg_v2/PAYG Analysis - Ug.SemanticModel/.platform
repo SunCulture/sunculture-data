@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "PAYG Analysis - Ug"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6b17ee26-2092-5777-af51-b28b9c5b50e8"
+  }
+}

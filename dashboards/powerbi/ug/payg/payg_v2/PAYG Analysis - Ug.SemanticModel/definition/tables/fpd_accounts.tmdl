@@ -1,0 +1,83 @@
+/// First payment default. One row per account whose first installment has fallen due, checked at the end of that month.
+table fpd_accounts
+
+	column account_id
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [account_id]
+
+	/// End of the month the first installment was due.
+	column 'Check Date'
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Check Date]
+
+	column 'First Payment Status'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [First Payment Status]
+
+	column is_fpd
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [is_fpd]
+
+	column installment
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [installment]
+
+	column paid_in_month
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [paid_in_month]
+
+	column arrears
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [arrears]
+
+	column balance
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [balance]
+
+	partition fpd_accounts = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS (
+				    FILTER ( ALLNOBLANKROW ( payg_clients ), payg_clients[fpd_assessed] = 1 ),
+				    "account_id", payg_clients[account_id],
+				    "Check Date", EOMONTH ( payg_clients[installment_date], 1 ),
+				    "First Payment Status", IF ( payg_clients[fpd_client] = 1, "Defaulted", "Not defaulted" ),
+				    "is_fpd", payg_clients[fpd_client],
+				    "installment", payg_clients[installment_amount],
+				    "paid_in_month",
+				        VAR acc = payg_clients[account_id]
+				        VAR checkDate = EOMONTH ( payg_clients[installment_date], 1 )
+				        RETURN
+				            SUMX (
+				                FILTER (
+				                    ALL ( installment_payments ),
+				                    installment_payments[accountId] = acc
+				                        && installment_payments[paidDate] >= EOMONTH ( checkDate, -1 ) + 1
+				                        && installment_payments[paidDate] < checkDate + 1
+				                ),
+				                installment_payments[amtPaid]
+				            ),
+				    "arrears", payg_clients[fpd_arrears],
+				    "balance", MAX ( 0, payg_clients[credit_sale] - payg_clients[fpd_paid_by_check] )
+				)
+

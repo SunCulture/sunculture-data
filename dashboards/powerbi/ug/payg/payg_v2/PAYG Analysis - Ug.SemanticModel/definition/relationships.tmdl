@@ -1,0 +1,20 @@
+relationship 359f8a04-b6ed-5089-ae5e-f662649b4c55
+	fromColumn: installment_schedules.accountId
+	toColumn: payg_clients.account_id
+
+relationship 2df0e250-7485-5db2-9589-8bd582bd0db7
+	fromColumn: installment_schedules.expectedDate
+	toColumn: Date.Date
+
+relationship dc9e7427-2dde-5a32-bf6e-5d7c7583ae1c
+	fromColumn: installment_payments.instalmentScheduleId
+	toColumn: installment_schedules.id
+
+relationship d9406b65-c0ba-586d-8a51-5469a51bbd4b
+	fromColumn: fpd_accounts.account_id
+	toColumn: payg_clients.account_id
+
+relationship 599930a3-cc35-5bf6-a44b-63b68c3e8d41
+	fromColumn: fpd_accounts.'Check Date'
+	toColumn: Date.Date
+

@@ -1,0 +1,39 @@
+{
+  "sections": [
+    {
+      "label": null,
+      "pages": [
+        {
+          "page": "Overview",
+          "icon": "grid"
+        }
+      ]
+    },
+    {
+      "label": "PORTFOLIO",
+      "pages": [
+        {
+          "page": "PAYG Analysis",
+          "icon": "bar-chart"
+        },
+        {
+          "page": "PAYG Clients",
+          "icon": "users"
+        }
+      ]
+    },
+    {
+      "label": "REPAYMENTS",
+      "pages": [
+        {
+          "page": "Expected Payments",
+          "icon": "wallet"
+        },
+        {
+          "page": "FPD",
+          "icon": "alert-triangle"
+        }
+      ]
+    }
+  ]
+}

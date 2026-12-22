@@ -1,0 +1,37 @@
+/// Date of each account's last status change.
+table account_status_change
+	isHidden
+
+	column account_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = User
+
+	column status_date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: status_date
+
+		annotation SummarizationSetBy = User
+
+	partition account_status_change = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    Workspace = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    Dataflow = Workspace{[dataflowId="6dbf4a99-05bd-41da-9725-19874c3aa914"]}[Data],
+				    Data = Dataflow{[entity="account_status_change",version=""]}[Data],
+				    #"Columns used by the report" = Table.SelectColumns(Data, {"account_id", "status_date"}),
+				    #"Key as text" = Table.TransformColumnTypes(#"Columns used by the report", {{"account_id", type text}}),
+				    #"Uganda PAYG only" = Table.RemoveColumns(Table.NestedJoin(#"Key as text", {"account_id"}, UG_accounts, {"account_id"}, "ug", JoinKind.Inner), {"ug"}),
+				    #"One row per account" = Table.Distinct(#"Uganda PAYG only", {"account_id"})
+				in
+				    #"One row per account"
+

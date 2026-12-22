@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Turaco Insurance - Ug"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1b6f697b-83df-515a-81d5-1c54bfe326f8"
+  }
+}
