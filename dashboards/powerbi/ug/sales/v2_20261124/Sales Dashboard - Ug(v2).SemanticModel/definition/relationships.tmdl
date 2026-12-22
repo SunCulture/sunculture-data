@@ -1,0 +1,61 @@
+relationship dab4069e-521a-4f84-824d-9f5ff6946e0d
+	crossFilteringBehavior: bothDirections
+	fromColumn: accounts.date
+	toColumn: calendar.Date
+
+relationship eadc7edb-a779-301b-a94e-4b43698799ac
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: calendar.MonthYear
+	toColumn: Targets.period
+
+relationship df405223-8bf3-f3a6-6d18-ffd132a2cd4e
+	fromColumn: accounts.sale_date
+	toColumn: calendar2.Date
+
+relationship 887a6ef4-435c-7752-4c1a-d1e602ff5ece
+	isActive: false
+	fromColumn: Targets.period
+	toColumn: calendar2.Date
+
+relationship 258513c5-bfb0-7d06-548d-cb8f4089a16d
+	fromColumn: leads_validation.createdAt
+	toColumn: calendarNEW.Date
+
+relationship 3af453ea-6115-c4aa-7eff-acf643b57f24
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: leads_validation.idNumber
+	toColumn: accounts.identification_number
+
+relationship b47b36ec-76fd-aec8-315e-10de2a4c2903
+	fromColumn: accounts.sale_date
+	toColumn: 'Calendar L&S'.Date
+
+relationship 5a7a8fae-7fe3-9242-6a10-137d528ec538
+	fromColumn: leads_validation.createdAt
+	toColumn: 'Calendar L&S'.Date
+
+relationship a5d80c74-a729-6ffe-c54a-e3cb39dc0c7b
+	fromColumn: 'Calendar L&S'.'Year Month Sort'
+	toColumn: 'Month on Month Leads + Sales'.'Year Month Sort'
+
+relationship 8edde92f-cfe1-40d0-fffa-a4a23879cb96
+	fromColumn: accounts.employee_id
+	toColumn: SupervisorsNew.employee_id
+
+relationship 55705196-ea6b-5de2-00e4-97b9c5b374b5
+	fromColumn: leads_validation.agentId
+	toColumn: SupervisorsNew.employee_id
+
+relationship AutoDetected_c2398303-0344-43e4-ac83-c23c000c8400
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: refunds.accountRef
+	toColumn: accounts.account_ref
+
+relationship 8ffae065-8809-3d3d-7760-d9ac567777c8
+	fromColumn: vw_refunds.accountId
+	toColumn: refunds.account_id
+

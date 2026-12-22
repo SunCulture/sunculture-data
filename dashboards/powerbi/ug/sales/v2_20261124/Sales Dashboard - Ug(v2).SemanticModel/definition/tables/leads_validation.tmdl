@@ -1,0 +1,344 @@
+table leads_validation
+	lineageTag: abec8a46-7e85-42d2-a01f-f09a0c1c1f2e
+
+	measure Leads =
+			CALCULATE(
+			    DISTINCTCOUNT(leads_validation[Id]),
+			    not(ISBLANK(leads_validation[Id]))
+			)
+		formatString: 0
+		lineageTag: d4636772-3a91-41c2-934f-e2bed30ecebe
+
+	measure Converted_Lead = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(leads_validation[Id]), 
+			    FILTER(
+			        leads_validation, 
+			        NOT(ISBLANK(leads_validation[Id])) &&NOT(ISBLANK(leads_validation[saledate]))
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: 90ad0c0b-177a-45c8-9ca9-21ec0dd99e3e
+
+	measure Conversion_rate = [Converted_Lead]/[Leads]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1b20ded1-03ba-4720-a398-fde1a3cb88a0
+
+	measure Agents = DISTINCTCOUNT(leads_validation[agentId])
+		formatString: 0
+		lineageTag: 412ab873-c603-4a56-8828-e33a3d1d30d8
+
+	measure Avg_Days_to_Convert = ```
+			
+			CALCULATE (
+			    AVERAGE ( 'leads_validation'[Days_to_Sale] ),
+			    FILTER (
+			        'leads_validation',
+			        NOT ( ISBLANK ( 'leads_validation'[createdAt] ) ) &&
+			        NOT ( ISBLANK ( 'leads_validation'[saledate] ) )
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 5db7485d-ddd3-4484-b61e-07db7b41d3e2
+
+	measure CustomerLeads = DISTINCTCOUNT(leads_validation[leadId])
+		formatString: 0
+		lineageTag: b9a40ebc-6722-429c-b91b-4c224cf91a31
+
+	column agentId
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d39145c-47ad-472e-aece-fc1aacc2eb46
+		summarizeBy: none
+		sourceColumn: agentId
+
+		annotation SummarizationSetBy = Automatic
+
+	column idNumber
+		dataType: string
+		lineageTag: 5b39b9a2-a810-4535-8116-98faab12ed7c
+		summarizeBy: none
+		sourceColumn: idNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_migrated
+		dataType: int64
+		formatString: 0
+		lineageTag: e865e3c7-8b6c-4fd6-96c8-b0f57d1124c7
+		summarizeBy: sum
+		sourceColumn: is_migrated
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadCategory
+		dataType: string
+		lineageTag: 78cd5806-0714-40fc-a77a-71329683fa08
+		summarizeBy: none
+		sourceColumn: leadCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadStatus
+		dataType: string
+		lineageTag: f45d3ea3-7969-4a80-bd9f-5139b1ae512a
+		summarizeBy: none
+		sourceColumn: leadStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column productOfInterest
+		dataType: string
+		lineageTag: 379de59e-d6f0-4a25-ac0d-ea715b380e35
+		summarizeBy: none
+		sourceColumn: productOfInterest
+
+		annotation SummarizationSetBy = Automatic
+
+	column referralId
+		dataType: string
+		lineageTag: 002382e4-0358-4542-9c67-4b098ba35742
+		summarizeBy: none
+		sourceColumn: referralId
+
+		annotation SummarizationSetBy = Automatic
+
+	column referralType
+		dataType: string
+		lineageTag: 6cf98080-2922-4f6b-92c0-f67ca48dd5a6
+		summarizeBy: none
+		sourceColumn: referralType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Converted_Customers = IF(NOT(ISBLANK(leads_validation[saledate])),"Converted","Not-Converted")
+		lineageTag: ca222e9c-5e7c-4dcd-a841-fc44dd1c1d7a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agent_Name
+		dataType: string
+		lineageTag: ac69be00-6b6d-4f1a-a06b-f78a93c02e64
+		summarizeBy: none
+		sourceColumn: Agent_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department_Name
+		dataType: string
+		lineageTag: ec990664-e58a-4df9-8642-8ff1f7fbf047
+		summarizeBy: none
+		sourceColumn: Department_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Leadchannel
+		dataType: string
+		lineageTag: 82ea443e-85f7-4eba-9d66-2f745afdc0d9
+		summarizeBy: none
+		sourceColumn: Leadchannel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Leadsource
+		dataType: string
+		lineageTag: 0b2bf3f5-b74e-45aa-a193-c2231e6fcb73
+		summarizeBy: none
+		sourceColumn: Leadsource
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id
+		dataType: int64
+		formatString: 0
+		lineageTag: e5d437b3-eb8e-4e3d-8fbc-8dbe3bafc4ef
+		summarizeBy: count
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Days_to_Sale = ```
+			
+			VAR CreatedDate = leads_validation[createdAt]
+			VAR ConvertedDate = leads_validation[saledate]
+			RETURN
+			IF(
+			    ISBLANK(ConvertedDate),
+			    BLANK(),   -- Return blank if not converted
+			    DATEDIFF(CreatedDate, ConvertedDate, DAY)
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 44fa5b68-0cf2-4783-83ae-bcacf0240caa
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Referral_status = IF(leads_validation[Leadsource]="referral", "Referred", "Non-Referred")
+		lineageTag: c79626ca-db2c-41cf-bfae-1ea9ae6cf7cc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Migration_status = IF(leads_validation[is_migrated]=1,"Migrated","Not-Migrated")
+		lineageTag: 44be3dc3-151e-4923-a880-eaed6fad113b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agro_dealer
+		dataType: string
+		lineageTag: d9d733af-b4d1-41cc-bbf4-fe16744ac278
+		summarizeBy: none
+		sourceColumn: Agro_dealer
+
+		annotation SummarizationSetBy = Automatic
+
+	column RM
+		dataType: string
+		lineageTag: 3d5fdb37-f625-42c4-8eb6-6eba948ceac6
+		summarizeBy: none
+		sourceColumn: RM
+
+		annotation SummarizationSetBy = Automatic
+
+	column agentProviderId
+		dataType: int64
+		formatString: 0
+		lineageTag: b5ff5990-2640-42fa-bd27-f8b8fb106a37
+		summarizeBy: count
+		sourceColumn: agentProviderId
+
+		annotation SummarizationSetBy = Automatic
+
+	column firstName
+		dataType: string
+		lineageTag: 76513739-823e-4b5a-9425-b0b4cb6e8631
+		summarizeBy: none
+		sourceColumn: firstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdAt
+		dataType: dateTime
+		formatString: YYYY-MM-DD
+		lineageTag: ad09ce0b-29b7-4d40-abcb-c6a65ddb9b89
+		summarizeBy: none
+		sourceColumn: createdAt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column name
+		dataType: string
+		lineageTag: 07c46566-dcad-46cf-9966-76c31d4de3d3
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column phoneNumber
+		dataType: string
+		lineageTag: 7456c27f-a10c-41f3-b0e2-d07b2d2d6973
+		summarizeBy: none
+		sourceColumn: phoneNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column supervisor
+		dataType: string
+		lineageTag: 8895d382-a143-4b8d-9364-436a36b132c8
+		summarizeBy: none
+		sourceColumn: supervisor
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadId
+		dataType: string
+		lineageTag: 99f92ed5-33cb-46c3-a9e4-fd0d29ae9ece
+		summarizeBy: none
+		sourceColumn: leadId
+
+		annotation SummarizationSetBy = Automatic
+
+	column referral_name
+		dataType: string
+		lineageTag: ff4ad560-a399-467f-b32c-a4c6ec0e3c45
+		summarizeBy: none
+		sourceColumn: referral_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column referral_phoneNumber
+		dataType: string
+		lineageTag: 41d1ed2f-2849-4eb9-8f4c-22d35899997b
+		summarizeBy: none
+		sourceColumn: referral_phoneNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column saledate =
+			
+			VAR s = TRIM('leads_validation'[idNumber])
+			RETURN
+			IF(
+			    ISBLANK(s) || s = "",
+			    BLANK(),
+			    MAXX(
+			        FILTER(
+			            'accounts',
+			            TRIM('accounts'[identification_number]) = s &&
+			            NOT(ISBLANK('accounts'[sale_date]))
+			        ),
+			        'accounts'[sale_date]
+			    )
+			)
+		formatString: dd/mm/yyyy
+		lineageTag: 27536606-3f91-458e-8495-dd9d7eb81409
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Isconverted
+		dataType: string
+		lineageTag: 49c8f89e-6155-42be-8f64-ffc3919b4408
+		summarizeBy: none
+		sourceColumn: Isconverted
+
+		annotation SummarizationSetBy = Automatic
+
+	partition leads_validation = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"c756ace5-7d90-46be-a2a5-97f36d578aa0" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="c756ace5-7d90-46be-a2a5-97f36d578aa0"]}[Data],
+				    leads_tunda_ = #"c756ace5-7d90-46be-a2a5-97f36d578aa0"{[entity="leads_tunda",version=""]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(leads_tunda_,{{"leads.Id", "Id"}, {"leads.createdAt", "createdAt"}, {"leads.updatedAt", "updatedAt"}, {"leads.leadId", "leadId"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"createdAt", type date}, {"updatedAt", type date}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([companyRegionId] = 3)),
+				    #"Kept used columns" = Table.SelectColumns(#"Filtered Rows", {"agentId", "idNumber", "is_migrated", "leadCategory", "leadStatus", "productOfInterest", "referralId", "referralType", "Agent_Name", "Department_Name", "Leadchannel", "Leadsource", "Id", "Agro_dealer", "RM", "agentProviderId", "firstName", "createdAt", "name", "phoneNumber", "supervisor", "leadId", "referral_name", "referral_phoneNumber", "Isconverted"})
+				in
+				    #"Kept used columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

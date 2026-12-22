@@ -21,8 +21,12 @@ The checklist every SunCulture dashboard is built and reviewed against. Claude u
 - [ ] One `Date` table, marked as date table, with a contiguous date range. All fact dates relate to it.
 - [ ] Star schema: facts → dimensions, **single-direction**, many-to-one. Any bidirectional or many-to-many relationship has a comment in the README explaining why.
 - [ ] Row-by-row lookups (`CALCULATE(... FILTER(ALL(other)...))` in calculated columns, `LOOKUPVALUE`) are replaced by joins upstream.
-- [ ] All measures sit in a `_Measures` table, in display folders (`Sales`, `Leads`, `Refunds`, `Targets`, `Agents`, …).
+- [ ] **All measures live in one `_Measures` table**, a measures-only table with no data columns, grouped in display folders by subject (`Sales`, `Leads`, `Refunds`, `Targets`, `Agents`, `Report`, …).
+  - No measures on fact or dimension tables.
+  - No other measure-holder tables (`basic_measures`, `Calculations`, `ESG Measures`, …).
+  - Moving a measure keeps its name and `lineageTag`, and every visual's reference to it is repointed to `_Measures` in the same change.
 - [ ] Every measure has a **description** and a **format string**.
+- [ ] Number formats: counts and money `#,0`; ratios and averages `#,0.0`; percentages `0.0%` (**one decimal place** wherever a number has decimals). Set them on the measure or column, not per visual. Year, ID and week-number columns stay `0` (no thousands separator).
 - [ ] Measure names follow the reporting terminology (e.g. "Selling Agents", "SSC", "Productivity (X)").
 - [ ] Technical columns (keys, sort columns) are hidden.
 - [ ] No unused tables, columns, measures or parameters.
@@ -39,14 +43,15 @@ The checklist every SunCulture dashboard is built and reviewed against. Claude u
 
 - [ ] Theme: `_templates/themes/sunculture.json`; layout, logo and colour rules in `_templates/BRAND.md` (no per-visual colour overrides unless they encode meaning).
 - [ ] One canvas size across all pages: **1280 × 720** (vertical scroll allowed).
-- [ ] Multi-page dashboards: the **navigation sidebar** on every page (`BRAND.md`, built with `tools/sidebar_nav.py` from a `nav.json` next to the `.pbip`), with a button for every page and the current page highlighted. No old menu buttons, page-tab button rows or navigation bookmarks.
+- [ ] Multi-page dashboards: the **navigation sidebar** on every page (`BRAND.md`, built with `_scripts/sidebar_nav.py` from a `nav.json` next to the `.pbip`), with a button for every page and the current page highlighted. No old menu buttons, page-tab button rows or navigation bookmarks.
 - [ ] After adding, removing or renaming a page: update `nav.json` and rerun the tool, so the sidebar matches the pages.
 - [ ] Chart colours in theme order; one series = slot 1; status colours only with icon + label.
+- [ ] KPI card values shown in full with thousands separators (display units *None*), not "1.04K"; no visual-level decimal overrides that differ from the number-format rule.
 - [ ] No dual-axis charts.
 - [ ] **≤ 6 slicers per page.** Everything else goes in the filter pane or a drill-through page.
 - [ ] ≤ ~20 visuals per page.
 - [ ] Page order: Overview → analysis pages → detail/drill-through pages.
-- [ ] Every visual has a plain-language title; no "Chart 7:" prefixes.
+- [ ] Every visual has a plain-language title; no "Chart 7:" prefixes on charts. Tables and matrices are numbered per page ("Table 1: …", top to bottom, left to right).
 - [ ] A "Last refreshed" card on the overview page.
 - [ ] No images or icons loaded from external URLs.
 - [ ] No unused custom visuals embedded.

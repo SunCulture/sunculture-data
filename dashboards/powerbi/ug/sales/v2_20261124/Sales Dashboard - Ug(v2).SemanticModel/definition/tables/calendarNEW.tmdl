@@ -1,0 +1,154 @@
+table calendarNEW
+	lineageTag: 75e83585-b2cd-44d2-a93e-30c30afc9648
+
+	column Date
+		formatString: Short Date
+		lineageTag: 2d56c89d-3718-482d-9dea-0821499116b5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		lineageTag: 14264b27-54b3-4cb2-94a7-8fd5a3e0463c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo
+		formatString: 0
+		lineageTag: b1a990b3-2d41-47e6-8a70-14c11fd06c06
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MonthNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 90465c37-3d6d-4885-a00b-11b6259f78a0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 9eb07f88-87b9-4748-b198-ec3c09e2128f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear
+		lineageTag: ca8bdbcc-8ea7-41f3-8951-5af9abd32629
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayNo
+		formatString: 0
+		lineageTag: 34e8b077-dd25-45f5-9839-8b5420be24ff
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [WeekdayNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: ec35bda8-af03-4868-8382-823bdb07b7e1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNo
+		formatString: 0
+		lineageTag: a25809d3-2010-4eae-9d0f-014bcda9fb2d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [WeekNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		lineageTag: 0e0b7072-e35b-47dc-8ff4-ed96d0f07400
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekInMonth
+		lineageTag: 099b8cfd-091f-4c28-9b0d-7a28bd9c84ea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [WeekInMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthNo
+		lineageTag: 72bc6c30-2400-4db6-9781-18f5671eb3dd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonthNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearWeekNo
+		lineageTag: 914e8c1c-ea21-4f57-82f5-f784a893597a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearWeekNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartofMonth
+		formatString: General Date
+		lineageTag: fee847da-e317-40dc-a298-9ade95de3a4b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StartofMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndofMonth
+		formatString: General Date
+		lineageTag: 92cc068e-9af7-46d9-8c85-f9b0792750bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [EndofMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calendarNEW = calculated
+		mode: import
+		source = ```
+				ADDCOLUMNS (CALENDAR(DATE(2022, 01, 01),TODAY()),
+				    "Year", FORMAT([Date], "yyyy"), 
+				    "MonthNo", MONTH([Date]), 
+				    "Month", FORMAT([Date],"MMM"),
+				    "Quarter", FORMAT([Date],"\QQ"),
+				    "MonthYear", FORMAT([Date],"MMM-YYYY"), 
+				    "WeekdayNo", WEEKDAY([Date],2), //1-Sun..Sat, 2-Mon..Sat
+				    "Weekday", FORMAT([Date],"ddd"), 
+				    "WeekNo", WEEKNUM([Date], 2),
+				    "Week", "Week " & WEEKNUM([Date], 2),
+				    "WeekInMonth","Week " &ROUNDUP(DIVIDE(DAY([Date]), 7), 0),
+				    "YearMonthNo", FORMAT([Date],"YYYYMM"),
+				    "YearWeekNo",FORMAT([Date],"YYYY")&""&WEEKNUM([Date],2),
+				    "StartofMonth",EOMONTH([Date],-1)+1,
+				    "EndofMonth",EOMONTH([Date],0))
+				```
+
+	annotation PBI_Id = 1bd962dd8652406ba2f64ff1c255a391
+

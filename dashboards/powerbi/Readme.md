@@ -7,6 +7,7 @@ SunCulture Power BI dashboards, saved as **Power BI projects (.pbip)** so the re
 - [Folder layout](#folder-layout)
 - [Inside a .pbip project](#inside-a-pbip-project)
 - [Templates](#templates)
+- [Scripts](#scripts)
 - [Building a dashboard](#building-a-dashboard)
 - [What goes in git](#what-goes-in-git)
 
@@ -14,7 +15,8 @@ SunCulture Power BI dashboards, saved as **Power BI projects (.pbip)** so the re
 
 ```
 powerbi/
-├── _templates/                 shared theme, brand rules, checklist, assets, tools
+├── _templates/                 shared theme, brand rules, checklist, assets
+├── _scripts/                   review, cleanup, layout and check scripts (see its README)
 ├── CLAUDE.md                   rules Claude follows in this folder
 └── <country>/<domain>/         ke, ug, global, esg … / payg, sales, ops, cx …
     ├── <dashboard>_v1/         original .pbix (not in git) + review/
@@ -56,17 +58,20 @@ Credit History - Ke.SemanticModel/       the model: data, measures, relationship
 | `STANDARDS.md` | Build and review checklist; cite its items in reviews |
 | `themes/sunculture.json` | Report theme (brand palette, Arial) |
 | `assets/` | Logo, header image, sidebar icons |
-| `tools/sidebar_nav.py` | Adds or rebuilds the navigation sidebar from a `nav.json` |
+
+## Scripts
+
+`_scripts/` holds the reusable scripts for every step below: building a `.pbip` from a `.pbix`, the review (inventory, size, unused objects, standards check), the cleanup (`_Measures`, date hierarchies, pruning, compile check) and the layout (`layout.py` from a `layout.json`, `sidebar_nav.py` from a `nav.json`). Workflow, commands and set-up: [`_scripts/README.md`](_scripts/README.md).
 
 ## Building a dashboard
 
 **From an existing .pbix** (the Credit History approach):
 
 1. Put the original in `<country>/<domain>/<dashboard>_v1/` and leave it unchanged.
-2. Review it against `STANDARDS.md` (broken fields, unused tables and columns, duplicate measures); save the write-up in `<dashboard>_v1/review/`.
-3. Open it in Desktop and use **File → Save as → Power BI project** into `<dashboard>_v2/`.
-4. Make the changes in the project: model edits in `*.SemanticModel/definition/`, report edits in `*.Report/definition/`. Keep `lineageTag`s on existing objects, and check every `visual.json` for references before removing a field.
-5. Apply `themes/sunculture.json` and the `BRAND.md` page layout; for more than one page, add a `nav.json` and run `sidebar_nav.py`.
+2. Open it in Desktop and use **File → Save as → Power BI project** into `<dashboard>_v2/` (if that fails: `_scripts/pbix_to_pbip.ps1`).
+3. Review it against `STANDARDS.md` with `inventory.py`, `model_size.ps1`, `model_usage.py` and `model_checks.py` (broken fields, unused tables and columns, duplicate measures); write the findings in the README's "Review - <version>" section.
+4. Make the changes in the project: model edits in `*.SemanticModel/definition/`, report edits in `*.Report/definition/`. Keep `lineageTag`s on existing objects, and check every `visual.json` for references before removing a field. Move every measure into a `_Measures` table, in display folders by subject (`STANDARDS.md`, Model; `move_measures.ps1`), and remove unused objects (`prune_model.ps1`). Check with `validate.ps1`.
+5. Apply the `BRAND.md` page layout and theme with a `layout.json` and `layout.py`; for more than one page, add a `nav.json` and run `sidebar_nav.py`.
 6. Close Desktop before editing files outside it (it saves over them), then reopen the `.pbip`, refresh and check every changed page.
 7. Write `README.md` (purpose, pages, data model; architecture only) and `CHANGELOG.md` (dated, one line per change).
 8. Commit and raise a PR. Publish only after the review.
@@ -78,6 +83,7 @@ Credit History - Ke.SemanticModel/       the model: data, measures, relationship
 | Commit | Ignored (root `.gitignore`) |
 |---|---|
 | `*.pbip`, `*.Report/`, `*.SemanticModel/` (definitions, `StaticResources/`, `.platform`, `.pbi/editorSettings.json`) | `*.pbix`: data included, often over GitHub's 100 MB limit, binary diffs |
-| `README.md`, `CHANGELOG.md`, `review/`, `nav.json` | `.pbi/cache.abf` (loaded data, contains customer PII), `.pbi/localSettings.json` |
+| `README.md`, `CHANGELOG.md`, `review/`, `nav.json`, `layout.json`, `_scripts/` | `_scripts/.lib/` (downloaded libraries) |
+| | `.pbi/cache.abf` (loaded data, contains customer PII), `.pbi/localSettings.json` |
 
 Keep master copies of the `.pbix` originals in the team's shared storage. Credentials are never stored in a project, but tables made with *Enter data* keep their rows in the TMDL, so check them for personal data before committing.

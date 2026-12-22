@@ -1,0 +1,324 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "464c9f0d6dfe91095574",
+  "position": {
+    "x": 601.114087800106,
+    "y": 207.59787075938087,
+    "z": 12000,
+    "height": 265.40993603414512,
+    "width": 766.66682017784,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "leads_validation"
+                    }
+                  },
+                  "Property": "Agent_Name"
+                }
+              },
+              "queryRef": "leads_validation.Agent_Name",
+              "nativeQueryRef": "Agent Name",
+              "displayName": "Agent Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "leads_validation"
+                    }
+                  },
+                  "Property": "Agro_dealer"
+                }
+              },
+              "queryRef": "leads_validation.Agro_dealer",
+              "nativeQueryRef": "Agro Dealer",
+              "displayName": "Agro Dealer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "leads_validation"
+                    }
+                  },
+                  "Property": "supervisor"
+                }
+              },
+              "queryRef": "leads_validation.supervisor",
+              "nativeQueryRef": "Supervisor Name",
+              "displayName": "Supervisor Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "leads_validation"
+                    }
+                  },
+                  "Property": "RM"
+                }
+              },
+              "queryRef": "leads_validation.RM",
+              "nativeQueryRef": "RSM",
+              "displayName": "RSM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "leads_validation"
+                    }
+                  },
+                  "Property": "Leads"
+                }
+              },
+              "queryRef": "leads_validation.Leads",
+              "nativeQueryRef": "# Leads",
+              "displayName": "# Leads"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "leads_validation"
+                    }
+                  },
+                  "Property": "Converted_Lead"
+                }
+              },
+              "queryRef": "leads_validation.Converted_Lead",
+              "nativeQueryRef": "# Converted Lead",
+              "displayName": "# Converted Lead"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "leads_validation"
+                    }
+                  },
+                  "Property": "Conversion_rate"
+                }
+              },
+              "queryRef": "leads_validation.Conversion_rate",
+              "nativeQueryRef": "%Conversion Rate",
+              "displayName": "%Conversion Rate"
+            }
+          ],
+          "showAll": true
+        }
+      },
+      "sortDefinition": {
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1CAC78'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F2F2F2'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "71.3585540588949D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "leads_validation.Conversion_rate"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "73.92215143842299D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "leads_validation.Converted_Lead"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "224.13773017220026D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "leads_validation.Agro_dealer"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table 2: Leads Summary x Agent'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "underline": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

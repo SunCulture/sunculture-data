@@ -22,8 +22,10 @@ Default fonts for the Word (`.docx`) version of a report. Call `docx_styles.appl
 | Report title (Heading 1)       | Calibri 16 pt, bold                |
 | Section titles (Heading 2)     | Calibri 13 pt, bold                |
 | Sub-section titles (Heading 3) | Calibri 11 pt, bold                |
-| Content (Normal)               | Calibri 10 pt                      |
+| Content (Normal)               | Calibri 11 pt                      |
 | Table cells                    | Calibri 8.5 pt (`TABLE_PT`)        |
 | Table notes                    | Calibri 7.5 pt, italic (`NOTE_PT`) |
 
-Change a size here and every report picks it up on its next run. Used by `analysis/03_refurbs_vs_new/analysis_v2/generator.py`.
+All text is black (`TEXT_COLOR`), headings and table notes included; Word's blue theme headings are overridden. The only other colours are on tables: the header row (white text on dark blue) and the light row banding.
+
+Change a size or colour here and every report picks it up on its next run. Used by `analysis/01_sales_bootcamp/analysis/generator.py`, `analysis/02_repossesions_and_writeoffs/scripts/generator.py` and `analysis/03_refurbs_vs_new/analysis_v2/generator.py` (which the 03 addenda also render through).

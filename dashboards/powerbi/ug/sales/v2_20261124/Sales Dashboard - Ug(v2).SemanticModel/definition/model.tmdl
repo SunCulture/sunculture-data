@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-KE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["accounts","SupervisorsNew","Targets","leads_validation","refunds","refund_categories","vw_refunds"]
+
+annotation PBI_ProTooling = ["WebModelingEdit","DevMode"]
+
+annotation __LastRPTime = 134375587484952978
+
+ref table calendar
+ref table accounts
+ref table calendar2
+ref table SupervisorsNew
+ref table calendarNEW
+ref table Calculations
+ref table 'Calendar L&S'
+ref table Targets
+ref table leads_validation
+ref table refunds
+ref table refund_categories
+ref table 'Month on Month Leads + Sales'
+ref table vw_refunds
+
+ref cultureInfo en-US
+

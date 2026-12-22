@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "52d7f8ced77e234c2c1a",
+  "displayName": "LGAs/Super agents",
+  "displayOption": "FitToPage",
+  "height": 600,
+  "width": 1280
+}

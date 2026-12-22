@@ -25,14 +25,14 @@ Used on every page of a multi-page dashboard, in place of Power BI's page tabs. 
 |---|---|
 | Panel | 208 px wide, full page height, white `#FFFFFF`, 1 px divider `#DCDFDA` on its right edge |
 | Logo | `assets/sunculture-logo-stacked.png`, 60 px tall, centred at the top (y = 14). Its box keeps the logo's proportions (415 : 402) because Power BI's *Fit* stretches an image to its box |
-| Section labels | Upper case, Arial 8 pt bold, `#636569` (e.g. ENGINEERING, SUPPLY CHAIN). The overview page sits above the first label |
-| Page buttons | One per page, in page order: 184 × 30 px, 6 px corners, 34 px apart. Line icon (`assets/nav-icons/`) on the left in `#636569`; page name Arial 10 pt `#1F2326` |
+| Section labels | Upper case, Segoe UI 8 pt bold, `#636569` (e.g. ENGINEERING, SUPPLY CHAIN). The overview page sits above the first label |
+| Page buttons | One per page, in page order: 184 × 30 px, 6 px corners, 34 px apart. Line icon (`assets/nav-icons/`) on the left in `#636569`; page name Segoe UI 10 pt `#1F2326` (8 pt when names are long: `"font_size": 8` in `nav.json`; a page whose name still does not fit gets a shorter `"label"`, max ~146 px of text) |
 | Hover | Button fill `#F5F6F4` |
 | Current page | Fill `#EAF5E1`, name bold and icon in `#2F7D0A`, plus a 3 px brand-green `#49A500` bar on the left edge |
 
 Icons are 24 × 24 line drawings (2 px stroke, round ends) in one style; add new ones to `assets/nav-icons/` in the same style rather than mixing icon sets.
 
-Build it with `tools/sidebar_nav.py` from a `nav.json` next to the `.pbip` (sections, pages and icons); see `README.md`. If you build it by hand, give every sidebar visual **no background, no border and 0 padding**: the theme's default 14/16 px padding leaves a 30 px button about 2 px to draw in, and it shows as a blank box.
+Build it with `../_scripts/sidebar_nav.py` from a `nav.json` next to the `.pbip` (sections, pages and icons); see `README.md`. If you build it by hand, give every sidebar visual **no background, no border and 0 padding**: the theme's default 14/16 px padding leaves a 30 px button about 2 px to draw in, and it shows as a blank box.
 
 ## Logo
 
@@ -76,21 +76,23 @@ On track `#2F7D0A` · Watch `#F3D500` icon with dark text · Behind `#C42B17`
 
 ## Typography
 
-The brand font, **Circular Std**, cannot be used: the Power BI Service renders only built-in fonts. Use **Arial**, which the manual names as the system fallback.
+The brand font, **Circular Std**, cannot be used: the Power BI Service renders only built-in fonts. Use **Segoe UI**, Power BI's own built-in font, so the report looks the same in Desktop and the Service.
 
 | Use | Size |
 |---|---|
 | Page title | 20 bold |
-| KPI value | 28 bold |
-| Visual title | 14 bold |
-| Labels, table text | 12 |
-| Axis, legend | 11 |
+| KPI value | 28 bold (smaller on cards with many values) |
+| Visual title | 11 bold |
+| Slicer header / items (values, date boxes) | 10 / 9 |
+| Labels, table text | 8 |
+| Axis, legend | 8 |
 
 ## Writing (from "What we say")
 
 The manual asks for succinct, grounded, UK-English copy. On a dashboard that means:
 
-- Titles say what is shown, in sentence case, with the period: "Units sold by region · MTD". No "Chart 7:" prefixes.
+- Titles say what is shown, in sentence case, with the period: "Units sold by region · MTD". No "Chart 7:" prefixes on charts.
+- Tables and matrices are numbered per page, top to bottom then left to right, so people can refer to them: "Table 1: Sales by supervisor".
 - Short words: "use", not "utilise"; "Refunds", not "Refund Transactions Summary".
 - UK spelling: "colour", "programme", "analyse".
 - No exclamation marks.
@@ -101,6 +103,7 @@ The manual asks for succinct, grounded, UK-English copy. On a dashboard that mea
 - Lines 2 px; bars with a small gap; gridlines light and horizontal only.
 - Pie/donut charts only for 2–3 parts of a whole. Otherwise use a bar chart.
 - Label values directly when there are few; always keep a legend for two or more series.
+- Legends 8 pt, at the top of most charts; on pie and donut charts at the right, without a legend title (the theme sets both).
 
 ## Data on the page
 

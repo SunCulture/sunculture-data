@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Sales Dashboard - Ug(v2)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c8505654-b17e-43f7-bdd0-71807a57f95f"
+  }
+}

@@ -1,0 +1,25 @@
+table 'Last Refresh'
+	lineageTag: ff7fe559-3164-4d5b-af10-95bf2079b982
+
+	column Date
+		dataType: dateTime
+		formatString: d mmm yyyy HH:mm
+		lineageTag: e5ff07c4-071a-472b-8774-896d30b8dcf4
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Last Refresh' = m
+		mode: import
+		source =
+				let
+				    // refresh time in East Africa Time (UTC+3), whatever the server's time zone
+				    Source = #table(type table [Date = datetime], {{DateTime.From(DateTimeZone.SwitchZone(DateTimeZone.UtcNow(), 3))}})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

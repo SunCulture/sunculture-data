@@ -1,0 +1,48 @@
+table vw_refunds
+	lineageTag: bda6f61f-ca47-42df-b566-fdce6377eb1c
+
+	column accountId
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f3f207a-b0a0-4779-8e27-dd8f2e4cd08a
+		summarizeBy: none
+		sourceColumn: accountId
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 41eef6c7-d240-4851-938d-10ca013c6874
+		summarizeBy: sum
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column refundCategoryId
+		dataType: int64
+		formatString: 0
+		lineageTag: df64991c-fc52-44dc-811f-d7d44a32ef2b
+		summarizeBy: count
+		sourceColumn: refundCategoryId
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_refunds = m
+		mode: import
+		source =
+				let
+				     Source = PowerPlatform.Dataflows([]),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"7a38e444-c659-4a00-be91-c8f75ef2bdb0" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="7a38e444-c659-4a00-be91-c8f75ef2bdb0"]}[Data],
+				    refunds_ = #"7a38e444-c659-4a00-be91-c8f75ef2bdb0"{[entity="refunds",version=""]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(refunds_,{{"accountId", Int64.Type}, {"approvalDate", type datetime}, {"approved_by", type number}, {"beneficiaryName", type text}, {"beneficiaryNationalId", type text}, {"beneficiaryPhoneNumber", type text}, {"createdAt", type datetime}, {"createdBy", Int64.Type}, {"customer_id", Int64.Type}, {"failedfulfillmentReason", type text}, {"fulfillmentCode", type text}, {"fulfillmentDate", type date}, {"id", Int64.Type}, {"isActive", Int64.Type}, {"isFulfilled", Int64.Type}, {"isPosted", Int64.Type}, {"ledgerEntryID", Int64.Type}, {"mopesa_expense_id", type number}, {"netSuiteRefundId", type text}, {"note", type text}, {"paymentId", Int64.Type}, {"paymentTypeId", Int64.Type}, {"reason_for_refund", type text}, {"referenceId", type text}, {"refundAmount", Int64.Type}, {"refundCategoryId", Int64.Type}, {"refundDate", type date}, {"refund_type", type text}, {"status", type text}, {"updated_At", type datetime}, {"trackingId", type text}, {"transportAmt", Int64.Type}, {"updatedAt", type datetime}, {"updatedBy", Int64.Type}}),
+				    #"Kept used columns" = Table.SelectColumns(#"Changed Type", {"accountId", "customer_id", "refundCategoryId"})
+				in
+				    #"Kept used columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,39 @@
+table refund_categories
+	lineageTag: 26d931ff-88bb-45d7-af13-6e24a2513683
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f20341d-028c-4d9c-a40f-88158960b41f
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 3f143020-74d3-4ca5-87a8-f1be5a08ecf2
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition refund_categories = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"7a38e444-c659-4a00-be91-c8f75ef2bdb0" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="7a38e444-c659-4a00-be91-c8f75ef2bdb0"]}[Data],
+				    refund_categories_ = #"7a38e444-c659-4a00-be91-c8f75ef2bdb0"{[entity="refund_categories",version=""]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(refund_categories_,{"createdAt", "updatedAt", "createdBy", "updatedBy"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns", {"id"}),
+				    #"Kept used columns" = Table.SelectColumns(#"Removed Duplicates", {"id", "name"})
+				in
+				    #"Kept used columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

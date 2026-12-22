@@ -1,0 +1,114 @@
+table calendar2
+	lineageTag: 40e2af4f-5483-4b5c-9cd9-e80b4c479aed
+
+	column Date
+		formatString: yyyy-mm-dd
+		lineageTag: 6fcc41ae-c899-48ea-97ea-cd6d7db49cd7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column MonthYear
+		lineageTag: c0c4f8a2-8f45-41be-9249-55195ff84c73
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearWeekNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d052c37-f04e-4b72-b53b-82c566b9f406
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [YearWeekNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: af6c6b7c-d4ca-4cea-acd2-9524d900952e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNo
+		formatString: 0
+		lineageTag: 164dd4f9-5c34-4a78-86fe-f82d832e0388
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [WeekNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsLast30WorkDays = ```
+			
+			VAR Last_Date = TODAY()
+			VAR StartDate = Last_Date - 29
+			RETURN
+			IF (
+			    'calendar2'[Date] >= StartDate &&
+			    'calendar2'[Date] <= Last_Date &&
+			    WEEKDAY ( 'Calendar2'[Date], 2 ) <= 6,  -- 2 = Monday=1 … Sunday=7
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: ed3c721c-24b8-402b-a9d1-cef37d296c9a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 91001886-a936-4024-a966-a39a92ac8e43
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT([Date], "MMMM")
+		dataType: string
+		lineageTag: 87c67b82-50e8-46e9-b8c3-caac13d075f3
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = "Qtr " & QUARTER([Date])
+		dataType: string
+		lineageTag: ca9fdc10-e949-4d70-9db7-328b314d2564
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = DAY([Date])
+		dataType: int64
+		formatString: 0
+		lineageTag: 5926f907-2e48-4ab5-80df-939bde31a18e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calendar2-d907b4a8-89eb-4fe7-9cab-9b1a6825009f = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(CALENDAR(COALESCE(MIN(accounts[Full_Deposit_Date]), DATE(2020, 1, 1)),TODAY()),
+				            "MonthYear", FORMAT([Date],"MMM-YYYY"),
+				            "YearWeekNo",FORMAT([Date],"YYYY")&""&WEEKNUM([Date],2),
+				            "Year", FORMAT([Date], "yyyy"),
+				            "WeekNo", WEEKNUM([Date], 2))
+
+	annotation PBI_Id = 08ec77aa41f64952a51368f908594fbf
+

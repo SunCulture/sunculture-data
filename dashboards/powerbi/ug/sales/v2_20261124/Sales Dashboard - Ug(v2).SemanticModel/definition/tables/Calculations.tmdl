@@ -1,0 +1,419 @@
+table Calculations
+	lineageTag: fbd0c8e0-d6b7-441e-8667-d837f89546a1
+
+	measure 'Unit sales' = ```
+			//COUNT(accounts[account_id])
+			CALCULATE(
+			    SUM(accounts[product_units]),
+			     NOT(ISBLANK(accounts[sale_date]))/*,
+			     FILTER(accounts,
+			    IF(
+			        accounts[sc_account_type] = "PAYG" && accounts[creditCheck]="Positive",
+			        TRUE(),
+			        accounts[sc_account_type]  = "CASH"
+			    )&&NOT(accounts[product] IN {"UG Extra Items","TSR Uganda"}) 
+			)*/)
+			```
+		formatString: #,0
+		lineageTag: f5f0905e-5168-4468-b99f-78d26c25bdef
+
+	measure Revenue =
+			CALCULATE(
+			    SUM(accounts[Total Paid]),
+			    NOT(ISBLANK(accounts[sale_date])),
+			    FILTER(accounts, IF(
+			        accounts[sc_account_type] = "PAYG" && accounts[creditCheck]="Positive",
+			        TRUE(),
+			        accounts[sc_account_type]  = "Cash"
+			    )&&NOT(accounts[product] IN {"UG Extra Items","TSR Uganda"})))
+		formatString: #,0
+		lineageTag: 481a7204-fb4e-4d67-931d-39195bd17d1a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure LeadsInSelectedMonth = ```
+			
+			VAR _rangeStart = FIRSTDATE('Calendar L&S'[Date])
+			VAR _rangeEnd = LASTDATE('Calendar L&S'[Date])
+			
+			RETURN 
+			CALCULATE(
+			    [CustomerLeads],
+			    REMOVEFILTERS('leads_validation'[createdAt]),
+			    FILTER(
+			        'leads_validation',
+			        'leads_validation'[createdAt] >= _rangeStart &&
+			        'leads_validation'[createdAt] <= _rangeEnd
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: 99eb45ec-eb48-4763-bee3-6bd0489552c0
+
+	measure SalesInSelectedMonth = ```
+			
+			VAR _rangeStart = FIRSTDATE('Calendar L&S'[Date])
+			VAR _rangeEnd = LASTDATE('Calendar L&S'[Date])
+			
+			RETURN 
+			CALCULATE(
+			    [Unit sales],
+			    FILTER(
+			        'accounts',
+			        'accounts'[sale_date] >= _rangeStart &&
+			        'accounts'[sale_date] <= _rangeEnd
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: 2d2fab0a-b24a-4c87-8a74-c1f2364f22ab
+
+	measure 'Employee Created Date' = ```
+			
+			VAR _rangeStart = FIRSTDATE('Calendar L&S'[Date])
+			VAR _rangeEnd = LASTDATE('Calendar L&S'[Date])
+			RETURN 
+			IF(
+			    ISFILTERED('SupervisorsNew'[created_at]) || HASONEVALUE('SupervisorsNew'[created_at]),
+			    IF(
+			        ( SELECTEDVALUE('Calendar L&S'[Date]) <= _rangeEnd )
+			        &&
+			        (
+			        
+			        SELECTEDVALUE('SupervisorsNew'[created_at]) >= _rangeStart
+			        ),
+			        1, 0
+			    ),
+			    1
+			)
+			```
+		formatString: 0
+		lineageTag: 708ef7b7-def5-4bf0-bb9b-53fd4bc86ff4
+
+	measure 'PayG Sales' = CALCULATE([SalesInSelectedMonth],FILTER(accounts,accounts[sc_account_type]="PAYG"))
+		formatString: 0
+		lineageTag: 145a9686-7421-4c56-934a-ecf9160a7f03
+
+	measure 'Cash Sales' = CALCULATE([SalesInSelectedMonth],FILTER(accounts,accounts[sc_account_type]="CASH"))
+		formatString: 0
+		lineageTag: e288d8d4-7e2c-4abe-85a2-c3ad14272bf0
+
+	measure Productivity = ```
+			IFERROR( DIVIDE( [SalesInSelectedMonth], [Total FSA's] ), 0 )
+			
+			```
+		lineageTag: 34c03581-f6ff-472e-bd97-b206eba7570d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Agent Recruitment' = ```
+			
+			VAR _rangeStart = FIRSTDATE('Calendar L&S'[Date])
+			VAR _rangeEnd = LASTDATE('Calendar L&S'[Date])
+			
+			RETURN 
+			CALCULATE(
+			    DISTINCTCOUNT(SupervisorsNew[employee_id]),
+			    FILTER(
+			        'SupervisorsNew',
+			        'SupervisorsNew'[created_at] >= _rangeStart &&
+			        'SupervisorsNew'[created_at] <= _rangeEnd
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: 65a34d13-067a-46d8-86de-f39f7dfc9c66
+
+	measure 'Selling/Working Agents' = [Selling Agents]/[Working Agents]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b56d5e23-14dd-4c60-a695-a7508c95c62d
+
+	measure Conversion = [SalesInSelectedMonth]/[LeadsInSelectedMonth]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8f8a8b25-dce2-48f7-896a-41b6c7dcc649
+
+	measure 'Previous Year' =
+			
+			CALCULATE([Unit sales], SAMEPERIODLASTYEAR('calendar2'[Date]))
+		formatString: 0
+		lineageTag: 940262bd-89f4-4dc0-b9da-3a9ac02233b2
+
+	measure LeadsInSelectedMonth1 = ```
+			
+			VAR _rangeStart = FIRSTDATE('Calendar L&S'[Date])
+			VAR _rangeEnd = LASTDATE('Calendar L&S'[Date])
+			
+			VAR _leads =
+			    CALCULATE(
+			        [Leads],
+			        REMOVEFILTERS('leads_validation'[createdAt]),
+			        FILTER(
+			            'leads_validation',
+			            'leads_validation'[createdAt] >= _rangeStart &&
+			            'leads_validation'[createdAt] <= _rangeEnd
+			        )
+			    )
+			
+			RETURN 
+			IF(ISBLANK(_leads), 0, _leads)
+			```
+		formatString: 0
+		lineageTag: 2e704970-af6d-4656-abc9-3c6699f8b892
+
+	measure SalesInSelectedMonth1 = ```
+			
+			VAR _rangeStart = FIRSTDATE('Calendar L&S'[Date])
+			VAR _rangeEnd = LASTDATE('Calendar L&S'[Date])
+			
+			VAR _sales = 
+			    CALCULATE(
+			        [Unit sales],
+			        FILTER(
+			            'accounts',
+			            'accounts'[sale_date] >= _rangeStart &&
+			            'accounts'[sale_date] <= _rangeEnd
+			        )
+			    )
+			
+			RETURN 
+			IF(ISBLANK(_sales), 0, _sales)
+			```
+		formatString: 0
+		lineageTag: e91ddc86-10a6-4d83-89df-ac4a54c47317
+
+	measure Inactive_Agents =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(SupervisorsNew[employee_id]),
+			    FILTER(
+			        SupervisorsNew,
+			        [SalesInSelectedMonth] = 0 && [LeadsInSelectedMonth_New] = 0 &&SupervisorsNew[Agent_status]="Active"
+			    )
+			)
+		formatString: 0
+		lineageTag: ef899fa8-1769-43bc-9e49-424f99c1ecc5
+
+	measure Monthly_sales_vs_Target = ```
+			
+			VAR p = [Sales_This_Month]
+			VAR r = [Monthly_Target]
+			VAR t = DIVIDE(p - r, r, 0)  -- variance %
+			VAR _format =
+			    SWITCH (
+			        TRUE (),
+			        t > 0, r & " " & UNICHAR(11165) & " " & FORMAT(t, "0.0%"),
+			        t < 0, r & " " & UNICHAR(11167) & " " & FORMAT(ABS(t), "0.0%"),
+			        FORMAT(t, "0.0%")
+			    )
+			RETURN
+			    _format
+			
+			```
+		lineageTag: fe168885-2ebc-4548-907f-6fe03004b140
+
+	measure Last_Week_Sales = ```
+			
+			CALCULATE (
+			    [Unit sales],
+			    FILTER (
+			        ALL ( 'calendar2' ),
+			        'calendar2'[YearWeekNo] = MAX ('calendar2'[YearWeekNo]) - 1
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: fdd135c1-c2d3-4e34-85dc-2c8e2cabc964
+
+	measure This_Week_Sales = ```
+			
+			CALCULATE (
+			    [Unit sales],
+			    FILTER (
+			        ALL ( 'calendar2' ),
+			        'calendar2'[YearWeekNo] = MAX ('calendar2'[YearWeekNo])
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 6bea33b1-3527-43e2-9389-7dec70b27c9a
+
+	measure Today_Sales = ```
+			
+			CALCULATE (
+			    [Unit sales],
+			    FILTER (
+			        ALL ( 'calendar2' ),
+			        'calendar2'[Date] = TODAY()
+			    )
+			)
+			
+			```
+		formatString: #,0
+		lineageTag: 158a88e9-9a63-4ad1-91b1-b880451b02f8
+
+	measure Yesterday_Sales = ```
+			
+			CALCULATE (
+			    [Unit sales],
+			    FILTER (
+			        ALL ( 'calendar2' ),
+			        'calendar2'[Date] = TODAY()-1
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 7ad48c57-d5d6-41e6-8763-62d7a00cbfcc
+
+	measure Sales_This_Month = ```
+			
+			CALCULATE (
+			    [Unit sales],
+			    DATESMTD('calendar2'[Date])
+			    )
+			
+			```
+		formatString: #,0
+		lineageTag: 9570a7c1-ef26-45bd-8a42-f7fc04627406
+
+	measure Sales_Last_Month = ```
+			
+			CALCULATE (
+			    [Unit sales],
+			    DATESMTD ( PARALLELPERIOD ( 'calendar2'[Date], -1, MONTH ) )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 4de203f3-8f13-40b0-abb9-09a91232cda2
+
+	measure Sales_Last_Year = ```
+			
+			CALCULATE (
+			    [Unit sales],
+			    FILTER (
+			        ALL ( 'calendar2' ),
+			        'calendar2'[Year] = YEAR ( TODAY() ) - 1
+			    )
+			)
+			
+			```
+		formatString: #,0
+		lineageTag: d291031e-7ed1-4b9c-bc26-33c6fec98df5
+
+	measure Sales_This_Year =
+			
+			CALCULATE (
+			    [Unit sales],
+			    DATESYTD ( 'calendar2'[Date]))
+		formatString: #,0
+		lineageTag: 10329ee7-7335-458c-b000-9b4ccc7d7389
+
+	measure Monthly_Target = ```
+			
+			VAR CurrentMonth = FORMAT(TODAY(), "MMM-YYYY")
+			RETURN
+			CALCULATE(
+			    SUM(Targets[target]),
+			    Targets[period] = CurrentMonth
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 681e1216-e4ca-4bd7-b8df-c4367824eddd
+
+	measure Monthly_sales_vs_target_color = ```
+			
+			VAR p = [Sales_This_Month]
+			VAR r = [Monthly_Target]
+			VAR t = DIVIDE(p - r, r, 0)  -- variance %
+			VAR _format =
+			    SWITCH (
+			        TRUE (),
+			        t > 0,"Green",
+			        t < 0,"Red",
+			        "Grey"
+			    )
+			RETURN
+			    _format
+			
+			```
+		lineageTag: 42115ada-0705-43b5-b7f9-f09192d2b46b
+
+	measure Sales_This_Month1 = ```
+			
+			CALCULATE (
+			    [Unit sales],
+			    DATESMTD('calendar2'[Date])
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: bf6c334c-7d0c-4933-827f-a87b2de365fb
+
+	measure Sales_Per_Day_Last_30 = ```
+			
+			VAR Last_Date = TODAY()
+			VAR StartDate = Last_Date - 29
+			VAR CurrentDate = MAX ( 'Calendar2'[Date] )
+			RETURN
+			IF (
+			    CurrentDate >= StartDate &&
+			    CurrentDate <= Last_Date &&
+			    WEEKDAY ( CurrentDate, 2 ) <= 6,   -- Monday=1 … Sunday=7
+			    [Unit sales],
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 38eb9a59-bdbc-4f2c-a06c-27c0395e06d8
+
+	measure Last_30_days_color =
+			
+			var t=[Unit sales]
+			var r=SWITCH(TRUE(),
+			t>=8,"Green",
+			"orange")
+			RETURN
+			r
+		lineageTag: 27708a0c-b94c-4d0d-b98d-48fcd89b6c44
+
+	measure LeadsInSelectedMonth_New = ```
+			
+			VAR _rangeStart = FIRSTDATE('Calendar L&S'[Date])
+			VAR _rangeEnd = LASTDATE('Calendar L&S'[Date])
+			
+			RETURN 
+			CALCULATE(
+			    [Leads],
+			    REMOVEFILTERS('leads_validation'[createdAt]),
+			    FILTER(
+			        'leads_validation',
+			        'leads_validation'[createdAt] >= _rangeStart &&
+			        'leads_validation'[createdAt] <= _rangeEnd
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: d97bf490-ae29-4389-9871-a581eb5d1039
+
+	column Column
+		formatString: 0
+		lineageTag: 4167b7d4-5d19-4f9e-bc63-780575f38e4d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calculations = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 22110342b68c4c3e96f49248bab51e6a
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

@@ -5,7 +5,7 @@
 - `dashboards/powerbi/ke/payg/payg_v1/PAYG Overview.pbix` (415 MB, 9 pages)
 
 **Date:** 2026-10-21
-**Method:** same as the [Sales Dashboard review](../../../sales/review/2026-10-20_sales-dashboard-ke_review.md). I extracted the report definitions from each .pbix, opened each file in Power BI Desktop (2.159), and read the live model through the local Analysis Services engine (TOM + storage DMVs). Then I cross-referenced every visual field against the model. No changes were made to either file. Checklist references (e.g. *Model › Auto date/time*) point to [`_templates/STANDARDS.md`](../../../../_templates/STANDARDS.md).
+**Method:** same as the [Sales Dashboard review](../../../sales/v1_20261019/review/2026-10-20_sales-dashboard-ke_review.md). I extracted the report definitions from each .pbix, opened each file in Power BI Desktop (2.159), and read the live model through the local Analysis Services engine (TOM + storage DMVs). Then I cross-referenced every visual field against the model. No changes were made to either file. Checklist references (e.g. *Model › Auto date/time*) point to [`_templates/STANDARDS.md`](../../../../_templates/STANDARDS.md).
 
 ---
 
