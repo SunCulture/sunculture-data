@@ -1,0 +1,57 @@
+{
+  "sections": [
+    {
+      "label": null,
+      "pages": [
+        {
+          "page": "Sales Overview",
+          "icon": "grid"
+        }
+      ]
+    },
+    {
+      "label": "SALES",
+      "pages": [
+        {
+          "page": "Sales Details",
+          "icon": "bar-chart"
+        },
+        {
+          "page": "STL Overview",
+          "icon": "users"
+        },
+        {
+          "page": "Performance Tracker",
+          "icon": "clipboard-check"
+        }
+      ]
+    },
+    {
+      "label": "LEADS",
+      "pages": [
+        {
+          "page": "Lead Details",
+          "icon": "file-text"
+        }
+      ]
+    },
+    {
+      "label": "PIPELINE",
+      "pages": [
+        {
+          "page": "Sales Funnel",
+          "icon": "filter"
+        }
+      ]
+    },
+    {
+      "label": "REFUNDS",
+      "pages": [
+        {
+          "page": "Refunds",
+          "icon": "undo"
+        }
+      ]
+    }
+  ]
+}

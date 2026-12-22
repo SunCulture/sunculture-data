@@ -1,0 +1,169 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "1.8.97",
+        "report": "2.0.97",
+        "page": "1.3.97"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "SunCulture.json",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "filterConfig": {
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "header-sidebar.png",
+          "path": "header-sidebar.png",
+          "type": "Image"
+        },
+        {
+          "name": "nav-bar-chart-dim.svg",
+          "path": "nav-bar-chart-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-bar-chart-on.svg",
+          "path": "nav-bar-chart-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-clipboard-check-dim.svg",
+          "path": "nav-clipboard-check-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-clipboard-check-on.svg",
+          "path": "nav-clipboard-check-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-file-text-dim.svg",
+          "path": "nav-file-text-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-file-text-on.svg",
+          "path": "nav-file-text-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-filter-dim.svg",
+          "path": "nav-filter-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-filter-on.svg",
+          "path": "nav-filter-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-grid-dim.svg",
+          "path": "nav-grid-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-grid-on.svg",
+          "path": "nav-grid-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-undo-dim.svg",
+          "path": "nav-undo-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-undo-on.svg",
+          "path": "nav-undo-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-users-dim.svg",
+          "path": "nav-users-dim.svg",
+          "type": "Image"
+        },
+        {
+          "name": "nav-users-on.svg",
+          "path": "nav-users-on.svg",
+          "type": "Image"
+        },
+        {
+          "name": "sunculture-logo-stacked.png",
+          "path": "sunculture-logo-stacked.png",
+          "type": "Image"
+        },
+        {
+          "name": "SunCulture.json",
+          "path": "SunCulture.json",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "isPersistentUserStateDisabled": true,
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "useCrossReportDrillthrough": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  },
+  "linguisticSchemaSyncVersion": 2
+}

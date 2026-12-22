@@ -1,0 +1,73 @@
+table target
+	lineageTag: 5eea4816-f2eb-42e3-bc52-970606640537
+
+	column Date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 01a2ec59-ba6b-4ba4-b54f-bc6427a661d1
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column department
+		dataType: string
+		lineageTag: 1b96e8a6-5421-40c9-b790-a448157126c2
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_category
+		dataType: string
+		lineageTag: 16192437-6a04-4993-a74c-b2f6907cba3b
+		summarizeBy: none
+		sourceColumn: sub_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Target
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e25fbb6-02ce-4ae3-ae47-794531f9e80c
+		summarizeBy: sum
+		sourceColumn: Target
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_year =
+			IF(FORMAT(target[Date],"yyyymm")<=FORMAT(TODAY(),"yyyymm")&&FORMAT(target[Date],"yyyy")=FORMAT(TODAY(),"yyyy"),
+			1,0)
+		formatString: 0
+		lineageTag: 049514fe-43be-4b3e-94c9-39e0bd9995f6
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthTargetSales = IF((MONTH(target[Date])&FORMAT(target[Date],"yyyy"))=(MONTH(TODAY())&FORMAT(TODAY(),"yyyy")),target[Target],0)
+		formatString: 0
+		lineageTag: 44a69f04-00ce-4f66-859b-54c3b2ef5c5c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition target = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"dce7f8a0-a260-4748-86aa-72d5ff056a48" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="dce7f8a0-a260-4748-86aa-72d5ff056a48"]}[Data],
+				    sales_targets_ke_ = #"dce7f8a0-a260-4748-86aa-72d5ff056a48"{[entity="sales_targets_ke",version=""]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(sales_targets_ke_,{{"date", type datetime}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"date", "Date"}, {"units_target", "Target"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

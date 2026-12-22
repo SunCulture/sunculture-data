@@ -1,0 +1,328 @@
+table vw_employees
+	lineageTag: 98b6de71-9d05-4ffa-8593-2103a48c04f7
+
+	column employee_active_status
+		dataType: string
+		lineageTag: 05ab7c76-04c3-4cbe-b414-9f79f71caf4f
+		summarizeBy: none
+		sourceColumn: employee_active_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_amt_id
+		dataType: string
+		lineageTag: 38fbcd41-cdbf-40b1-a71a-eaa70181f5fa
+		summarizeBy: none
+		sourceColumn: employee_amt_id
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_created_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4636d8df-676b-4711-b8ff-d64ce9073ad1
+		summarizeBy: none
+		sourceColumn: employee_created_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_department
+		dataType: string
+		lineageTag: 534555e4-aad5-40d4-8bce-4ca530cbc5d9
+		summarizeBy: none
+		sourceColumn: employee_department
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_gender
+		dataType: string
+		lineageTag: 3881d451-2b58-48d6-bf14-5aef7ac59c3d
+		summarizeBy: none
+		sourceColumn: employee_gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_identification_number
+		dataType: string
+		lineageTag: d2b85e0d-b581-4aac-a05e-e31d80016d1f
+		summarizeBy: none
+		sourceColumn: employee_identification_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_name
+		dataType: string
+		lineageTag: 6e3825ec-960f-4acf-9233-25cc4f1a5514
+		summarizeBy: none
+		sourceColumn: employee_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_phone_number
+		dataType: string
+		lineageTag: 30894305-69b1-47b7-a080-6587a5e2001c
+		summarizeBy: none
+		sourceColumn: employee_phone_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_primary_role_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 609a345b-8e7d-45e1-90df-a0bfc2b413fe
+		summarizeBy: sum
+		sourceColumn: employee_primary_role_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_primary_role_name
+		dataType: string
+		lineageTag: 753bb91e-955a-4249-a61e-db709452242a
+		summarizeBy: none
+		sourceColumn: employee_primary_role_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_supervisor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3164e51a-620b-49fc-8f65-6aa14ba4039c
+		summarizeBy: sum
+		sourceColumn: employee_supervisor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_updated_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 12707c5f-7ef0-4c5d-abfe-a049a0b9173c
+		summarizeBy: none
+		sourceColumn: employee_updated_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column supervisor_name
+		dataType: string
+		lineageTag: b6d47a47-7c0e-4779-baba-59c8286d740c
+		summarizeBy: none
+		sourceColumn: supervisor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdBy
+		dataType: int64
+		formatString: 0
+		lineageTag: 69c6be1e-25cb-4e24-aaf5-f814fad1647c
+		summarizeBy: none
+		sourceColumn: createdBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_by_name
+		dataType: string
+		lineageTag: b27e39fd-7d15-4617-8696-aad278ef68f9
+		summarizeBy: none
+		sourceColumn: created_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column updatedBy
+		dataType: int64
+		formatString: 0
+		lineageTag: fc66020b-9130-4ae8-a475-a0eb4843cdd6
+		summarizeBy: none
+		sourceColumn: updatedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_by_name
+		dataType: string
+		lineageTag: de7aa86d-e982-4953-9ad7-4eef41ccb220
+		summarizeBy: none
+		sourceColumn: updated_by_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column departmentId
+		dataType: int64
+		formatString: 0
+		lineageTag: c3d83505-c7ac-4dcd-b03d-427a799f3670
+		summarizeBy: none
+		sourceColumn: departmentId
+
+		annotation SummarizationSetBy = Automatic
+
+	column rsmId
+		dataType: int64
+		formatString: 0
+		lineageTag: 55eb1051-e682-44e1-8de1-0705f78722cb
+		summarizeBy: none
+		sourceColumn: rsmId
+
+		annotation SummarizationSetBy = Automatic
+
+	column rsmName
+		dataType: string
+		lineageTag: dc215177-7fee-433e-818e-85865f1ad4f2
+		summarizeBy: none
+		sourceColumn: rsmName
+
+		annotation SummarizationSetBy = Automatic
+
+	column _generated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a65c2764-eb22-4d32-9dcf-efe1bd4aa9f2
+		summarizeBy: none
+		sourceColumn: _generated_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_dob
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9a46cd11-dfb2-40b2-bfdd-c8736c8bfd08
+		summarizeBy: none
+		sourceColumn: employee_dob
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column employee_email_address
+		dataType: string
+		lineageTag: a28500e6-ae69-4ccc-bc09-2049f04451bf
+		summarizeBy: none
+		sourceColumn: employee_email_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 85c0cdb6-63e5-4187-a63e-c57336e3ae36
+		summarizeBy: none
+		sourceColumn: employee_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column employee_sales_training_completion_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6bdfcb2b-46b6-4133-bf33-fa8b0e886e49
+		summarizeBy: none
+		sourceColumn: employee_sales_training_completion_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column referralId
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bb77d4a-ab92-4716-930d-4244dd6707aa
+		summarizeBy: none
+		sourceColumn: referralId
+
+		annotation SummarizationSetBy = Automatic
+
+	column referralName
+		dataType: string
+		lineageTag: db82ae6f-a5f1-43e6-9416-c05ed573268f
+		summarizeBy: none
+		sourceColumn: referralName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Employee created date without the time (Recruitment).
+	column 'Created Date' = IF ( ISBLANK ( vw_employees[employee_created_date] ), BLANK (), DATE ( YEAR ( vw_employees[employee_created_date] ), MONTH ( vw_employees[employee_created_date] ), DAY ( vw_employees[employee_created_date] ) ) )
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 4c7373cd-8904-46c5-91f3-4f739dd0b041
+
+	/// Department on the STL's own employee record (the agent's supervisor). Field Sales / STL = the field sales teams.
+	column 'STL Department' =
+			VAR byId = LOOKUPVALUE ( vw_employees[employee_department], vw_employees[employee_amt_id], FORMAT ( vw_employees[employee_supervisor_id], "0" ), BLANK () )
+			VAR byName = LOOKUPVALUE ( vw_employees[employee_department], vw_employees[employee_name], vw_employees[supervisor_name], BLANK () )
+			RETURN COALESCE ( byId, byName, "(unknown)" )
+		dataType: string
+		lineageTag: 12218c8a-dffb-4801-9323-f0deaa8f491b
+
+	/// Field Sales: the agent's RSM (rsmName). SSC and Telesales: the employee's supervisor (their RSM / telesales team lead), as on the sheet.
+	column 'Tracker RSM' =
+			VAR rsm = IF ( vw_employees[Tracker Team] IN { "SSC", "Telesales" }, vw_employees[supervisor_name], vw_employees[rsmName] )
+			RETURN IF ( ISBLANK ( rsm ) || rsm = "", "(No RSM)", rsm )
+		dataType: string
+		lineageTag: 1253dc83-d2a5-4985-ad6f-faf195ac5a62
+
+	/// Agent's STL (vw_employees[supervisor_name]).
+	column 'Tracker STL' = IF ( ISBLANK ( vw_employees[supervisor_name] ) || vw_employees[supervisor_name] = "", "(No STL)", vw_employees[supervisor_name] )
+		dataType: string
+		lineageTag: 84ecff02-a3e5-4c4b-89d5-01b7904e278d
+
+	column employeeSalesTrainingCompletionDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b3e5536e-c366-48c1-801b-72d0eb8e1c59
+		summarizeBy: none
+		sourceColumn: employeeSalesTrainingCompletionDate
+
+		annotation SummarizationSetBy = Automatic
+
+	/// RSM region for the Performance Tracker, from the RSM -> Region list on the Daily Sales Tracker sheet (Employee Mapping, Dec 2026). Hand-maintained here until a region source exists; update when RSMs change.
+	column 'Tracker Region' =
+			VAR rsm = TRIM ( vw_employees[Tracker RSM] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        rsm = "Henry Kiplagat", "North Rift",
+			        rsm IN { "Margaret Busienei", "Eliud Mulamba" }, "Western",
+			        rsm IN { "Caroline Nthambi", "Caroline Nthambi Wambua" }, "South Eastern",
+			        rsm = "Stevebiko Otieno Okumu", "North Eastern",
+			        rsm IN { "Kelvin Kibe Mwaura", "Solomon Solonka Saruni" }, "Central Rift",
+			        rsm IN { "Sheena Norega Amugune", "Bernard Angatia Musambayi", "Clement kandji", "RSM TBH Nyanza" }, "Nyanza",
+			        rsm IN { "Joseph Kioko Munyasya", "Charles Musinga Ndunga", "Joseph Kimani", "C TBH - Upper Mountain" }, "Upper Mountain",
+			        rsm = "Isaac Kimani Irungu", "Coast",
+			        rsm IN { "Edgar Obonyo", "Brenda Mugambi" }, "HQ",
+			        "(No region)"
+			    )
+		dataType: string
+		lineageTag: 47412683-574a-4d56-8a70-c89217435768
+		summarizeBy: none
+
+	/// Performance Tracker team: SSC and Telesales (HQ Tele Sales) by the employee's own department; Field Sales = everyone else under an STL whose department is Field Sales or STL; otherwise Other.
+	column 'Tracker Team' =
+			VAR d = vw_employees[employee_department]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        d = "SSC", "SSC",
+			        d = "HQ Tele Sales", "Telesales",
+			        vw_employees[STL Department] IN { "Field Sales", "STL" }, "Field Sales",
+			        "Other"
+			    )
+		dataType: string
+		lineageTag: 8d15e0d6-ed9b-4a62-94ca-2be85d868544
+		summarizeBy: none
+
+	partition vw_employees = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"bb5dc705-9080-4b0e-9632-2578517a380d" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="bb5dc705-9080-4b0e-9632-2578517a380d"]}[Data],
+				    vw_employees_ = #"bb5dc705-9080-4b0e-9632-2578517a380d"{[entity="vw_employees",version=""]}[Data]
+				in
+				    vw_employees_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,4 +1,5 @@
-"""Inventory of a PBIR report, as markdown: pages, visuals (type, title, position, fields), slicers with saved
+"""Inventory of a PBIR report, as markdown: pages, visuals (type, title, position, fields, visual-level filters that
+have a condition), slicers with saved
 selections, page filters, bookmarks and what triggers them, resources and theme. The starting point of a review or
 a layout pass.
 
@@ -125,7 +126,11 @@ for p in order:
         typ = v.get("visual", {}).get("visualType") or "group: " + v.get("visualGroup", {}).get("displayName", "")
         x, y, w, h = abspos(n)
         qs = v.get("visual", {}).get("query", {}).get("queryState", {})
-        flds = "; ".join(f"{r}: " + ", ".join(field_name(pr.get("field")) for pr in st.get("projections", [])) for r, st in qs.items())
+        flds = "; ".join(f"{r}: " + ", ".join(field_name(pr.get("field")) + (f" as \"{pr['displayName']}\"" if pr.get("displayName") else "")
+                                              for pr in st.get("projections", [])) for r, st in qs.items())
+        vf = [f"{field_name(f.get('field'))} = {where_text(f)}" for f in v.get("filterConfig", {}).get("filters", []) if "filter" in f]
+        if vf:
+            flds += "; filters: " + "; ".join(vf)
         extra = title_of(v) or text_of(v)
         if typ == "slicer":
             o = v["visual"].get("objects", {})
@@ -137,7 +142,7 @@ for p in order:
             tgt = lit(link.get("navigationSection")) or lit(link.get("bookmark"))
             extra = f"{lit(link.get('type'))} → {pname.get(tgt, tgt)}"
         hid = " (hidden)" if v.get("isHidden") else ""
-        P(f"| `{n[:12]}` | {typ}{hid} | {x:.0f}, {y:.0f}, {w:.0f}, {h:.0f} | {(v.get('parentGroupName') or '')[:8]} | {(extra or '').replace('|', '/')[:90]} | {flds[:160]} |")
+        P(f"| `{n[:12]}` | {typ}{hid} | {x:.0f}, {y:.0f}, {w:.0f}, {h:.0f} | {(v.get('parentGroupName') or '')[:8]} | {(extra or '').replace('|', '/')[:90]} | {flds[:160] + (flds[flds.find('; filters: '):] if '; filters: ' in flds[160:] else '')} |")
 
 bdir = os.path.join(root, "bookmarks")
 if os.path.isdir(bdir):

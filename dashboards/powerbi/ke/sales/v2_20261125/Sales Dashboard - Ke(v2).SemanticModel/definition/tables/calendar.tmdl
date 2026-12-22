@@ -1,0 +1,264 @@
+table calendar
+	lineageTag: a4f515d0-780e-4a4e-9ce5-f36f9b9c1704
+
+	column Date
+		formatString: dd/mm/yyyy
+		lineageTag: fe308ef1-cbac-47a9-a11e-66f6674db932
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: b392b422-4741-4fec-87df-6007fc000d40
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+	column MonthNo
+		formatString: 0
+		lineageTag: fc296d09-6760-49a3-8bc4-945c220e4c3a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MonthNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: e1f2e3f4-c75b-4a34-9ca8-1936d66e73ee
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 637befb9-bebe-49ad-8449-dc600eb0551e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear
+		lineageTag: b50517c3-a632-4fdb-b656-970b3555569a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthYear]
+		sortByColumn: YearMonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayNo
+		formatString: 0
+		lineageTag: 9438cd6e-ffe9-4b4d-b20a-790bc46775e0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [WeekdayNo]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"calendar","TableItemName":"Weekday(Groups)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column Weekday
+		lineageTag: adb62bd7-c6a5-4124-aef1-f05c3e857c4d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNo
+		formatString: 0
+		lineageTag: 4f4accc5-8137-49b7-aeb5-cb462e646602
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [WeekNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		lineageTag: 594f3d5b-efe2-4144-aa2a-0a9290445b62
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekInMonth
+		lineageTag: 00ef5fff-20ed-4c37-98f2-552f5bdecd67
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [WeekInMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartofMonth
+		formatString: mm/dd/yyyy
+		lineageTag: 2d40a66a-3a36-47de-8cb7-07cfb9a1a78d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StartofMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column EndofMonth
+		formatString: mm/dd/yyyy
+		lineageTag: b26554ea-2e7a-4d37-9350-37cecd8f828e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [EndofMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column current_year1 =
+			IF(FORMAT('calendar'[Date],"yyyymm")<=FORMAT(TODAY(),"yyyymm")&&FORMAT('calendar'[Date],"yyyy")=FORMAT(TODAY(),"yyyy"),
+			1,0)
+		formatString: 0
+		lineageTag: e74a509b-4797-497a-a034-3bb82856b435
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearWeekNo
+		dataType: int64
+		formatString: 0
+		lineageTag: f041824c-4c18-4290-bb61-e4b3df2220ba
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [YearWeekNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 03273e6e-aa96-4abd-b9ed-c29cf2b21b5b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [YearMonthNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWorkingDay
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 11514093-8a4e-44da-95e2-dea6a9ec9435
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [IsWorkingDay]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday(Groups) =
+			SWITCH(
+				TRUE,
+				ISBLANK('calendar'[WeekdayNo]),
+				"(Blank)",
+				'calendar'[WeekdayNo] IN {1,
+					2,
+					3,
+					4,
+					5},
+				"Weekday",
+				'calendar'[WeekdayNo] IN {6,
+					7},
+				"Weekend",
+				"Other"
+			)
+		formatString: 0
+		lineageTag: 357f6074-819d-4e09-9c67-8e584e677e0d
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "calendar"
+				          }
+				        },
+				        "Property": "WeekdayNo"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"c","Entity":"calendar"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"c"}},"Property":"WeekdayNo"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"Weekday","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"c"}},"Property":"WeekdayNo"}}],"Values":[[{"Literal":{"Value":"1L"}}],[{"Literal":{"Value":"2L"}}],[{"Literal":{"Value":"3L"}}],[{"Literal":{"Value":"4L"}}],[{"Literal":{"Value":"5L"}}]]}}},{"DisplayName":"Weekend","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"c"}},"Property":"WeekdayNo"}}],"Values":[[{"Literal":{"Value":"6L"}}],[{"Literal":{"Value":"7L"}}]]}}},{"DisplayName":"Other"}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Month picker for the Performance Tracker: "This month" for the current month (moves on at each refresh), otherwise "Nov 2026" etc. Sorted by StartofMonth.
+	column 'Tracker Month' = IF ( 'calendar'[StartofMonth] = DATE ( YEAR ( TODAY () ), MONTH ( TODAY () ), 1 ), "This month", FORMAT ( 'calendar'[StartofMonth], "mmm yyyy" ) )
+		dataType: string
+		lineageTag: 233ce5b6-a52c-4b29-89f0-0be5135248e6
+		summarizeBy: none
+		sortByColumn: StartofMonth
+
+	partition calendar-031e2a3f-7c10-42a4-991e-cde364f40960 = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS (
+				    CALENDAR (COALESCE(MIN('accounts_mv'[sale_date]), DATE(2020, 1, 1)), EOMONTH(TODAY(), 0)),
+				    "Year", FORMAT([Date], "yyyy"), 
+				    "MonthNo", MONTH([Date]), 
+				    "Month", FORMAT([Date], "MMM"),
+				    "Quarter", FORMAT([Date], "\QQ"),
+				    "MonthYear", FORMAT([Date], "YYYY-MMM"), 
+				    "WeekdayNo", WEEKDAY([Date], 2), // 1=Mon...7=Sun
+				    "Weekday", FORMAT([Date], "ddd"), 
+				    "WeekNo", WEEKNUM([Date], 2),
+				    "Week", "Week " & WEEKNUM([Date], 2),
+				    "WeekInMonth", "Week " & 1 + WEEKNUM([Date], 2) - WEEKNUM(EOMONTH([Date], -1) + 1),
+				    "YearMonthNo", FORMAT([Date], "YYYYMM"),
+				    "YearWeekNo", FORMAT([Date], "YYYY") & "" & WEEKNUM([Date], 2),
+				    "StartofMonth", EOMONTH([Date], -1) + 1,
+				    "EndofMonth", EOMONTH([Date], 0),
+				    "IsWorkingDay", 
+				        IF(
+				            WEEKDAY([Date], 2) <= 5 && 
+				            NOT(
+				                [Date] IN {
+				                    DATE(YEAR(TODAY()), 1, 1),    // New Year
+				        DATE(YEAR(TODAY()), 4, 18),   // Good Friday (2025)
+				        DATE(YEAR(TODAY()), 4, 21),   // Easter Monday (2025)
+				        DATE(YEAR(TODAY()), 5, 1),    // Labour Day
+				        DATE(YEAR(TODAY()), 6, 1),    // Madaraka Day
+				        DATE(YEAR(TODAY()), 6, 2),    // Observed if Sunday
+				         DATE(YEAR(TODAY()), 10, 10),  // Moi Day
+				        DATE(YEAR(TODAY()), 10, 20),  // Mashujaa Day
+				        DATE(YEAR(TODAY()), 12, 12),  // Jamhuri Day
+				        DATE(YEAR(TODAY()), 12, 25),  // Christmas
+				        DATE(YEAR(TODAY()), 12, 26),   // Boxing Day
+				        -- Add Eid dates for the current year when announced, e.g.:
+				        DATE(YEAR(TODAY()), 3, 31),     -- Eid al-Fitr (example)
+				        DATE(YEAR(TODAY()), 6, 6)       -- Eid al-Adha (example)
+				                }
+				            ),
+				            TRUE, 
+				            FALSE
+				        )
+				)
+				```
+
+	annotation PBI_Id = 76ab17a5f2cb483badccf5b0a4b4f5ac
+

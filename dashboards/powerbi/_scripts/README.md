@@ -33,9 +33,9 @@ Close the report in Desktop before any script that writes to it (steps 3 and 4),
 |---|---|---|---|
 | 1 | `get_libs.ps1` | Downloads AMO/TOM and ADOMD.NET into `.lib\` | `.lib\` |
 | 2 | `desktop_engines.ps1` | Lists open Desktop windows with their engine port | — |
-| 3 | `pbix_to_pbip.ps1` | Builds a `.pbip` from a `.pbix` open in Desktop: report (PBIR) from the pbix zip, model (TMDL) from the engine | new project |
+| 3 | `pbix_to_pbip.ps1` | Builds a `.pbip` from a `.pbix` open in Desktop: report (PBIR) from the pbix zip, model (TMDL) from the engine. A live-connected (thin) report gets the report only, bound `byConnection` to its published dataset | new project |
 | 4 | `convert_model.ps1` | Model as `.bim` or TMDL, from a TMDL folder, a `.bim` or a running engine | the output file |
-| 5 | `inventory.py` | Markdown inventory: pages, visuals (type, title, position, fields), slicers and saved selections, page filters, bookmarks and their buttons, theme, resources | `--out` file |
+| 5 | `inventory.py` | Markdown inventory: pages, visuals (type, title, position, fields with their display names, visual-level filters), slicers and saved selections, page filters, bookmarks and their buttons, theme, resources | `--out` file |
 | 6 | `model_size.ps1` | In-memory MB and rows per table, from the open model (read-only) | — |
 | 7 | `model_usage.py` | Which tables, columns and measures the report reaches (through DAX, relationships, sort-by); unused and broken objects | `--json` file |
 | 8 | `model_checks.py` | Standards check table (Pass/Fail with detail) and the lists behind it, ready for the README review | `--out` file |
@@ -45,6 +45,7 @@ Close the report in Desktop before any script that writes to it (steps 3 and 4),
 | 12 | `validate.ps1` | Deploys the model to its own blank Desktop, runs a Calculate refresh, lists objects in error, closes that Desktop | — |
 | 13 | `layout.py` | BRAND.md layout from `layout.json`: canvas, header, ≤ 6-slicer filter row (others to the filter pane), content on the grid, theme, old chrome and bookmarks out; `slicer_settings` makes a slicer single-select with a default value, sorts it (e.g. newest month first) and adds it to pages that lack it | report |
 | 14 | `sidebar_nav.py` | Navigation sidebar on every page from `nav.json` (hidden pages may be left out; optional `font_size`, and a short `label` per page) | report |
+| 14b | `card_pages.py` | A card-grid page plus one hidden detail page per card (filter row, units card, product and region charts, a table with that card's columns) from a config JSON; cards open their page through a transparent button (`"detail": false` for display-only cards; `"card_border": false` drops the tile borders; a card's `"short"` label is used on the overview). Worked example: `ke/sales/v2_20261125/funnel_pages.json` | report |
 | 15 | `measure_check.ps1` | Evaluates every measure of the open, refreshed model with no filters: errors, blanks, slow (> 2 s) measures; `-Query` runs extra DAX checks (read-only) | — |
 | 16 | `rename_tables.ps1` | Renames tables (`-Map old=new`) and repoints DAX, partitions, query order, Q&A bindings, the report (via `rename_refs.py`) and `-Also` files such as `layout.json`; lineage tags kept | TMDL, report |
 | — | `_common.ps1`, `repoint_measures.py`, `rename_refs.py` | Helpers used by the scripts above | |

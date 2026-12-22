@@ -1,0 +1,554 @@
+table leads_tunda
+	lineageTag: 904b8431-ce6d-4680-831e-d84d44559e24
+
+	column agentId
+		dataType: string
+		lineageTag: 061ccaaf-2a2c-41ab-ae43-4068d5d89d68
+		summarizeBy: none
+		sourceColumn: agentId
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column companyRegionId
+		dataType: int64
+		lineageTag: c98972eb-8ab1-4fbc-84cb-b19789f46752
+		summarizeBy: count
+		sourceColumn: companyRegionId
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column employeeReferralId
+		dataType: string
+		lineageTag: 24d1c132-a1e9-4f6b-9829-a4ba38f323fd
+		summarizeBy: none
+		sourceColumn: employeeReferralId
+
+		annotation SummarizationSetBy = Automatic
+
+	column idNumber
+		dataType: string
+		lineageTag: a9c75cb7-7f9d-47c9-a4f6-3b0abfa5e787
+		summarizeBy: none
+		sourceColumn: idNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_migrated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 34fe8121-4094-49f3-9662-9eeeef307dc0
+		summarizeBy: none
+		sourceColumn: is_migrated
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadCategory
+		dataType: string
+		lineageTag: f26acddf-6ef3-4938-9e5a-acc8addcb722
+		summarizeBy: none
+		sourceColumn: leadCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadStatus
+		dataType: string
+		lineageTag: 31094e0a-51f4-43b0-9d44-53eeac0c845b
+		summarizeBy: none
+		sourceColumn: leadStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column productOfInterest
+		dataType: string
+		lineageTag: f51ef24d-cbfa-46ca-87be-58634db8a357
+		summarizeBy: none
+		sourceColumn: productOfInterest
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchaseDate
+		dataType: string
+		lineageTag: fc424e01-8d4d-4eeb-9f8f-f34c5ca4196d
+		summarizeBy: none
+		sourceColumn: purchaseDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column referralId
+		dataType: string
+		lineageTag: f02390fe-c9ef-4140-897f-d8d61bf3dcd7
+		summarizeBy: none
+		sourceColumn: referralId
+
+		annotation SummarizationSetBy = Automatic
+
+	column referralType
+		dataType: string
+		lineageTag: e35dcd86-5a05-40ce-955c-ce2402f644b0
+		summarizeBy: none
+		sourceColumn: referralType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lead_Source =
+			SWITCH(TRUE(),
+			leads_tunda[Leadsource]="Refer & Earn","Refer and Earn",'leads_tunda'[Leadsource])
+		lineageTag: e80a79e2-9625-42ac-8e9f-43b42530a3ae
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConvertedDate =
+			
+			VAR s = TRIM('leads_tunda'[leads.leadId])
+			RETURN
+			IF(
+			    ISBLANK(s) || s = "",
+			    BLANK(),
+			    CALCULATE(
+			        MIN(accounts_mv[sale_date]),
+			        FILTER(
+			            RELATEDTABLE(accounts_mv),
+			            NOT(ISBLANK(accounts_mv[sale_date]))
+			        )
+			    )
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: 8652d1c8-0bbc-4738-b3d1-70aaeeec0fa6
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Agent_Name
+		dataType: string
+		lineageTag: 5c850e28-5110-4d53-b857-d9c035a10967
+		summarizeBy: none
+		sourceColumn: Agent_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department_Name
+		dataType: string
+		lineageTag: 1a34684a-b87b-4348-b4c0-9cdbb4016f05
+		summarizeBy: none
+		sourceColumn: Department_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Leadchannel
+		dataType: string
+		lineageTag: a143bf21-480c-4880-aecd-d8112937a7e2
+		summarizeBy: none
+		sourceColumn: Leadchannel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Leadsource
+		dataType: string
+		lineageTag: 51e3c1c6-7827-4d38-984f-43a9fa60fdab
+		summarizeBy: none
+		sourceColumn: Leadsource
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'leads.Id'
+		dataType: string
+		lineageTag: a0e6b89a-66ed-47a3-ad4c-e0c4c637f441
+		summarizeBy: none
+		sourceColumn: leads.Id
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column RM
+		dataType: string
+		lineageTag: 5be0eed1-c2fd-419e-83a3-406507130126
+		summarizeBy: none
+		sourceColumn: RM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'leads.createdAt'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d2509f28-1529-4017-aca7-a6fa494e134a
+		summarizeBy: none
+		sourceColumn: leads.createdAt
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'leads.updatedAt'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 59d364d4-1a2d-45e9-8f34-a1558bb24e2b
+		summarizeBy: none
+		sourceColumn: leads.updatedAt
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column supervisor
+		dataType: string
+		lineageTag: 055a9f53-dd74-4724-a95c-472ff78e278a
+		summarizeBy: none
+		sourceColumn: supervisor
+
+		annotation SummarizationSetBy = Automatic
+
+	column pop_agent_description
+		dataType: string
+		lineageTag: 6987a73d-699e-4f37-9093-d1ca06f67722
+		summarizeBy: none
+		sourceColumn: pop_agent_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agro_dealer
+		dataType: string
+		lineageTag: af305845-deaa-4e85-ae8f-3531416f8eb7
+		summarizeBy: none
+		sourceColumn: Agro_dealer
+
+		annotation SummarizationSetBy = Automatic
+
+	column agentProviderId
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d451bd0-d6b3-49ed-a74e-d846460c41a3
+		summarizeBy: count
+		sourceColumn: agentProviderId
+
+		annotation SummarizationSetBy = Automatic
+
+	column firstName
+		dataType: string
+		lineageTag: e11d7a87-cc74-4e7b-9189-2c66906c9dfb
+		summarizeBy: none
+		sourceColumn: firstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastName
+		dataType: string
+		lineageTag: 832f1f36-3e27-41b1-8116-df0aab478f91
+		summarizeBy: none
+		sourceColumn: lastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadAmtCustomerId
+		dataType: string
+		lineageTag: a64d98d2-628b-4505-9aa1-ae2447741a0d
+		summarizeBy: none
+		sourceColumn: leadAmtCustomerId
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadChannelId
+		dataType: int64
+		formatString: 0
+		lineageTag: 0301bf86-6f22-4493-8ba5-fdf9d60535f3
+		summarizeBy: count
+		sourceColumn: leadChannelId
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadConvertedDate
+		dataType: string
+		lineageTag: ed3413f2-aa2b-45c3-aa85-8dcb8df5f897
+		summarizeBy: none
+		sourceColumn: leadConvertedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column leadSourceId
+		dataType: int64
+		formatString: 0
+		lineageTag: d34df2d0-7bd5-45cc-850b-96ca42f2bd28
+		summarizeBy: count
+		sourceColumn: leadSourceId
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 54ec5845-7ab1-432a-8f97-f63dab2f9e35
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column phoneNumber
+		dataType: string
+		lineageTag: 4729a0ed-55c7-4a8e-bbd6-04547374f3fe
+		summarizeBy: none
+		sourceColumn: phoneNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column rnk
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ae95d06-af7b-4302-97a7-e627815446d0
+		summarizeBy: sum
+		sourceColumn: rnk
+
+		annotation SummarizationSetBy = Automatic
+
+	column middleName
+		dataType: string
+		lineageTag: 581e238b-75fc-4ccb-a1b5-1d34f71219d7
+		summarizeBy: none
+		sourceColumn: middleName
+
+		annotation SummarizationSetBy = Automatic
+
+	column mobilePhone
+		dataType: string
+		lineageTag: 1e598f60-2c70-4e23-b28e-d32664947f30
+		summarizeBy: none
+		sourceColumn: mobilePhone
+
+		annotation SummarizationSetBy = Automatic
+
+	column paymentMethod
+		dataType: string
+		lineageTag: 532a480f-d0ca-4bf6-bac4-472ee4c376ba
+		summarizeBy: none
+		sourceColumn: paymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column preferredLanguage
+		dataType: string
+		lineageTag: c6ddcb63-0c3c-4b70-934a-58c99878f26e
+		summarizeBy: none
+		sourceColumn: preferredLanguage
+
+		annotation SummarizationSetBy = Automatic
+
+	column sundeskUserId
+		dataType: string
+		lineageTag: 183b8dee-775d-4714-bea9-4ba2cf44061d
+		summarizeBy: none
+		sourceColumn: sundeskUserId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Created_by_Agent
+		dataType: string
+		lineageTag: 3a7ad784-8fb0-4b35-9598-8aaebd794da7
+		summarizeBy: none
+		sourceColumn: Created_by_Agent
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdById
+		dataType: int64
+		formatString: 0
+		lineageTag: bbd26b03-feae-42c0-8765-776c2f46f40b
+		summarizeBy: count
+		sourceColumn: createdById
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'leads.leadId'
+		dataType: string
+		lineageTag: 90ccb9dd-9b81-4728-9d87-8cb352d05ff2
+		summarizeBy: none
+		sourceColumn: leads.leadId
+
+		annotation SummarizationSetBy = Automatic
+
+	column referral_identificationNumber
+		dataType: string
+		lineageTag: 6e409712-a5f9-4af1-96f5-b02977c8c6a9
+		summarizeBy: none
+		sourceColumn: referral_identificationNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column referral_name
+		dataType: string
+		lineageTag: 632b20c9-6685-4b7a-95a6-96dcf13e3a19
+		summarizeBy: none
+		sourceColumn: referral_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column referral_phoneNumber
+		dataType: string
+		lineageTag: 72b348aa-58c8-49af-8259-6f59190e690e
+		summarizeBy: none
+		sourceColumn: referral_phoneNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadConversionStatus = ```
+			
+			IF(
+			    ISBLANK(leads_tunda[ConvertedDate]),
+			    "Not Converted",
+			    "Converted"
+			)
+			
+			```
+		lineageTag: 5a59ecbb-9c06-4a1d-9cec-89ad251a533a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_lead_converted = DATEVALUE('leads_tunda'[ConvertedDate])
+		formatString: General Date
+		lineageTag: f69f6950-d805-4877-a7f1-093c1cea4a7d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lead Category' =
+			
+			VAR LeadAgeMonths =
+			    DATEDIFF (
+			        leads_tunda[leads.createdAt],
+			        TODAY (),
+			        MONTH
+			    )
+			
+			RETURN
+			IF (
+			    NOT ISBLANK ( leads_tunda[ConvertedDate] ),
+			    "Converted",
+			    SWITCH (
+			        TRUE (),
+			        LeadAgeMonths < 6,  "Hot",
+			        LeadAgeMonths < 12, "Warm",
+			        LeadAgeMonths < 24, "Cooling",
+			        LeadAgeMonths < 36, "Cold",
+			        "Dormant"
+			    )
+			)
+		lineageTag: f08e4603-f72b-459f-999e-34b1bdb528c6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Isconverted
+		dataType: string
+		lineageTag: d89ff920-9a6b-40f3-8e7e-d4c2f24ab437
+		summarizeBy: none
+		sourceColumn: Isconverted
+
+		annotation SummarizationSetBy = Automatic
+
+	column lead_location
+		dataType: string
+		lineageTag: 95f9273e-daab-42af-b7dc-b6858497ad92
+		summarizeBy: none
+		sourceColumn: lead_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column isReshuffleLead
+		dataType: int64
+		formatString: 0
+		lineageTag: 56dec7c2-68de-4091-b4ae-9fb15beef7b0
+		summarizeBy: sum
+		sourceColumn: isReshuffleLead
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Primary Role' =
+			
+			LOOKUPVALUE(
+			    vw_employees[employee_primary_role_name],
+			    vw_employees[employee_amt_id],
+			    leads_tunda[agentId]
+			)
+		lineageTag: 33c308b6-32b8-4d4d-8ca0-b875373cc867
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Month No' = MONTH('leads_tunda'[leads.createdAt])
+		isHidden
+		lineageTag: 3d48305a-c652-45f2-ac95-ff1ef2639bc6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Month' = FORMAT('leads_tunda'[leads.createdAt], "MMM")
+		lineageTag: ec4795b5-ed9a-4158-9d8e-e47814cecc10
+		summarizeBy: none
+		sortByColumn: 'Created Month No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column agentprovideractivationDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b42275a5-04bc-4e6c-9df0-48ba905a1eea
+		summarizeBy: none
+		sourceColumn: agentprovideractivationDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column managed_by
+		dataType: string
+		lineageTag: 4e78a68a-2cfa-4908-9cd1-339b1485a690
+		summarizeBy: none
+		sourceColumn: managed_by
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Lead created date without the time, for date filters (Performance Tracker).
+	column 'Created Date' = IF ( ISBLANK ( leads_tunda[leads.createdAt] ), BLANK (), DATE ( YEAR ( leads_tunda[leads.createdAt] ), MONTH ( leads_tunda[leads.createdAt] ), DAY ( leads_tunda[leads.createdAt] ) ) )
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 0f570018-02e0-4516-b2e8-bd4657d9307b
+
+	partition leads_tunda = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"6b82f3d7-43f9-4345-8122-49f60c0278af" = Workspaces{[workspaceId="6b82f3d7-43f9-4345-8122-49f60c0278af"]}[Data],
+				    #"c756ace5-7d90-46be-a2a5-97f36d578aa0" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="c756ace5-7d90-46be-a2a5-97f36d578aa0"]}[Data],
+				    leads_tunda_ = #"c756ace5-7d90-46be-a2a5-97f36d578aa0"{[entity="leads_tunda",version=""]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(leads_tunda_,{{"is_migrated", type logical}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([companyRegionId] = 1)),
+				    #"Replaced Value" = Table.ReplaceValue(#"Filtered Rows","","Non Pop Agent",Replacer.ReplaceValue,{"pop_agent_description"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Replaced Value", {"mobilePhone"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Removed Duplicates","Vanessa Adiba Abuti","Vanessa Adiba",Replacer.ReplaceText,{"supervisor"})
+				in
+				    #"Replaced Value1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

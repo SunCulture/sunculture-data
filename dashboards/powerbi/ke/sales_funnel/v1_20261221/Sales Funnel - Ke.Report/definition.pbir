@@ -1,0 +1,9 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+    "version":  "4.0",
+    "datasetReference":  {
+                             "byConnection":  {
+                                                  "connectionString":  "Data Source=pbiazure://api.powerbi.com;Initial Catalog=ca634811-f751-4983-a9c7-40f4b311fe33;Identity Provider=\"https://login.microsoftonline.com/common, https://analysis.windows.net/powerbi/api, 7f67af8a-fedc-4b08-8b4e-37c4d127b6cf\";Integrated Security=ClaimsToken"
+                                              }
+                         }
+}

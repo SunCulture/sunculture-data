@@ -1,0 +1,426 @@
+/// All report measures, in display folders. Holds no data.
+table _Measures
+	lineageTag: 0be6aeaf-bc58-4692-9de4-482a7ea9fe8e
+
+	measure sales_last_month =
+			
+			var lm=CALCULATE([# Unit Sales],FILTER('calendar','calendar'[YearMonthNo]=FORMAT(TODAY(),"YYYYMM")-1))
+			var c_m=MAX('calendar'[YearMonthNo])
+			var last_year=CALCULATE([# Unit Sales],
+			        FILTER('calendar','calendar'[Year]=FORMAT(TODAY(),"YYYY")-1),FILTER('calendar','calendar'[MonthNo]=12))
+			var m=CALCULATE([# Unit Sales],
+			        FILTER (
+			            ALL ('calendar'[YearMonthNo]),
+			            'calendar'[YearMonthNo]= c_m-1
+			        )
+			    )
+			var prev=CALCULATE([# Unit Sales],DATEADD('calendar'[Date], -1, MONTH ))
+			var r=IF(ISBLANK(m),last_year,m)
+			return
+			r
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 110083a4-cdee-47cd-99fa-915c45babb64
+
+	measure sales_this_month =
+			
+			var m=CALCULATE([# Unit Sales],FILTER('calendar',FORMAT('calendar'[Date],"YYYYMM")=FORMAT(TODAY(),"YYYYMM")))
+			return
+			IF(ISBLANK(m),0,m)
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 1e66be97-487e-42c8-ad02-642fa71be7cd
+
+	measure sales_today =
+			
+			var t= CALCULATE([# Unit Sales],FILTER('calendar','calendar'[Date]=TODAY()))
+			return
+			IF(ISBLANK(t),0,t)
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 0603e030-5a3d-4015-8f97-67a1e5896b1e
+
+	measure sales_yesterday =
+			
+			var y= CALCULATE([# Unit Sales],FILTER('calendar','calendar'[Date]=TODAY()-1))
+			return
+			IF(ISBLANK(y),0,y)
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 3d33363a-d5bc-4a31-a2de-8bf86e70cd2b
+
+	measure sales_week =
+			
+			var lw= CALCULATE([# Unit Sales],FILTER('calendar',FORMAT('calendar'[Date],"YYYY")&""&WEEKNUM('calendar'[Date], 2)=FORMAT(TODAY(),"YYYY")&""&WEEKNUM(TODAY(), 2)))
+			return
+			IF(ISBLANK(lw),0,lw)
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 3a2d99ba-94a1-45ed-8416-21bc3c5dcb39
+
+	measure sales_last_week = ```
+			
+			CALCULATE(
+			    [# Unit Sales], 
+			    FILTER(
+			        ALL('calendar'[Date]), 
+			        'calendar'[Date] >= TODAY() - WEEKDAY(TODAY(), 2) - 6 &&
+			        'calendar'[Date] <= TODAY() - WEEKDAY(TODAY(), 2)
+			    )
+			)
+			
+			
+			```
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 17f7c278-3f06-4b40-a400-ce12c6ce0faf
+
+	/// Quantity sold across all product categories (Unit, Service, Add-On, Financial Service). For unit sales use [# Unit Sales].
+	measure '# Sales' =
+			
+			CALCULATE(
+			    SUM('accounts_mv'[units])
+			)
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 56d9b019-39c5-4a50-b3fe-ec724c988de3
+
+	measure sales_last_year =
+			CALCULATE([# Unit Sales],
+			        FILTER('calendar','calendar'[Year]=FORMAT(TODAY(),"YYYY")-1))
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 1c794673-8dc8-4714-89fe-c56c0f641c6e
+
+	measure units_ytd =
+			
+			var a=IF(TOTALYTD([# Unit Sales],DATESYTD('calendar'[Date]))=BLANK(),0,TOTALYTD([# Unit Sales],DATESYTD('calendar'[Date])))
+			var b=CALCULATE([# Unit Sales],'calendar'[current_year1]=1)
+			RETURN
+			a
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: cb0b0480-f1a1-4189-a459-049aca406e17
+
+	measure '# Selling Agents' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(accounts_mv[employee_id]),
+			    FILTER(
+			        accounts_mv,
+			        NOT(ISBLANK(accounts_mv[sale_date]))
+			    )
+			)
+		formatString: #,0
+		displayFolder: Agents
+		lineageTag: 51e035ff-7d4d-4234-9878-5eb800e90ebe
+
+	measure '# Working Sales Agents' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(leads_tunda[agentId]),
+			    FILTER(
+			        leads_tunda,
+			        NOT(ISBLANK(leads_tunda[agentId]))
+			    )
+			)
+		formatString: #,0
+		displayFolder: Agents
+		lineageTag: e46a6a81-a29f-4345-824a-1a064363d568
+
+	/// Units (Category = Unit) on refunded accounts, by refund date (accounts_mv[RefundDate]).
+	measure 'Refunded Units' = CALCULATE ( SUM ( accounts_mv[units] ), accounts_mv[Category] = "Unit", NOT ISBLANK ( accounts_mv[Refund Date] ), USERELATIONSHIP ( accounts_mv[Refund Date], 'calendar'[Date] ), CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ) )
+		formatString: #,0
+		displayFolder: Refunds
+		lineageTag: 622ee1be-97f0-4359-b960-5bc50aaedf0b
+
+	measure 'Target DRR' =
+			
+			VAR MonthlyTarget =
+			    CALCULATE(
+			        SUM ( target[Target] ),
+			        YEAR ( target[Date] ) = YEAR ( TODAY() ),
+			        MONTH ( target[Date] ) = MONTH ( TODAY() )
+			    )
+			
+			VAR WorkingDaysInMonth =
+			    CALCULATE(
+			        COUNTROWS ( 'calendar' ),
+			        'calendar'[IsWorkingDay] = TRUE(),
+			        YEAR ( 'calendar'[Date] ) = YEAR ( TODAY() ),
+			        MONTH ( 'calendar'[Date] ) = MONTH ( TODAY() )
+			    )
+			
+			RETURN
+			DIVIDE ( MonthlyTarget, WorkingDaysInMonth )
+		formatString: #,0
+		displayFolder: Targets
+		lineageTag: 09d8bba1-066f-49aa-9e59-473c1138dc24
+
+	measure 'Actual DRR' = ```
+			
+			var a=CALCULATE(SUM(target[Target]),Year(target[Date])=YEAR(TODAY()),target[current_year]=1)
+			var b=CALCULATE([# Unit Sales],'calendar'[Year]=YEAR(TODAY()))
+			var c=CALCULATE(COUNTROWS('calendar'),'calendar'[Year]=YEAR(TODAY()),'calendar'[Date]<=TODAY(),'calendar'[IsWorkingDay]=TRUE)
+			
+			var d=DIVIDE(b, c)
+			RETURN 
+			d
+			```
+		formatString: #,0
+		displayFolder: Targets
+		lineageTag: 34de3527-886f-40d9-99ef-ed45265532ed
+
+	measure '# Accounts' = CALCULATE(DISTINCTCOUNTNOBLANK(accounts_mv[account_id]))
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 0339afad-518e-487b-8192-667a41fd13bc
+
+	measure '# Customers' = CALCULATE(DISTINCTCOUNTNOBLANK(accounts_mv[customerId]))
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 3721c04f-4c13-476d-8c56-5334fa26dbb6
+
+	measure '# Products' = CALCULATE(DISTINCTCOUNTNOBLANK(accounts_mv[product]))
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 73de06a4-8828-4396-a34e-92e7ce5ccc96
+
+	measure 'Sales By Lead Source (%)' = ```
+			
+			VAR count1 =
+			    [# Sales]
+			VAR count_percentage =
+			    DIVIDE(
+			        count1,
+			        CALCULATE(
+			            [# Sales],
+			            ALLSELECTED('accounts_mv'[LeadSource])  // removes the Lead_Source filter for total
+			        )
+			    )
+			VAR count_concat =
+			    FORMAT(count1, "#,##0") & " (" & FORMAT(count_percentage * 100, "0.0") & "%)"
+			RETURN
+			count_concat
+			
+			```
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: b4c3e46a-282c-4e1f-aa0f-ead352a07c7c
+
+	/// Units sold where the product category is Unit (accounts_mv[Category] = "Unit"). Use for every "unit sales" figure.
+	measure '# Unit Sales' = CALCULATE ( SUM ( accounts_mv[units] ), accounts_mv[Category] = "Unit" )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: f5e85bef-f53b-4a79-9c17-457f348861c3
+
+	/// Header line: latest accounts_mv refresh time.
+	measure 'Data Refreshed' = "Data as of " & FORMAT ( CALCULATE ( MAX ( accounts_mv[refresh_time] ), ALL ( accounts_mv ) ), "d mmm yyyy, hh:nn" ) & " EAT"
+		displayFolder: Report
+		lineageTag: e4e9b438-1351-40d2-be29-d08b360b63f1
+
+	measure '% Variance Dep' = [variance_department]/SUM('Department Forecasts'[Units Target])
+		formatString: 0.0%
+		displayFolder: Targets
+		lineageTag: ea20e232-42e0-4510-a7e8-67a58c4e109f
+
+	measure variance_department = [# Unit Sales] -SUM('Department Forecasts'[Units Target])
+		formatString: #,0
+		displayFolder: Targets
+		lineageTag: e8f78fdc-eb89-4b43-8edc-b0fb7bd7fdff
+
+	measure '# Leads (Tunda)' = CALCULATE(DISTINCTCOUNT('leads_tunda'[leads.Id]))
+		formatString: #,0
+		displayFolder: Leads
+		lineageTag: c43d234e-3b51-4617-8091-60fd25f37954
+
+	measure '# ConvertedLeads' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(leads_tunda[leads.leadId]),
+			    FILTER(
+			        leads_tunda,
+			        leads_tunda[LeadConversionStatus] = "Converted"
+			    )
+			)
+			
+			```
+		formatString: #,0
+		displayFolder: Leads
+		lineageTag: 44b28575-62cb-48fa-875e-ecff1a196228
+
+	measure %_conversion_rate1 = DIVIDE([# ConvertedLeads],[# Leads (Tunda)])
+		formatString: 0.0%
+		displayFolder: Leads
+		lineageTag: 4943f7b3-6b21-4dab-9209-1af50da74d61
+
+	measure 'Leads Conversion (Same Day)' = CALCULATE([# ConvertedLeads],FILTER('leads_tunda',INT('leads_tunda'[leads.createdAt])=INT('leads_tunda'[ConvertedDate])))
+		formatString: #,0
+		displayFolder: Leads
+		lineageTag: 8a713d33-e4d3-42c6-9da3-199a5e8943ea
+
+	measure 'Leads % of Total' =
+			
+			DIVIDE(
+			    [# Leads (Tunda)],
+			    CALCULATE([# Leads (Tunda)], ALL('leads_tunda'))
+			)
+		formatString: 0.0%
+		displayFolder: Leads
+		lineageTag: f1b3934c-7859-4bd5-94de-7156178de847
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Leads Value + %' =
+			
+			FORMAT([# Leads (Tunda)], "#,0") &
+			" (" &
+			FORMAT([Leads % of Total], "0.0%") &
+			")"
+		displayFolder: Leads
+		lineageTag: 9b245950-9450-4214-acff-751b5ccb8dd9
+
+	measure 'Department Leads % of Total' =
+			
+			DIVIDE(
+			    [# Leads (Tunda)],
+			    CALCULATE([# Leads (Tunda)], ALL('leads_tunda'))
+			)
+		formatString: 0.0%
+		displayFolder: Leads
+		lineageTag: 976838de-b3a9-4320-8743-edba3dcf27a8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Department Leads Value + %' =
+			
+			FORMAT([# Leads (Tunda)], "#,0") &
+			" (" &
+			FORMAT([Department Leads % of Total], "0.0%") &
+			")"
+		displayFolder: Leads
+		lineageTag: 56feb329-808b-4cbb-b9cf-869533fd70c8
+
+	/// Leads created in the period, counted by unique customer phone number, for the agents in context.
+	measure 'PT Leads' = CALCULATE ( DISTINCTCOUNTNOBLANK ( leads_tunda[mobilePhone] ), TREATAS ( CALCULATETABLE ( VALUES ( 'calendar'[Date] ), CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ) ), leads_tunda[Created Date] ), CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ) )
+		formatString: #,0
+		displayFolder: Performance Tracker
+		lineageTag: 0863bc8c-bbd0-4599-9c2e-90c353c5f1d2
+
+	/// Agents with at least one lead created in the period.
+	measure 'PT Working Agents' = CALCULATE ( DISTINCTCOUNTNOBLANK ( leads_tunda[agentId] ), TREATAS ( CALCULATETABLE ( VALUES ( 'calendar'[Date] ), CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ) ), leads_tunda[Created Date] ), CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ) )
+		formatString: #,0
+		displayFolder: Performance Tracker
+		lineageTag: 5ea75731-9d10-440d-b6f7-0927e683e837
+
+	/// Unit sales (Category = Unit) in the period by the agents in context (sale attributed to the selling agent's HR record).
+	measure 'PT Unit Sales' = CALCULATE ( [# Unit Sales], TREATAS ( VALUES ( vw_employees[employee_amt_id] ), accounts_mv[employee_id] ), accounts_mv[companyRegion] = "kenya", CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ) )
+		formatString: #,0
+		displayFolder: Performance Tracker
+		lineageTag: d8a68ab5-0fe9-4a58-b5d9-7735e96c5c1f
+
+	/// Agents with at least one unit sale in the period.
+	measure 'PT Selling Agents' = CALCULATE ( DISTINCTCOUNTNOBLANK ( accounts_mv[employee_id] ), TREATAS ( VALUES ( vw_employees[employee_amt_id] ), accounts_mv[employee_id] ), accounts_mv[companyRegion] = "kenya", CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ), accounts_mv[Category] = "Unit" )
+		formatString: #,0
+		displayFolder: Performance Tracker
+		lineageTag: ffe55975-f329-4e09-96d0-e4011ce6bc35
+
+	/// Active agents: agents with a lead or a unit sale in the period.
+	measure 'PT Total FSAs' =
+			VAR l = CALCULATETABLE ( SELECTCOLUMNS ( DISTINCT ( leads_tunda[agentId] ), "id", leads_tunda[agentId] ), TREATAS ( CALCULATETABLE ( VALUES ( 'calendar'[Date] ), CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ) ), leads_tunda[Created Date] ), CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ) )
+			VAR s = CALCULATETABLE ( SELECTCOLUMNS ( DISTINCT ( accounts_mv[employee_id] ), "id", accounts_mv[employee_id] ), TREATAS ( VALUES ( vw_employees[employee_amt_id] ), accounts_mv[employee_id] ), accounts_mv[companyRegion] = "kenya", CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ), accounts_mv[Category] = "Unit" )
+			RETURN COUNTROWS ( FILTER ( DISTINCT ( UNION ( l, s ) ), [id] <> "" ) )
+		formatString: #,0
+		displayFolder: Performance Tracker
+		lineageTag: 4c65b79a-28a9-4797-b185-31e07cb2e0d4
+
+	/// Unit sales per selling agent.
+	measure 'PT Productivity (Selling)' = DIVIDE ( [PT Unit Sales], [PT Selling Agents] )
+		formatString: #,0.0
+		displayFolder: Performance Tracker
+		lineageTag: 83ac7098-2790-441f-87d3-55a465148ee1
+
+	/// TV and TV Refurbished units sold in the period (the sheet's Add-ons).
+	measure 'PT Add-ons (TV)' = CALCULATE ( SUM ( accounts_mv[units] ), TREATAS ( VALUES ( vw_employees[employee_amt_id] ), accounts_mv[employee_id] ), accounts_mv[companyRegion] = "kenya", CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ), accounts_mv[product] IN { "TV", "TV Refurbished" } )
+		formatString: #,0
+		displayFolder: Performance Tracker
+		lineageTag: 57f48507-ee5f-4c7d-b728-a2e834b4e250
+
+	/// Unit sales from Refer & Earn leads.
+	measure 'PT R&E Units' = CALCULATE ( [# Unit Sales], TREATAS ( VALUES ( vw_employees[employee_amt_id] ), accounts_mv[employee_id] ), accounts_mv[companyRegion] = "kenya", CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ), accounts_mv[LeadSource] IN { "Refer & Earn", "Refer and Earn", "referral" } )
+		formatString: #,0
+		displayFolder: Performance Tracker
+		lineageTag: 8f3ca629-e761-4d14-ad13-5c718d45a31a
+
+	/// Unit sales from iPos / Stockist leads.
+	measure 'PT iPos Units' = CALCULATE ( [# Unit Sales], TREATAS ( VALUES ( vw_employees[employee_amt_id] ), accounts_mv[employee_id] ), accounts_mv[companyRegion] = "kenya", CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ), accounts_mv[LeadSource] IN { "iPos", "Stockist" } )
+		formatString: #,0
+		displayFolder: Performance Tracker
+		lineageTag: fb85918b-d324-4ae0-9f23-347a84848442
+
+	/// Employees created in the period under the STLs in context.
+	measure 'PT Recruitment' = CALCULATE ( COUNTROWS ( vw_employees ), TREATAS ( CALCULATETABLE ( VALUES ( 'calendar'[Date] ), CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ) ), vw_employees[Created Date] ) )
+		formatString: #,0
+		displayFolder: Performance Tracker
+		lineageTag: e429cc0b-7d04-408c-9199-64cd50aa2730
+
+	/// Refund amount on refunded accounts (all categories), by refund date. Not recorded for most refunds May-Aug 2026.
+	measure 'Refund Amount' = CALCULATE ( SUM ( accounts_mv[refundAmount] ), NOT ISBLANK ( accounts_mv[Refund Date] ), USERELATIONSHIP ( accounts_mv[Refund Date], 'calendar'[Date] ), CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ) )
+		formatString: #,0
+		displayFolder: Refunds
+		lineageTag: b6f974bd-d86d-4313-9ed5-60140d7c764a
+
+	/// TV, TV Refurbished and Direct Drip units sold in the period (the sheet's Add-ons for SSC and Telesales).
+	measure 'PT Add-ons (TV + DD)' = CALCULATE ( SUM ( accounts_mv[units] ), TREATAS ( VALUES ( vw_employees[employee_amt_id] ), accounts_mv[employee_id] ), accounts_mv[companyRegion] = "kenya", CROSSFILTER ( leads_tunda[leads.leadId], accounts_mv[leadId], NONE ), accounts_mv[product] IN { "TV", "TV Refurbished", "Direct Drip" } )
+		formatString: #,0
+		displayFolder: Performance Tracker
+		lineageTag: a1a45ce8-d2ba-4ccf-982a-ef75734139b7
+
+	/// Units (Category = Unit, sale date set) in a funnel stage (accounts_mv[Funnel Stage] not blank). Stage rows of the Sales Funnel table.
+	measure 'Funnel Units' = CALCULATE ( [# Unit Sales], KEEPFILTERS ( NOT ISBLANK ( accounts_mv[Funnel Stage] ) ) )
+		formatString: #,0
+		displayFolder: Sales Funnel
+		lineageTag: 7eeffec5-d04c-4eed-a4b5-21f0a645b62b
+
+	/// Funnel Units for the Sales Funnel cards: 0 instead of blank.
+	measure 'Funnel Card Units' = COALESCE ( [Funnel Units], 0 )
+		formatString: #,0
+		displayFolder: Sales Funnel
+		lineageTag: fae08198-1e2b-4253-8b8c-8fc3b60e78a2
+
+	/// Units where accounts_mv[Is Unit Sale] is TRUE. Unit sold: Category = Unit, sale date set, not Refunded or Rejected, not Insurance KE or Mist Kit.
+	measure 'Funnel Unit Sales' = CALCULATE ( [# Unit Sales], KEEPFILTERS ( accounts_mv[Is Unit Sale] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Sales Funnel
+		lineageTag: d4c35032-1425-491f-b0a9-98e7e9a0631f
+
+	/// Units where accounts_mv[Is CDS Done] is TRUE. PAYG unit with CDS1 and CDS2 dates; sale date set, not Refunded or Rejected.
+	measure 'Funnel CDS Done' = CALCULATE ( [# Unit Sales], KEEPFILTERS ( accounts_mv[Is CDS Done] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Sales Funnel
+		lineageTag: 03d5730b-468e-43ae-8f6c-11207e4652a4
+
+	/// Units where accounts_mv[Is Dispatched] is TRUE. Unit with a dispatch date; sale date set, not Refunded or Rejected.
+	measure 'Funnel Dispatched' = CALCULATE ( [# Unit Sales], KEEPFILTERS ( accounts_mv[Is Dispatched] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Sales Funnel
+		lineageTag: 917daccf-bba1-46fa-947b-3ca1d29a172a
+
+	/// Units where accounts_mv[Is Scheduled] is TRUE. Unit with a customer preferred (installation) date; sale date set, not Refunded or Rejected.
+	measure 'Funnel Scheduled' = CALCULATE ( [# Unit Sales], KEEPFILTERS ( accounts_mv[Is Scheduled] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Sales Funnel
+		lineageTag: f01302fd-15f3-4c93-b52c-b6bfaba59f6d
+
+	/// Units where accounts_mv[Is Installed] is TRUE. Unit with a JSF (installation) date; sale date set, not Refunded or Rejected.
+	measure 'Funnel Installed' = CALCULATE ( [# Unit Sales], KEEPFILTERS ( accounts_mv[Is Installed] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Sales Funnel
+		lineageTag: 4abd58a1-56b7-427c-8115-a0f2729d6c7a
+
+	/// Units where accounts_mv[Is Active] is TRUE. Active unit of the main products: Cash with a JSF date or PAYG with an instalment date; sale date set, not Refunded or Rejected (product list as in the standalone Sales Funnel).
+	measure 'Funnel Active' = CALCULATE ( [# Unit Sales], KEEPFILTERS ( accounts_mv[Is Active] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Sales Funnel
+		lineageTag: 156eedfe-6621-4dfd-8048-9ecd8e45e465
+

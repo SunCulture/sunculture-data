@@ -1,0 +1,53 @@
+relationship 655bb656-81f8-af41-5c58-59d305d98ba5
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: accounts_mv.unique_departement
+	toColumn: 'Department Forecasts'.UniqueDepartment
+
+relationship 6f71d245-9213-77ae-36b2-460989e8995d
+	crossFilteringBehavior: bothDirections
+	fromColumn: accounts_mv.date
+	toColumn: calendar.Date
+
+relationship 0154f0a9-7250-459a-3649-a88da04a22b7
+	isActive: false
+	fromColumn: leads_tunda.date_lead_converted
+	toColumn: calendar.Date
+
+relationship 27924198-2ba2-2ac1-ddd6-2672edeadb40
+	fromColumn: leads_tunda.agentId
+	toColumn: vw_employees.employee_amt_id
+
+relationship 92b8599d-8bad-6f86-036e-d831c5c23d5c
+	fromColumn: 'Department Forecasts'.Sub_Category
+	toColumn: sub_catogorySortTable.Category
+
+relationship e46edcc0-9cdb-0970-4dbd-701b8c210d2b
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: accounts_mv.first_day_of_month
+	toColumn: target.Date
+
+relationship 7312e3f9-3bab-edc2-1fe1-eb8a0ae39fea
+	isActive: false
+	fromColumn: target.Date
+	toColumn: calendar.Date
+
+relationship dd485297-aeb4-9c2b-f486-2363ec0ef58f
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: calendar.StartofMonth
+	toColumn: target.Date
+
+relationship 4a53d5ba-677f-e495-5265-dc1ed165f8bf
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: leads_tunda.'leads.leadId'
+	toColumn: accounts_mv.leadId
+
+relationship 0f6ad068-9e57-4f04-8c31-369584b149e1
+	isActive: false
+	fromColumn: accounts_mv.'Refund Date'
+	toColumn: calendar.Date
+

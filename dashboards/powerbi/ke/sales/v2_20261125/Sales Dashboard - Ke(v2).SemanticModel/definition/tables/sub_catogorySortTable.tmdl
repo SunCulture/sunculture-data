@@ -1,0 +1,31 @@
+table sub_catogorySortTable
+	lineageTag: d5a32b6e-0e34-451d-8054-4814911fdeaf
+
+	column Category
+		lineageTag: f05d068a-6473-46c0-b40f-1529bc590d3f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: 7feac4dc-c3a0-404a-af62-442bd99cd008
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sub_catogorySortTable = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Category", STRING,
+				    "SortOrder", INTEGER,
+				    { {"Pump Sales", 1}, {"Direct Drip", 2}, {"Tv", 3}, {"Working Agents", 4}, {"Selling Agents", 5}}
+				)
+
+	annotation PBI_Id = b53f91efecb84669bed0357596bf1014
+
