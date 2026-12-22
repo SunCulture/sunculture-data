@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "95a1b358441df3f790e8",
   "position": {
-    "x": 0,
-    "y": 158.49686847599165,
+    "x": 224,
+    "y": 158,
     "z": 2000,
-    "height": 92.964509394572019,
-    "width": 1460,
+    "height": 104,
+    "width": 1032,
     "tabOrder": 2000
   },
   "visual": {
@@ -171,29 +171,10 @@
                 }
               }
             },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Calibri'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "8D"
                 }
               }
             },
@@ -214,7 +195,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "8D"
                 }
               }
             }
@@ -228,7 +209,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "8D"
                 }
               }
             }
@@ -242,7 +223,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "8D"
                 }
               }
             }
@@ -255,17 +236,35 @@
       "value": [
         {
           "properties": {
-            "fontSize": {
+            "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "true"
                 }
               }
             },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "-1D"
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             },
@@ -280,13 +279,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'#,###'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Calibri'"
                 }
               }
             }
@@ -304,10 +296,10 @@
                 }
               }
             },
-            "fontFamily": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'Calibri'"
+                  "Value": "16D"
                 }
               }
             }
@@ -321,7 +313,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "16D"
                 }
               }
             },
@@ -332,29 +324,17 @@
                 }
               }
             },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Calibri'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            },
             "showBlankAs": {
               "expr": {
                 "Literal": {
                   "Value": "'0'"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -368,7 +348,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "-1D"
+                  "Value": "1D"
                 }
               }
             },
@@ -383,6 +363,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'0'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
@@ -396,7 +383,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "-1D"
+                  "Value": "1D"
                 }
               }
             },
@@ -411,6 +398,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'0'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
@@ -424,7 +418,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "-1D"
+                  "Value": "1D"
                 }
               }
             },
@@ -441,6 +435,13 @@
                   "Value": "'0'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
             }
           },
           "selector": {
@@ -452,7 +453,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "-1D"
+                  "Value": "1D"
                 }
               }
             },
@@ -460,6 +461,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'#,###'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
@@ -473,7 +481,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "-1D"
+                  "Value": "1D"
                 }
               }
             },
@@ -481,6 +489,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'#,###'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
@@ -494,7 +509,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "-1D"
+                  "Value": "1D"
                 }
               }
             },
@@ -502,6 +517,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'#,###'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
@@ -599,7 +621,23 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -625,83 +663,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
-            "underline": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "divider": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#CCCCCC'"
-                    }
-                  }
                 }
               }
             }

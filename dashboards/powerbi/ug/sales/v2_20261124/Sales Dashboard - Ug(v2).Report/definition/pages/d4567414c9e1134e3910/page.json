@@ -1,9 +1,9 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "d4567414c9e1134e3910",
-  "displayName": "Refunds - Ug",
-  "displayOption": "FitToPage",
-  "height": 720,
+  "displayName": "Refunds",
+  "displayOption": "FitToWidth",
+  "height": 1058,
   "width": 1280,
   "pageBinding": {
     "name": "c6fdda4a0484e5c29ce0",

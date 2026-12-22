@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "ce2d89fb1549d67d622b",
   "position": {
-    "x": 439.5701643489254,
-    "y": 629.27939317319851,
+    "x": 746,
+    "y": 822,
     "z": 7000,
-    "height": 205.9039190897598,
-    "width": 920.78381795195958,
+    "height": 280,
+    "width": 510,
     "tabOrder": 6000
   },
   "visual": {
@@ -97,53 +97,16 @@
     "objects": {
       "values": [
         {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "columnHeaders": [
         {
           "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1CAC78'"
-                    }
-                  }
-                }
-              }
-            },
             "bold": {
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#F2F2F2'"
-                    }
-                  }
                 }
               }
             }
@@ -156,7 +119,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "197.75455798594345D"
+                  "Value": "111.5D"
                 }
               }
             }
@@ -170,7 +133,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "117.29005693227286D"
+                  "Value": "66.2D"
                 }
               }
             }
@@ -184,7 +147,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "208.6451697710947D"
+                  "Value": "117.7D"
                 }
               }
             }
@@ -198,7 +161,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "156.03574582288678D"
+                  "Value": "88.0D"
                 }
               }
             }
@@ -212,7 +175,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "223.32723009232603D"
+                  "Value": "126.0D"
                 }
               }
             }
@@ -264,6 +227,11 @@
             "metadata": "accounts.# tSales"
           }
         }
+      ],
+      "total": [
+        {
+          "properties": {}
+        }
       ]
     },
     "visualContainerObjects": {
@@ -280,62 +248,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Table 2: Sales Summary x Agent'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
-                }
-              }
-            },
-            "italic": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "underline": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "'Table 2: Sales Summary by Agent'"
                 }
               }
             }

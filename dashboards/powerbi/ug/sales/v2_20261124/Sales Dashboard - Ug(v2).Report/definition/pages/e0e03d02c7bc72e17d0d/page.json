@@ -1,10 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "e0e03d02c7bc72e17d0d",
-  "displayName": "Sales Overview - Ug",
+  "displayName": "Sales Overview",
   "displayOption": "FitToPage",
-  "height": 1220,
-  "width": 2160,
+  "height": 720,
+  "width": 1280,
   "filterConfig": {
     "filters": [
       {
@@ -112,13 +112,25 @@
     "referenceScope": "CrossReport"
   },
   "objects": {
-    "outspacePane": [
+    "background": [
       {
         "properties": {
-          "width": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 9,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
             "expr": {
               "Literal": {
-                "Value": "183L"
+                "Value": "75D"
               }
             }
           }

@@ -11,7 +11,7 @@ table SupervisorsNew
 			    )
 			)
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: a5876304-edcc-4c60-8108-3259cc4c0b14
 
 	measure 'Working Agents' = ```
@@ -24,11 +24,11 @@ table SupervisorsNew
 			    )
 			)
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 21c96770-5c50-4d64-8dd7-bcaec4f90f01
 
 	measure 'Total FSA''s' = [Working Agents]+[Selling Agents]
-		formatString: 0
+		formatString: #,0
 		lineageTag: 506c9fb4-c7d9-4b26-83bc-8278e1aa8031
 
 	measure 'leads Supervisors' = ```
@@ -41,7 +41,7 @@ table SupervisorsNew
 			    )
 			)
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: dd4ba768-a868-4ef3-adf4-3e62299d83c0
 
 	measure 'Sales Supervisors' = ```
@@ -54,7 +54,7 @@ table SupervisorsNew
 			    )
 			)
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: 71ce1fdb-2df8-48cf-a2b7-afaab2dad7bd
 
 	column supervisor_name
@@ -260,6 +260,53 @@ table SupervisorsNew
 		lineageTag: 57c66e1e-4b06-4ae5-9357-bb329be31a9f
 		summarizeBy: sum
 		sourceColumn: employee_supervisor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tracker Region' = IF ( LEN ( TRIM ( SupervisorsNew[Region] ) ) = 0, "No region", SupervisorsNew[Region] )
+		dataType: string
+		lineageTag: ff938a53-223b-4afe-bb73-980e293f0c44
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STL Team' =
+			-- department of the STL's own employee record: SSC = SCAs, UG Field Sales = field STLs
+			VAR n = TRIM ( UPPER ( SupervisorsNew[STL] ) )
+			RETURN
+			    IF ( NOT ISBLANK ( SupervisorsNew[STL] ),
+			        MAXX ( FILTER ( ALL ( SupervisorsNew[employee_names], SupervisorsNew[department_name] ),
+			                       TRIM ( UPPER ( SupervisorsNew[employee_names] ) ) = n ),
+			               SupervisorsNew[department_name] ) )
+		dataType: string
+		lineageTag: 8fcb5d76-4204-4cb1-a45b-a02a2dd7a237
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TSA Team' =
+			-- department of the TSA's own employee record (UG Telesales = telesales agents)
+			VAR n = TRIM ( UPPER ( SupervisorsNew[TSA field agents] ) )
+			RETURN
+			    IF ( NOT ISBLANK ( SupervisorsNew[TSA field agents] ),
+			        MAXX ( FILTER ( ALL ( SupervisorsNew[employee_names], SupervisorsNew[department_name] ),
+			                       TRIM ( UPPER ( SupervisorsNew[employee_names] ) ) = n ),
+			               SupervisorsNew[department_name] ) )
+		dataType: string
+		lineageTag: 503ac6c1-14b5-4417-b10c-2d8010584d93
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tracker Group' =
+			-- which Daily Sales Tracker table the agent belongs to
+			SWITCH ( TRUE (),
+			    SupervisorsNew[TSA Team] = "UG Telesales", "TSAs",
+			    SupervisorsNew[STL Team] = "SSC", "SCAs",
+			    SupervisorsNew[STL Team] = "UG Field Sales", "Field Sales STLs" )
+		dataType: string
+		lineageTag: 31895fa3-eef8-4520-8872-2822171a09b5
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 

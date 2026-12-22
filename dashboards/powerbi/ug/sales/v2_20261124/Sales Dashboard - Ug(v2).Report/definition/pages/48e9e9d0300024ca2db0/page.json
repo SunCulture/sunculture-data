@@ -1,10 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "48e9e9d0300024ca2db0",
-  "displayName": "Monthly Sales Analysis - Ug",
+  "displayName": "Monthly Sales",
   "displayOption": "FitToWidth",
-  "height": 1120,
-  "width": 1520,
+  "height": 758,
+  "width": 1280,
   "filterConfig": {
     "filters": [
       {
@@ -101,6 +101,20 @@
             }
           ]
         }
+      },
+      {
+        "name": "299db647a88141fdb907",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "accounts"
+              }
+            },
+            "Property": "gender"
+          }
+        },
+        "type": "Categorical"
       }
     ],
     "filterSortOrder": "Custom"
@@ -112,13 +126,25 @@
     "referenceScope": "CrossReport"
   },
   "objects": {
-    "outspacePane": [
+    "background": [
       {
         "properties": {
-          "width": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 9,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
             "expr": {
               "Literal": {
-                "Value": "188L"
+                "Value": "75D"
               }
             }
           }

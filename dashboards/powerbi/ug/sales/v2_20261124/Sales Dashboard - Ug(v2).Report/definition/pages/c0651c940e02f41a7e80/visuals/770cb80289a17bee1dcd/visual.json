@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "770cb80289a17bee1dcd",
   "position": {
-    "x": 769.811320754717,
-    "y": 715.47169811320759,
+    "x": 621,
+    "y": 512,
     "z": 4000,
-    "height": 386.41509433962267,
-    "width": 1225.6603773584907,
+    "height": 260,
+    "width": 635,
     "tabOrder": 4000
   },
   "visual": {
@@ -145,13 +145,6 @@
                   "Value": "true"
                 }
               }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
             }
           }
         }
@@ -185,68 +178,16 @@
       ],
       "values": [
         {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Verdana'"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "columnHeaders": [
         {
           "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
             "bold": {
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Verdana'"
-                }
-              }
-            },
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#4A9675'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
-                    }
-                  }
                 }
               }
             }
@@ -292,7 +233,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "194.75445809491032D"
+                  "Value": "100.4D"
                 }
               }
             }
@@ -306,7 +247,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "239.1846401742901D"
+                  "Value": "123.4D"
                 }
               }
             }
@@ -320,7 +261,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "279.98069986242365D"
+                  "Value": "144.4D"
                 }
               }
             }
@@ -334,7 +275,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "159.98369806246808D"
+                  "Value": "82.5D"
                 }
               }
             }
@@ -348,7 +289,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "258.5479183814154D"
+                  "Value": "133.3D"
                 }
               }
             }
@@ -370,22 +311,14 @@
             }
           }
         }
+      ],
+      "total": [
+        {
+          "properties": {}
+        }
       ]
     },
     "visualContainerObjects": {
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
       "title": [
         {
           "properties": {
@@ -399,86 +332,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Table 1: Leads Summary x Sales Supervisor x Sales Agent'"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            },
-            "heading": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Heading2'"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "underline": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Verdana'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": -0.2
-                    }
-                  }
+                  "Value": "'Table 1: Leads Summary by Sales Supervisor by Sales Agent'"
                 }
               }
             }

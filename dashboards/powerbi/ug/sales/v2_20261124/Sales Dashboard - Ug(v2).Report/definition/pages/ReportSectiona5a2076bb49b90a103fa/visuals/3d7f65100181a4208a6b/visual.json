@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "3d7f65100181a4208a6b",
   "position": {
-    "x": 0,
-    "y": 260.70588235294116,
+    "x": 224,
+    "y": 268.5,
     "z": 10000,
-    "height": 721.88235294117646,
-    "width": 1459.7647058823529,
+    "height": 510.3,
+    "width": 1032,
     "tabOrder": 10000
   },
   "visual": {
@@ -161,22 +161,7 @@
     "objects": {
       "values": [
         {
-          "properties": {
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Verdana'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "grid": [
@@ -202,31 +187,6 @@
       "columnHeaders": [
         {
           "properties": {
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Verdana'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#4A9675'"
-                    }
-                  }
-                }
-              }
-            },
             "bold": {
               "expr": {
                 "Literal": {
@@ -238,18 +198,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Center'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
-                    }
-                  }
                 }
               }
             },
@@ -266,29 +214,10 @@
       "total": [
         {
           "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            },
             "bold": {
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
                 }
               }
             }
@@ -378,7 +307,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "241.6445260328048D"
+                  "Value": "170.8D"
                 }
               }
             }
@@ -392,7 +321,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "169.31135487293108D"
+                  "Value": "119.7D"
                 }
               }
             }
@@ -406,7 +335,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "114.45887225440316D"
+                  "Value": "80.9D"
                 }
               }
             }
@@ -420,7 +349,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "106.52941176470588D"
+                  "Value": "75.3D"
                 }
               }
             }
@@ -434,7 +363,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "201.47058261341402D"
+                  "Value": "142.4D"
                 }
               }
             }
@@ -448,7 +377,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "183.88234717681448D"
+                  "Value": "130.0D"
                 }
               }
             }
@@ -474,66 +403,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Table 1: Sales Agents Profile Vs Leads and Sales Registered'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Verdana'"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "underline": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }

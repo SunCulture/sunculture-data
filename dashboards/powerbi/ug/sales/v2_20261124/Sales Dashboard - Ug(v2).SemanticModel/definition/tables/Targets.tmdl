@@ -18,6 +18,22 @@ table Targets
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'employee name'
+		dataType: string
+		lineageTag: 2f6c1e8a-4d3b-4a7e-9c2f-8b1d5e6a7c30
+		summarizeBy: none
+		sourceColumn: employee name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 7a4e2b9c-1d6f-4c3a-8e5b-0f9d2c7a6b41
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Targets = m
 		mode: import
 		source =
@@ -28,7 +44,7 @@ table Targets
 				    #"4bb06ba8-c8b6-4267-9934-cff58c3431b2" = #"6b82f3d7-43f9-4345-8122-49f60c0278af"{[dataflowId="4bb06ba8-c8b6-4267-9934-cff58c3431b2"]}[Data],
 				    Sheet1_ = #"4bb06ba8-c8b6-4267-9934-cff58c3431b2"{[entity="Sheet1",version=""]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(Sheet1_,{{"id", Int64.Type}, {"target", Int64.Type}}),
-				    #"Kept used columns" = Table.SelectColumns(#"Changed Type", {"period", "target"})
+				    #"Kept used columns" = Table.SelectColumns(#"Changed Type", {"period", "target", "employee name", "Department"})
 				in
 				    #"Kept used columns"
 

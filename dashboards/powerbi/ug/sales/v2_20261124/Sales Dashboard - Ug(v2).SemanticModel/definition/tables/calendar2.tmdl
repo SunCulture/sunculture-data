@@ -101,6 +101,23 @@ table calendar2
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Year Month No' = YEAR([Date]) * 100 + MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8d68fa3a-2ed8-4c2f-b080-12c5dcff11d5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month' = FORMAT([Date], "mmm yyyy")
+		dataType: string
+		lineageTag: 62db3e7e-d240-4a13-a3be-0764a48e814c
+		summarizeBy: none
+		sortByColumn: 'Year Month No'
+
+		annotation SummarizationSetBy = Automatic
+
 	partition calendar2-d907b4a8-89eb-4fe7-9cab-9b1a6825009f = calculated
 		mode: import
 		source =

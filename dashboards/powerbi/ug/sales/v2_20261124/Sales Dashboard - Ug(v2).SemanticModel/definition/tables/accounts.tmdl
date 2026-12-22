@@ -6,7 +6,7 @@ table accounts
 			    DISTINCTCOUNTNOBLANK(accounts[account_id]),
 			    NOT(ISBLANK(accounts[sale_date]))
 			)
-		formatString: 0
+		formatString: #,0
 		lineageTag: c9502ab0-e22e-4454-8004-eb1bd00e2fb5
 
 		changedProperty = IsHidden
@@ -23,13 +23,13 @@ table accounts
 			    NOT(accounts[product] IN {"UG Extra Items","TSR Uganda"}) */
 			)
 			```
-		formatString: 0
+		formatString: #,0
 		lineageTag: ac335e00-f301-4441-b113-020c9d51e12b
 
 		changedProperty = IsHidden
 
 	measure '# Products' = CALCULATE(DISTINCTCOUNTNOBLANK(accounts[product]))
-		formatString: 0
+		formatString: #,0
 		lineageTag: 7a8184a1-f3ba-4739-8bf7-421270522751
 
 		changedProperty = IsHidden
@@ -43,13 +43,13 @@ table accounts
 			        NOT(ISBLANK(accounts[sale_date]))
 			    )
 			)
-		formatString: 0
+		formatString: #,0
 		lineageTag: 43946b92-0cbc-42a9-b41f-f6c6548f3bd0
 
 		changedProperty = IsHidden
 
 	measure '# tSales' = CALCULATE(SUM('accounts'[units]))
-		formatString: 0
+		formatString: #,0
 		lineageTag: 4fa522f4-06cc-4748-ae28-0b64d56d9adf
 
 		changedProperty = IsHidden
@@ -60,7 +60,7 @@ table accounts
 				DISTINCTCOUNT('accounts'[employee_id]),
 				NOT(ISBLANK('accounts'[sale_date]))
 			)
-		formatString: 0
+		formatString: #,0
 		lineageTag: c9c47c49-dc6a-4684-a192-87d61f757605
 
 		extendedProperty MeasureTemplate =
@@ -297,6 +297,7 @@ table accounts
 
 	column discountAmount
 		dataType: double
+		formatString: #,0
 		lineageTag: 000b6833-2ddb-4073-9922-ad73fc221e0c
 		summarizeBy: sum
 		sourceColumn: discountAmount

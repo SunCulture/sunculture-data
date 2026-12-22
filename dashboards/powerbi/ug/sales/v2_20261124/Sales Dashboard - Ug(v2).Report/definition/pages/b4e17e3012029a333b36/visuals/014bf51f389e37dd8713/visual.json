@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "014bf51f389e37dd8713",
   "position": {
-    "x": 0,
-    "y": 128.46224773714516,
+    "x": 224,
+    "y": 158,
     "z": 1000,
-    "height": 124.76700761363963,
-    "width": 2147.6788897844872,
+    "height": 80,
+    "width": 1032,
     "tabOrder": 4000
   },
   "visual": {
@@ -57,21 +57,6 @@
               },
               "queryRef": "Calculations.Unit sales",
               "nativeQueryRef": "Unit sales",
-              "format": "#,0"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Calculations"
-                    }
-                  },
-                  "Property": "Revenue"
-                }
-              },
-              "queryRef": "Calculations.Revenue",
-              "nativeQueryRef": "Revenue",
               "format": "#,0"
             },
             {
@@ -155,13 +140,24 @@
       "value": [
         {
           "properties": {
-            "fontFamily": {
+            "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                  "Value": "true"
                 }
               }
             },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
@@ -186,29 +182,10 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "16D"
                 }
               }
             },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        },
-        {
-          "properties": {
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
@@ -218,7 +195,7 @@
             }
           },
           "selector": {
-            "metadata": "Calculations.Revenue"
+            "id": "default"
           }
         },
         {
@@ -236,6 +213,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
             }
           },
           "selector": {
@@ -247,7 +231,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "-1D"
+                  "Value": "1D"
                 }
               }
             },
@@ -255,6 +239,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'#,###'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
@@ -268,7 +259,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "-1D"
+                  "Value": "1D"
                 }
               }
             },
@@ -276,6 +267,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'#,###'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
@@ -288,20 +286,6 @@
       "label": [
         {
           "properties": {
-            "heading": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Heading2'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
-                }
-              }
-            },
             "position": {
               "expr": {
                 "Literal": {
@@ -319,19 +303,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "18D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
+                  "Value": "8D"
                 }
               }
             }
@@ -345,7 +317,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "18D"
+                  "Value": "8D"
                 }
               }
             }
@@ -377,7 +349,23 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -389,6 +377,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "parentGroupName": "a1392a8e855faf53bc1c"
+  }
 }

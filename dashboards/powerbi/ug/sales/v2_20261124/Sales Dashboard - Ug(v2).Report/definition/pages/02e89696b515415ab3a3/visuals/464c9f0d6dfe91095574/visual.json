@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "464c9f0d6dfe91095574",
   "position": {
-    "x": 601.114087800106,
-    "y": 207.59787075938087,
+    "x": 684,
+    "y": 274,
     "z": 12000,
-    "height": 265.40993603414512,
-    "width": 766.66682017784,
+    "height": 260,
+    "width": 572,
     "tabOrder": 12000
   },
   "visual": {
@@ -131,53 +131,16 @@
     "objects": {
       "values": [
         {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "columnHeaders": [
         {
           "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1CAC78'"
-                    }
-                  }
-                }
-              }
-            },
             "bold": {
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#F2F2F2'"
-                    }
-                  }
                 }
               }
             }
@@ -203,7 +166,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "71.3585540588949D"
+                  "Value": "53.8D"
                 }
               }
             }
@@ -217,7 +180,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "73.92215143842299D"
+                  "Value": "55.8D"
                 }
               }
             }
@@ -231,7 +194,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "224.13773017220026D"
+                  "Value": "169.1D"
                 }
               }
             }
@@ -239,6 +202,11 @@
           "selector": {
             "metadata": "leads_validation.Agro_dealer"
           }
+        }
+      ],
+      "total": [
+        {
+          "properties": {}
         }
       ]
     },
@@ -256,62 +224,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Table 2: Leads Summary x Agent'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
-                }
-              }
-            },
-            "italic": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "underline": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "'Table 2: Leads Summary by Agent'"
                 }
               }
             }
