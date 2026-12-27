@@ -72,8 +72,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "SunCulture.json",
-          "path": "SunCulture.json",
+          "name": "header-sidebar.png",
+          "path": "header-sidebar.png",
           "type": "Image"
         },
         {
@@ -162,8 +162,8 @@
           "type": "Image"
         },
         {
-          "name": "header-sidebar.png",
-          "path": "header-sidebar.png",
+          "name": "SunCulture.json",
+          "path": "SunCulture.json",
           "type": "Image"
         }
       ]
