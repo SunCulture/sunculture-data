@@ -1,0 +1,83 @@
+{
+  "title": "Credit History",
+  "subtitle": "Kenya · Credit",
+  "refreshed": "_Measures.Last refreshed",
+  "drop_cards": ["credit_schedule.refresh_time"],
+  "drop_bookmarks": true,
+  "table_font_size": 6,
+  "nav": "nav.json",
+  "labels": {
+    "credit_schedule.snapshot_selection": "Snapshot", "credit_schedule.end_month": "Month", "credit_schedule.region": "Region",
+    "credit_schedule.product": "Product", "credit_schedule.product_category": "Product category", "credit_schedule.tranche": "SPV",
+    "credit_schedule.status": "Account status", "credit_schedule.status_change": "Status change", "credit_schedule.account_ref": "Account ref",
+    "credit_schedule.month_started": "Month joined", "credit_schedule.discount": "Discount", "credit_schedule.new_client": "New client", "credit_schedule.customer_id": "Customer ID",
+    "credit_schedule.exited_clients": "Exited clients", "credit_schedule.account_id": "Account ID", "credit_schedule.company_region": "Country", "credit_schedule.customer_names": "Customer",
+    "credit_schedule.discount_name": "Discount", "credit_schedule.actual_amount_paid": "Amount paid", "credit_schedule.transition_type": "Transition type", "analysis_type.type": "Analysis type",
+    "installment_payments.paidDate": "Wallet allocation date", "installment_payments.Account ref": "Account ref", "installment_payments.Product": "Product",
+    "installment_payments.Account Category": "Product category", "installment_payments.SPV": "SPV", "installment_payments.Account status": "Account status"
+  },
+  "slicer_settings": {
+    "credit_schedule.snapshot_selection": {"single": true, "default": "Latest (Live)", "sort": "credit_schedule.snapshot_selection", "add": true},
+    "credit_schedule.end_month": {"descending": true},
+    "credit_schedule.month_started": {"descending": true}
+  },
+  "table_dates_desc": ["credit_schedule.end_month", "credit_schedule.month_started", "Date.EndofMonth", "installment_payments.Month Year", "installment_payments.paidDate"],
+  "pages": {
+    "Monthly Credit History": {"docs": "https://data.sunculture.io/dashboards/Standard/credit-history/#1--report-monthly-credit-history", 
+      "slicer_rows": 2,
+      "labels": {"credit_schedule.product_category": "Category"},
+      "slicers": ["credit_schedule.snapshot_selection", "credit_schedule.account_ref", "credit_schedule.tranche", "credit_schedule.product", "credit_schedule.discount", "credit_schedule.status_change", "credit_schedule.new_client", "credit_schedule.customer_id",
+                  "credit_schedule.end_month", "credit_schedule.product_category", "credit_schedule.region", "credit_schedule.status", "credit_schedule.month_started", "credit_schedule.exited_clients", "credit_schedule.account_id"],
+      "grid": {"Table 1": [224, 226, 1032, 482]},
+      "titles": {"83df4c70": "Table 1: Monthly credit history"}
+    },
+    "Receivables Aging Monthly": {"docs": "https://data.sunculture.io/dashboards/Standard/credit-history/#4--report-receivables-aging-monthly", 
+      "slicer_rows": 2,
+      "slicers": ["analysis_type.type", "credit_schedule.exited_clients", "credit_schedule.status", "credit_schedule.region", "credit_schedule.tranche", "credit_schedule.actual_amount_paid",
+                  "credit_schedule.end_month", "credit_schedule.product", "credit_schedule.status_change", "credit_schedule.snapshot_selection", "credit_schedule.transition_type", "credit_schedule.new_client"],
+      "grid": {"Table 1": [224, 226, 1032, 216], "Table 2": [224, 454, 1032, 254]},
+      "titles": {"323d6383": "Table 1: Receivables aging by month", "e71e1e21": "Table 2: Receivables aging movement by month"}
+    },
+    "Amortization Schedule": {"docs": "https://data.sunculture.io/dashboards/Standard/credit-history/#5--report-amortization-schedule", 
+      "slicer_rows": 2,
+      "slicers": ["credit_schedule.snapshot_selection", "credit_schedule.tranche", "credit_schedule.company_region", "credit_schedule.status_change", "credit_schedule.customer_names", "credit_schedule.status",
+                  "credit_schedule.end_month", "credit_schedule.account_ref", "credit_schedule.product", "credit_schedule.new_client", "credit_schedule.exited_clients"],
+      "grid": {"Table 1": [224, 226, 1032, 482]},
+      "titles": {"41c46f60": "Table 1: Amortization schedule by account"}
+    },
+    "Wallet Installment Payments": {
+      "slicers": ["installment_payments.paidDate", "installment_payments.Account ref", "installment_payments.Product", "installment_payments.Account Category", "installment_payments.SPV", "installment_payments.Account status"],
+      "height": 1001,
+      "column_shading": {"field": "installment_payments.aging_paid_parent", "colors": {"Advance": "#EAF5E1", "Arrears": "#FDF1DC", "Current": "#F1F2F0"}},
+      "sort_within": {"5e2a9c41": "Sum(CH.amtPaid)"},
+      "static_total": {"5e2a9c41": 216, "d0b3dcf9": 168},
+      "grid": {"Table 1": [224, 158, 1032, 269], "Table 2": [224, 439, 1032, 269], "Table 3": [224, 720, 1032, 269]},
+      "titles": {"69912cd6": "Table 1: Wallet installment payments by month and aging band", "5e2a9c41": "Table 2: Wallet installment payments by region", "d0b3dcf9": "Table 3: Wallet installment payments by account"}
+    },
+    "Credit & Unit Economics": {"docs": "https://data.sunculture.io/dashboards/Standard/credit-history/#10--report-credit--unit-economics", 
+      "slicers": ["credit_schedule.snapshot_selection", "credit_schedule.end_month", "credit_schedule.region", "credit_schedule.product_category", "credit_schedule.product", "credit_schedule.status_change"],
+      "grid": {"Chart 1": [224, 158, 510, 269], "Chart 2": [746, 158, 510, 269], "Table 1": [224, 439, 1032, 269]},
+      "titles": {"d716e8d6": "Chart 1: PAR 30, 60, 90 and 120 by month", "38ded144": "Chart 2: PAR 30 vs collection rate by month", "cf4d737d": "Table 1: Credit and unit economics by month"}
+    },
+    "MFR Analysis": {"docs": "https://data.sunculture.io/dashboards/Standard/credit-history/#11--report-credit-cohort-analysis", 
+      "slicer_rows": 1,
+      "slicers": ["credit_schedule.snapshot_selection", "credit_schedule.tranche", "credit_schedule.month_started", "credit_schedule.product", "credit_schedule.company_region", "credit_schedule.status", "credit_schedule.status_change", "credit_schedule.account_ref"],
+      "grid": {"Table 1": [224, 158, 216, 550], "Table 2": [452, 158, 396, 550], "Table 3": [860, 158, 396, 550]},
+      "titles": {"532e8e7f": "Table 1: New units by month joined", "10b8fe54": "Table 2: Expected amount by month joined and month", "a9913529": "Table 3: Payments by month joined and month"}
+    },
+    "Outstanding Receivables": {"docs": "https://data.sunculture.io/dashboards/Standard/credit-history/#6--report-outstanding-receivables", 
+      "slicer_rows": 2,
+      "slicers": ["credit_schedule.snapshot_selection", "credit_schedule.tranche", "credit_schedule.end_month", "credit_schedule.company_region", "credit_schedule.product",
+                  "credit_schedule.discount_name", "credit_schedule.status", "credit_schedule.status_change", "credit_schedule.month_started"],
+      "grid": {"Table 1": [224, 226, 630, 482], "Table 2": [866, 226, 390, 482]},
+      "titles": {"2054a520": "Table 1: Outstanding receivables by collection rate", "9d219a63": "Table 2: Gross outstanding receivables, collection rate < 50% and/or > 30 consecutive days unpaid"}
+    },
+    "Retention Rates": {"hidden": false, "tabs": [["< 30 Days", "Retention Rates"], ["< 60 Days", "Retention < 60 Days"], ["< 90 Days", "Retention < 90 Days"]], "docs": "https://data.sunculture.io/dashboards/Standard/credit-history/#8--report-retention-rates", "slicers": ["credit_schedule.month_started", "credit_schedule.status"], "keep": ["scExplainer"], "grid": {"scExplainer": [224, 154, 1032, 36], "Table 1": [224, 196, 1032, 250], "Table 2": [224, 458, 1032, 250]}, "titles": {"0305cc8a": "Table 1: Retention rate, < 30 days, by month joined", "337392cc": "Table 2: Accounts retained, < 30 days, by month joined"}},
+    "Retention < 60 Days": {"hidden": true, "tabs": [["< 30 Days", "Retention Rates"], ["< 60 Days", "Retention < 60 Days"], ["< 90 Days", "Retention < 90 Days"]], "docs": "https://data.sunculture.io/dashboards/Standard/credit-history/#8--report-retention-rates", "slicers": ["credit_schedule.month_started", "credit_schedule.status"], "keep": ["scExplainer"], "grid": {"scExplainer": [224, 154, 1032, 36], "Table 1": [224, 196, 1032, 250], "Table 2": [224, 458, 1032, 250]}, "titles": {"10d2640d": "Table 2: Accounts retained, < 60 days, by month joined", "c4d951d9": "Table 1: Retention rate, < 60 days, by month joined"}},
+    "Retention < 90 Days": {"hidden": true, "tabs": [["< 30 Days", "Retention Rates"], ["< 60 Days", "Retention < 60 Days"], ["< 90 Days", "Retention < 90 Days"]], "docs": "https://data.sunculture.io/dashboards/Standard/credit-history/#8--report-retention-rates", "slicers": ["credit_schedule.month_started", "credit_schedule.status"], "keep": ["scExplainer"], "grid": {"scExplainer": [224, 154, 1032, 36], "Table 1": [224, 196, 1032, 250], "Table 2": [224, 458, 1032, 250]}, "titles": {"11ace206": "Table 2: Accounts retained, < 90 days, by month joined", "c9e6918d": "Table 1: Retention rate, < 90 days, by month joined"}},
+    "Attrition Rates": {"hidden": false, "tabs": [["< 30 Days", "Attrition Rates"], ["< 60 Days", "Attrition < 60 Days"], ["< 90 Days", "Attrition < 90 Days"]], "docs": "https://data.sunculture.io/dashboards/Standard/credit-history/#9--report-attrition-rates", "slicers": ["credit_schedule.month_started", "credit_schedule.status"], "keep": ["scExplainer"], "grid": {"scExplainer": [224, 154, 1032, 36], "Table 1": [224, 196, 1032, 250], "Table 2": [224, 458, 1032, 250]}, "titles": {"2b07a901": "Table 1: Attrition rate, < 30 days, by month joined", "54f62fca": "Table 2: Accounts rolling into arrears, < 30 days, by month joined"}},
+    "Attrition < 60 Days": {"hidden": true, "tabs": [["< 30 Days", "Attrition Rates"], ["< 60 Days", "Attrition < 60 Days"], ["< 90 Days", "Attrition < 90 Days"]], "docs": "https://data.sunculture.io/dashboards/Standard/credit-history/#9--report-attrition-rates", "slicers": ["credit_schedule.month_started", "credit_schedule.status"], "keep": ["scExplainer"], "grid": {"scExplainer": [224, 154, 1032, 36], "Table 1": [224, 196, 1032, 250], "Table 2": [224, 458, 1032, 250]}, "titles": {"00de185c": "Table 2: Accounts rolling into arrears, < 60 days, by month joined", "4115ea14": "Table 1: Attrition rate, < 60 days, by month joined"}},
+    "Attrition < 90 Days": {"hidden": true, "tabs": [["< 30 Days", "Attrition Rates"], ["< 60 Days", "Attrition < 60 Days"], ["< 90 Days", "Attrition < 90 Days"]], "docs": "https://data.sunculture.io/dashboards/Standard/credit-history/#9--report-attrition-rates", "slicers": ["credit_schedule.month_started", "credit_schedule.status"], "keep": ["scExplainer"], "grid": {"scExplainer": [224, 154, 1032, 36], "Table 1": [224, 196, 1032, 250], "Table 2": [224, 458, 1032, 250]}, "titles": {"64ebe815": "Table 1: Attrition rate, < 90 days, by month joined", "e5eab70c": "Table 2: Accounts rolling into arrears, < 90 days, by month joined"}},
+    "Reactivation Rates": {"docs": "https://data.sunculture.io/dashboards/Standard/credit-history/#10--report-reactivation-rates", "slicers": ["credit_schedule.month_started", "credit_schedule.status"], "keep": ["scExplainer"], "grid": {"scExplainer": [224, 154, 1032, 36], "Table 1": [224, 196, 1032, 250], "Table 2": [224, 458, 1032, 250]}, "titles": {"40151868": "Table 2: Accounts reactivated, < 30 days, by month joined", "fc000788": "Table 1: Reactivation rate, < 30 days, by month joined"}}
+  }
+}

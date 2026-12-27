@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["credit_schedule","installment_payments","installment_schedules","accounts_mv","Last Refresh","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table credit_schedule
+ref table analysis_type
+ref table installment_payments
+ref table installment_schedules
+ref table accounts_mv
+ref table _Measures
+ref table Date
+ref table 'Last Refresh'
+
+ref cultureInfo en-US
+

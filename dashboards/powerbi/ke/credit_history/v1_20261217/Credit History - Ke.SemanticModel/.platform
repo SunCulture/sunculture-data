@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Credit History - Ke"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "82c7138b-202f-483e-b278-a77751baa28c"
+  }
+}

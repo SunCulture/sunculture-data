@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "c1b83f740c30613cec37",
+  "displayName": "Retention Rates",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

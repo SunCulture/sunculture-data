@@ -1,0 +1,165 @@
+table Date
+	lineageTag: ee40982b-75ba-4ab1-b0fa-7193e0733fad
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: f83be154-944c-4a5f-89e0-3eeb58cb2f61
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: b5d7eae4-2ba6-4818-ac02-42401aea0324
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column Quarter
+		dataType: string
+		lineageTag: 42baf747-36d7-465a-a4b9-f4e751e1635b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	column MonthNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: da8949cf-7eb3-4782-9b23-23afcf641695
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNo]
+
+	column Month
+		dataType: string
+		lineageTag: 65f245e3-7226-4677-8c46-c5eda4de6d21
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: MonthNo
+
+	column 'Month Short'
+		dataType: string
+		lineageTag: 8bc5f928-11df-45c7-bc60-bde71beb53ca
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Short]
+
+	column MonthYear
+		dataType: string
+		lineageTag: 1ce88322-1533-48ef-bdfd-e068551a94fb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthYear]
+		sortByColumn: 'Year Month Sort'
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: b6903534-8dcf-4418-a453-a061d3e756a9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+		sortByColumn: 'Year Month Sort'
+
+	column 'Year Month Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6e378e2a-1d6c-458b-9993-9202077933ce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month Sort]
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: fcd11dd0-f01d-44e7-b02a-c74f270782a8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day]
+
+	column WeekNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 9417c7fe-b15a-40d3-bbfa-9cb58a6a8685
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [WeekNo]
+
+	column YearWeekNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 2707ee4b-132e-464b-951a-1a82d8818c03
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearWeekNo]
+
+	column Weekday
+		dataType: string
+		lineageTag: 2d5b1b36-28fd-4d5f-a443-59b8b8a3d721
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+		sortByColumn: WeekdayNo
+
+	column WeekdayNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d7a984dd-5f49-4e30-8aa4-1c7f438a64e6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [WeekdayNo]
+
+	column StartofMonth
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 58d5e596-e651-40bf-93a3-749a30756dac
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StartofMonth]
+
+	column EndofMonth
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 259f51b1-aec9-4571-99f1-6cce04b1997a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [EndofMonth]
+
+	column IsLast30WorkDays
+		dataType: int64
+		formatString: 0
+		lineageTag: ab5467b1-0f2b-4ea3-83ed-3ad268bd7211
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [IsLast30WorkDays]
+
+	partition Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(DATE(YEAR(MIN(credit_schedule[end_month])), 1, 1), EOMONTH(MAX(TODAY(), MAX(credit_schedule[end_month])), 0)),
+				    "Year", YEAR([Date]),
+				    "Quarter", "Qtr " & QUARTER([Date]),
+				    "MonthNo", MONTH([Date]),
+				    "Month", FORMAT([Date], "MMMM"),
+				    "Month Short", FORMAT([Date], "MMM"),
+				    "MonthYear", FORMAT([Date], "MMM-YYYY"),
+				    "Year Month", FORMAT([Date], "mmm yyyy"),
+				    "Year Month Sort", YEAR([Date]) * 100 + MONTH([Date]),
+				    "Day", DAY([Date]),
+				    "WeekNo", WEEKNUM([Date], 2),
+				    "YearWeekNo", YEAR([Date]) * 100 + WEEKNUM([Date], 2),
+				    "Weekday", FORMAT([Date], "ddd"),
+				    "WeekdayNo", WEEKDAY([Date], 2),
+				    "StartofMonth", EOMONTH([Date], -1) + 1,
+				    "EndofMonth", EOMONTH([Date], 0),
+				    "IsLast30WorkDays", IF([Date] >= TODAY() - 29 && WEEKDAY([Date], 2) <= 6, 1, 0)
+				)
+

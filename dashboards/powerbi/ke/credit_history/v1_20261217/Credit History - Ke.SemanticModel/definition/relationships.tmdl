@@ -1,0 +1,16 @@
+relationship 0c613321-bbbb-3b9e-c618-42148a575856
+	fromColumn: installment_payments.instalmentScheduleId
+	toColumn: installment_schedules.id
+
+relationship AutoDetected_2492c494-f132-4389-9bf0-ea7473c52308
+	fromColumn: credit_schedule.account_id
+	toColumn: accounts_mv.account_id
+
+relationship 4005710d-949f-d76d-8a17-54b1719dd302
+	fromColumn: installment_payments.accountId
+	toColumn: accounts_mv.account_id
+
+relationship d063a31a-31b1-4902-a738-2aa60bcc8be3
+	fromColumn: credit_schedule.end_month
+	toColumn: Date.Date
+

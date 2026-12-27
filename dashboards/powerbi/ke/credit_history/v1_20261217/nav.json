@@ -1,0 +1,21 @@
+{
+  "font_size": 8,
+  "sections": [
+    {"label": null, "pages": [{"page": "Monthly Credit History", "icon": "grid"}]},
+    {"label": "PORTFOLIO", "pages": [
+      {"page": "Credit & Unit Economics", "icon": "trending-up"},
+      {"page": "MFR Analysis", "icon": "bar-chart"},
+      {"page": "Outstanding Receivables", "icon": "receipt"},
+      {"page": "Receivables Aging Monthly", "icon": "calendar"}
+    ]},
+    {"label": "COLLECTIONS", "pages": [
+      {"page": "Wallet Installment Payments", "icon": "wallet"},
+      {"page": "Amortization Schedule", "icon": "file-text"}
+    ]},
+    {"label": "COHORT RATES", "pages": [
+      {"page": "Retention Rates", "also": ["Retention < 60 Days", "Retention < 90 Days"], "icon": "shield-check"},
+      {"page": "Attrition Rates", "also": ["Attrition < 60 Days", "Attrition < 90 Days"], "icon": "alert-triangle"},
+      {"page": "Reactivation Rates", "icon": "undo"}
+    ]}
+  ]
+}
