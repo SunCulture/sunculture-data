@@ -9,8 +9,11 @@ nav.json lists the sidebar sections in order; every page in the report must appe
         {"label": null,          "pages": [{"page": "Overview", "icon": "grid"}]},
         {"label": "ENGINEERING", "pages": [{"page": "Installations", "icon": "wrench"}, ...]}
     ],
-     "font_size": 10}                 optional: button text size in pt (default 10)
-A page entry may also have "label": the button text when the page name is too long for the sidebar.
+     "font_size": 10,                 optional: button text size in pt (default 10)
+     "step": 34}                      optional: button pitch in px (default 34; tightened automatically, down to 28,
+                                      when the buttons would run past the shortest page)
+A page entry may also have "also": [page names], hidden pages reached from it (e.g. by tab buttons) on which its button
+stays highlighted, and "label": the button text when the page name is too long for the sidebar.
 Icons are the file names in ../_templates/assets/nav-icons/ (without .svg).
 
 Safe to run again: it deletes and redraws the nav* visuals. On a page that has no sidebar yet it also moves the page's
@@ -86,11 +89,11 @@ def label(name, text, y):
                        "visualContainerObjects": bare()}}
 
 
-def button(idx, page_name, icon, target, y, active, font_size=10):
+def button(idx, page_name, icon, target, y, active, font_size=10, btn_h=BTN_H):
     img = {"image": {"name": lit(f"'{icon}'"), "url": res(f"nav-{icon}-{'on' if active else 'dim'}.svg"), "scaling": lit("'Normal'")}}
     vco = bare()
     vco["visualLink"] = [{"properties": {"show": lit("true"), "type": lit("'PageNavigation'"), "navigationSection": lit(f"'{target}'")}}]
-    return {"$schema": VC, "name": f"navButton{idx:02d}", "position": {"x": BTN_X, "y": y, "z": 80 + idx, "width": BTN_W, "height": BTN_H, "tabOrder": 80 + idx},
+    return {"$schema": VC, "name": f"navButton{idx:02d}", "position": {"x": BTN_X, "y": y, "z": 80 + idx, "width": BTN_W, "height": btn_h, "tabOrder": 80 + idx},
             "visual": {"visualType": "actionButton",
                        "objects": {
                            "icon": [{"properties": {"show": lit("true")}},
@@ -141,6 +144,9 @@ def main(report_dir, config_path):
     hidden = {n for n, p in pid.items() if J(os.path.join(pages_dir, p, "page.json")).get("visibility") == "HiddenInViewMode"}
     listed = [e["page"] for s in sections for e in s["pages"]]
     missing, unknown = set(pid) - set(listed) - hidden, set(listed) - set(pid)
+    also = {n for s in sections for e in s["pages"] for n in e.get("also", [])}
+    if also - hidden:
+        sys.exit(f"\"also\" is for hidden pages of the report; not hidden or not found: {sorted(also - hidden)}")
     dupes = {n for n in listed if listed.count(n) > 1}
     if missing or unknown or dupes:
         sys.exit(f"nav.json does not match the report. Not in nav.json: {sorted(missing)}; not in report: {sorted(unknown)}; listed twice: {sorted(dupes)}")
@@ -174,6 +180,13 @@ def main(report_dir, config_path):
     pkg["items"] += [{"name": n, "path": n, "type": "Image"} for n in new_items]
     W(rep_path, rep)
 
+    # button pitch: from nav.json, else the default, tightened so the sidebar fits the shortest page
+    n_btn = sum(len(s["pages"]) for s in sections)
+    n_lab = sum(1 for s in sections if s.get("label"))
+    min_h = min(J(os.path.join(pages_dir, p, "page.json")).get("height", 720) for p in pid.values())
+    step = cfg.get("step") or max(28, min(STEP, (min_h - 8 - FIRST_Y - 34 * n_lab) // max(n_btn, 1)))
+    btn_h = min(BTN_H, step - 4)
+
     for page_name, page_id in pid.items():
         page_path = os.path.join(pages_dir, page_id, "page.json")
         page = J(page_path)
@@ -194,17 +207,17 @@ def main(report_dir, config_path):
                 nav.append(label(f"navLabel{len(nav):02d}", s["label"], y))
                 y += 22
             for e in s["pages"]:
-                active = e["page"] == page_name
-                nav.append(button(idx, e.get("label", e["page"]), e["icon"], pid[e["page"]], y, active, font_size))
+                active = page_name == e["page"] or page_name in e.get("also", [])
+                nav.append(button(idx, e.get("label", e["page"]), e["icon"], pid[e["page"]], y, active, font_size, btn_h))
                 if active:
-                    nav.append(shape("navActiveBar", BTN_X, y + 6, 3, BTN_H - 12, 200, ACCENT, radius=2))
-                y += STEP
+                    nav.append(shape("navActiveBar", BTN_X, y + 6, 3, btn_h - 12, 200, ACCENT, radius=2))
+                y += step
                 idx += 1
         for v in nav:
             W(os.path.join(vdir, v["name"], "visual.json"), v)
         if y > height:
             print(f"warning: {page_name}: sidebar ends at y={y}, below the page height {height}")
-    print(f"sidebar drawn on {len(pid)} pages ({idx} buttons, ends at y={y})")
+    print(f"sidebar drawn on {len(pid)} pages ({idx} buttons, {step} px apart, ends at y={y})")
 
 
 if __name__ == "__main__":

@@ -91,7 +91,7 @@ The brand font, **Circular Std**, cannot be used: the Power BI Service renders o
 
 The manual asks for succinct, grounded, UK-English copy. On a dashboard that means:
 
-- Titles say what is shown, in sentence case, with the period: "Units sold by region · MTD". No "Chart 7:" prefixes on charts.
+- Titles say what is shown, in sentence case, with the period: "Units sold by region · MTD". Charts and tables are numbered per page: "Chart 1: …", "Table 1: …" (`_scripts/number_titles.py`).
 - Tables and matrices are numbered per page, top to bottom then left to right, so people can refer to them: "Table 1: Sales by supervisor".
 - Short words: "use", not "utilise"; "Refunds", not "Refund Transactions Summary".
 - UK spelling: "colour", "programme", "analyse".

@@ -43,7 +43,7 @@ The checklist every SunCulture dashboard is built and reviewed against. Claude u
 
 - [ ] Theme: `_templates/themes/sunculture.json`; layout, logo and colour rules in `_templates/BRAND.md` (no per-visual colour overrides unless they encode meaning).
 - [ ] One canvas size across all pages: **1280 × 720** (vertical scroll allowed).
-- [ ] Multi-page dashboards: the **navigation sidebar** on every page (`BRAND.md`, built with `_scripts/sidebar_nav.py` from a `nav.json` next to the `.pbip`), with a button for every page and the current page highlighted. No old menu buttons, page-tab button rows or navigation bookmarks.
+- [ ] Multi-page dashboards: the **navigation sidebar** on every page (`BRAND.md`, built with `_scripts/sidebar_nav.py` from a `nav.json` next to the `.pbip`), with a button for every page and the current page highlighted. No old menu buttons, page-tab button rows or navigation bookmarks. Exception: variants of one page (e.g. < 30 / < 60 / < 90 days) can share one sidebar button, with the other variants hidden and reached by `tabs` buttons (`_scripts/layout.py`).
 - [ ] After adding, removing or renaming a page: update `nav.json` and rerun the tool, so the sidebar matches the pages.
 - [ ] Chart colours in theme order; one series = slot 1; status colours only with icon + label.
 - [ ] KPI card values shown in full with thousands separators (display units *None*), not "1.04K"; no visual-level decimal overrides that differ from the number-format rule.
@@ -51,7 +51,7 @@ The checklist every SunCulture dashboard is built and reviewed against. Claude u
 - [ ] **≤ 6 slicers per page.** Everything else goes in the filter pane or a drill-through page.
 - [ ] ≤ ~20 visuals per page.
 - [ ] Page order: Overview → analysis pages → detail/drill-through pages.
-- [ ] Every visual has a plain-language title; no "Chart 7:" prefixes on charts. Tables and matrices are numbered per page ("Table 1: …", top to bottom, left to right).
+- [ ] Every visual has a plain-language title; charts and tables are numbered per page ("Chart 1: …", "Table 1: …", top to bottom, left to right; `_scripts/number_titles.py`).
 - [ ] A "Last refreshed" card on the overview page.
 - [ ] No images or icons loaded from external URLs.
 - [ ] No unused custom visuals embedded.

@@ -127,7 +127,7 @@ for pg, vis in pages:
         t = v.get("visual", {}).get("visualType")
         tt = v.get("visual", {}).get("visualContainerObjects", {}).get("title", [{}])
         txt = (tt[0].get("properties", {}).get("text", {}).get("expr", {}).get("Literal", {}).get("Value") or "").strip("'") if tt else ""
-        if t in chart_types and re.match(r"(chart|table)\s*\d", txt, re.I):
+        if t in chart_types and not re.match(r"chart\s*\d+\s*:", txt, re.I):
             titles.append(f"{pg['displayName']}: {txt}")
         if t in ("pivotTable", "tableEx") and txt and not re.match(r"Table \d+: ", txt):
             titles.append(f"{pg['displayName']}: {txt}")
@@ -190,7 +190,7 @@ checks = [
     ("≤ 6 slicers per page", all(n <= 6 for n in slicers.values()), names(f"{k} ({v})" for k, v in slicers.items() if v > 6)),
     ("≤ ~20 visuals per page (sidebar not counted)", all(n <= 20 for n in nonnav.values()), names(f"{k} ({v})" for k, v in nonnav.items() if v > 20)),
     ('"Last refreshed" card', refreshed, ""),
-    ("Titles: tables numbered, charts not", not titles, names(titles, 6)),
+    ("Titles: charts and tables numbered per page", not titles, names(titles, 6)),
     ("No dual-axis charts", not dual_axis, names(dual_axis)),
     ("No images from external URLs", not ext_urls, names(ext_urls, 4)),
     ("No unused custom visuals", not unused_cv, names(unused_cv)),

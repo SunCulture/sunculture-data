@@ -20,16 +20,16 @@ SunCulture Power BI dashboards, saved as **Power BI projects (.pbip)** so the re
 
 Dashboards committed as `.pbip` projects. Each folder's README has its purpose, review and pages; its CHANGELOG has the history.
 
-| # | Dashboard | Country | Folder | Status |
-|---|---|---|---|---|
-| 1 | Credit History - Ke | Ke | [`ke/payg/credit_history_v2/`](ke/payg/credit_history_v2/README.md) | Rebuilt, under review |
-| 2 | Credit History - Ug | Ug | [`ug/credit_history/v1_20261217/`](ug/credit_history/v1_20261217/README.md) | Rebuilt, reviewed in Desktop |
-| 3 | PAYG Dashboard - Ke | Ke | [`ke/payg/payg_v2/`](ke/payg/payg_v2/README.md) | Prototype (README only; `.pbip` not yet committed) |
-| 4 | Sales Dashboard - Ug | Ug | [`ug/sales/v2_20261124/`](ug/sales/v2_20261124/Readme.md) | In build |
-| 5 | Operations Dashboard - KE | Ke | [`ke/ops/operations_v2/`](ke/ops/operations_v2/README.md) | Rebuilt |
-| 6 | Carbon Dashboard - KE | Ke | [`ke/carbon/carbon_v2/`](ke/carbon/carbon_v2/README.md) | Rebuilt; replaces the 3 reports in `ke/carbon/carbon_v1/` |
-| 7 | RBF Sales Tracker | Ke, Ug | [`global/rbf/rbf_sales_tracker_v2/`](global/rbf/rbf_sales_tracker_v2/README.md) | Rebuilt |
-| 8 | ESG Dashboard | Global | [`esg/`](esg/README.md) | Built, not published |
+| #   | Dashboard                 | Country | Folder                                                                          | Status                                                    |
+| --- | ------------------------- | ------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| 1   | Credit History - Ke       | Ke      | [`ke/credit_history/v1_20261217/`](ke/credit_history/v1_20261217/README.md)     | Rebuilt, under review                                     |
+| 2   | Credit History - Ug       | Ug      | [`ug/credit_history/v1_20261217/`](ug/credit_history/v1_20261217/README.md)     | Rebuilt, reviewed in Desktop                              |
+| 3   | PAYG Dashboard - Ke       | Ke      | [`ke/payg/payg_v2/`](ke/payg/payg_v2/README.md)                                 | Prototype (README only; `.pbip` not yet committed)        |
+| 4   | Sales Dashboard - Ug      | Ug      | [`ug/sales/v2_20261124/`](ug/sales/v2_20261124/Readme.md)                       | In build                                                  |
+| 5   | Operations Dashboard - KE | Ke      | [`ke/ops/operations_v2/`](ke/ops/operations_v2/README.md)                       | Rebuilt                                                   |
+| 6   | Carbon Dashboard - KE     | Ke      | [`ke/carbon/carbon_v2/`](ke/carbon/carbon_v2/README.md)                         | Rebuilt; replaces the 3 reports in `ke/carbon/carbon_v1/` |
+| 7   | RBF Sales Tracker         | Ke, Ug  | [`global/rbf/rbf_sales_tracker_v2/`](global/rbf/rbf_sales_tracker_v2/README.md) | Rebuilt                                                   |
+| 8   | ESG Dashboard             | Global  | [`esg/`](esg/README.md)                                                         | Built, not published                                      |
 
 Add a row here when a new dashboard is committed.
 
@@ -46,7 +46,7 @@ powerbi/
     └── <dashboard>_v2/         rebuilt .pbip project + README.md + CHANGELOG.md
 ```
 
-New versions use dated folders, e.g. `ug/credit_history/v1_20261217/` holds `Credit History - Ug.pbip`. Older dashboards keep `<dashboard>_v1/` (original `.pbix`) and `<dashboard>_v2/` (rebuilt `.pbip`), e.g. `ke/payg/credit_history_v2/`.
+New versions use dated folders, e.g. `ug/credit_history/v1_20261217/` holds `Credit History - Ug.pbip`. Older dashboards keep `<dashboard>_v1/` (original `.pbix`) and `<dashboard>_v2/` (rebuilt `.pbip`), e.g. `ke/payg/payg_v2/`.
 
 ## Inside a .pbip project
 
@@ -75,12 +75,12 @@ Credit History - Ke.SemanticModel/       the model: data, measures, relationship
 
 `_templates/` (details in [`_templates/README.md`](_templates/README.md)):
 
-| Path | Use |
-|---|---|
-| `BRAND.md` | Layout (1280 canvas, header, sidebar), colours, type, writing |
-| `STANDARDS.md` | Build and review checklist; cite its items in reviews |
-| `themes/sunculture.json` | Report theme (brand palette, Segoe UI) |
-| `assets/` | Logo, header image, sidebar icons |
+| Path                     | Use                                                           |
+| ------------------------ | ------------------------------------------------------------- |
+| `BRAND.md`               | Layout (1280 canvas, header, sidebar), colours, type, writing |
+| `STANDARDS.md`           | Build and review checklist; cite its items in reviews         |
+| `themes/sunculture.json` | Report theme (brand palette, Segoe UI)                        |
+| `assets/`                | Logo, header image, sidebar icons                             |
 
 ## Scripts
 
@@ -115,10 +115,10 @@ List tables get a `#` column. History goes in `CHANGELOG.md`, not the README.
 
 ## What goes in git
 
-| Commit | Ignored (root `.gitignore`) |
-|---|---|
-| `*.pbip`, `*.Report/`, `*.SemanticModel/` (definitions, `StaticResources/`, `.platform`, `.pbi/editorSettings.json`) | `*.pbix`: data included, often over GitHub's 100 MB limit, binary diffs |
-| `README.md`, `CHANGELOG.md`, `review/`, `nav.json`, `layout.json`, `_scripts/` | `_scripts/.lib/` (downloaded libraries) |
-| | `.pbi/cache.abf` (loaded data, contains customer PII), `.pbi/localSettings.json` |
+| Commit                                                                                                               | Ignored (root `.gitignore`)                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `*.pbip`, `*.Report/`, `*.SemanticModel/` (definitions, `StaticResources/`, `.platform`, `.pbi/editorSettings.json`) | `*.pbix`: data included, often over GitHub's 100 MB limit, binary diffs          |
+| `README.md`, `CHANGELOG.md`, `review/`, `nav.json`, `layout.json`, `_scripts/`                                       | `_scripts/.lib/` (downloaded libraries)                                          |
+|                                                                                                                      | `.pbi/cache.abf` (loaded data, contains customer PII), `.pbi/localSettings.json` |
 
-Keep master copies of the `.pbix` originals in the team's shared storage. Credentials are never stored in a project, but tables made with *Enter data* keep their rows in the TMDL, so check them for personal data before committing.
+Keep master copies of the `.pbix` originals in the team's shared storage. Credentials are never stored in a project, but tables made with _Enter data_ keep their rows in the TMDL, so check them for personal data before committing.

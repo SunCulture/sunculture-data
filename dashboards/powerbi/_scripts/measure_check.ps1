@@ -6,11 +6,15 @@
 .PARAMETER Query
   Extra DAX queries to run and print (e.g. "EVALUATE VALUES(schedule[snapshot_selection])").
 
+.PARAMETER QueryOnly
+  Skip the measure scan; run only -Query and print each query's time (for comparing a slow measure with a rewrite).
+
 .EXAMPLE
   .\measure_check.ps1 -Title "Credit History"
   .\measure_check.ps1 -Port 58574 -Query "EVALUATE VALUES('Last Refresh1'[Date])"
+  .\measure_check.ps1 -Title "Sales Dashboard - Ug(v2)" -QueryOnly -Query $old, $new
 #>
-param([int]$Port, [string]$Title, [string[]]$Query, [switch]$All)
+param([int]$Port, [string]$Title, [string[]]$Query, [switch]$All, [switch]$QueryOnly)
 . "$PSScriptRoot\_common.ps1"
 Import-Adomd
 $c = New-Object Microsoft.AnalysisServices.AdomdClient.AdomdConnection("Data Source=localhost:$(Resolve-Port $Port $Title)")
@@ -22,6 +26,13 @@ function Invoke-Dax($dax) {
     $r.Close(); , $l
 }
 
+if ($QueryOnly) {
+    foreach ($q in $Query) {
+        $sw = [Diagnostics.Stopwatch]::StartNew(); $r = Invoke-Dax $q
+        "`n$q`n($($sw.ElapsedMilliseconds) ms)"; $r | Format-Table -AutoSize | Out-String -Width 250
+    }
+    $c.Close(); return
+}
 $tables = @{}; foreach ($t in (Invoke-Dax 'SELECT [ID], [Name] FROM $SYSTEM.TMSCHEMA_TABLES')) { $tables[$t.ID] = $t.Name }
 $measures = Invoke-Dax 'SELECT [TableID], [Name], [DisplayFolder] FROM $SYSTEM.TMSCHEMA_MEASURES'
 $res = foreach ($m in ($measures | Sort-Object DisplayFolder, Name)) {

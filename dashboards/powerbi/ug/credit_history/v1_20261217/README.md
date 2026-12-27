@@ -190,4 +190,4 @@ Refresh time: about 30 minutes in Desktop (2026-12-17). Reads: `schedule` 3.09 G
 3. [`_templates/BRAND.md`](../../../_templates/BRAND.md): layout, colours, sidebar
 4. [`layout.json`](layout.json) and [`nav.json`](nav.json): the page layout (slicers kept per page, titles, grid) and the sidebar; apply with `_scripts/layout.py` and `_scripts/sidebar_nav.py`
 5. [`_scripts/README.md`](../../../_scripts/README.md): the review, cleanup, layout and check scripts used for this review
-6. Ke equivalent: [`ke/payg/credit_history_v2`](../../../ke/payg/credit_history_v2/README.md)
+6. Ke equivalent: [`ke/credit_history/v1_20261217`](../../../ke/credit_history/v1_20261217/README.md)

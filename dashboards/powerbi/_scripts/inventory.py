@@ -91,6 +91,8 @@ res = [i["name"] for pk in rep.get("resourcePackages", []) if pk["name"] == "Reg
 P(f"- Registered resources: {len(res)}")
 pane = rep.get("objects", {}).get("outspacePane", [{}])[0].get("properties", {})
 P(f"- Filter pane: visible={lit(pane.get('visible'))} expanded={lit(pane.get('expanded'))}")
+for f in rep.get("filterConfig", {}).get("filters", []):   # they apply to every page: check them before calling a page unfiltered
+    P(f"- Report filter (all pages): {field_name(f.get('field'))}" + (f" = {where_text(f)}" if "filter" in f else " (no condition)"))
 P(f"- Landing page: {pname.get(pmeta.get('landingPageName'), pmeta.get('landingPageName'))}\n")
 
 P("## Pages\n\n| # | Page | Size | Hidden | Visuals | Slicers | Page filters | Types |\n|---|---|---|---|---|---|---|---|")

@@ -8,6 +8,7 @@ A "measure" card can name a boolean "flag" column: its detail page is filtered t
 listed in "detail_tiles" (e.g. # Accounts, # Customers) count exactly that card's rows; stage pages use the stage filter.
 A card's optional "short" label is shown on the overview card (long labels overflow); the detail page and tooltip keep "label".
 A card with "detail": false is display-only (no button, no detail page).
+"country" (header, default Kenya), "region_column" (default region), "sort_column" (detail table, default sale_date).
 "card_border": false turns off the tile border on every generated card (omit to keep the template card's).
 "detail_page_filters" adds open page filters (Filters pane) to every detail page, e.g. Account Status.
 A transparent button over each card opens its detail page: header, Back button, the filter row, a units card, units by
@@ -99,7 +100,7 @@ def chrome(subtitle, height):
         if n.startswith(("nav", "hdr")):
             v = tv(n)
             if n == "hdrTitle":
-                v["visual"]["objects"]["general"][0]["properties"]["paragraphs"][1]["textRuns"][0]["value"] = f"Kenya \u00b7 {subtitle}"
+                v["visual"]["objects"]["general"][0]["properties"]["paragraphs"][1]["textRuns"][0]["value"] = f"{C.get('country', 'Kenya')} \u00b7 {subtitle}"
             if n in ("navBackground", "navDivider"):
                 v["position"]["height"] = height
             out.append(v)
@@ -211,11 +212,11 @@ for did, c in details:
     vs.append(place(back, "dBack", 808, 22, 104, 28, 5))
     vs.append(card_visual("dCard", measure, c["label"] + " (units)", 224, 158, 1032, 104, 14000, extra=C.get("detail_tiles", [])))
     vs.append(bar("dByProduct", "product", "Product", measure, "Units by Product", 224, 276, 512, 236, 16000))
-    vs.append(bar("dByRegion", "region", "Region", measure, "Units by Region", 744, 276, 512, 236, 16001))
+    vs.append(bar("dByRegion", C.get("region_column", "region"), "Region", measure, "Units by Region", 744, 276, 512, 236, 16001))
     tb = tv(C["templates"]["table"])
     cols = C["column_sets"][c.get("columns", "default")]
     tb["visual"]["query"] = {"queryState": {"Values": {"projections": [proj(col(k), lab) for k, lab in cols] + [proj(mea(measure), "Units")]}},
-                             "sortDefinition": {"sort": [{"field": col("sale_date"), "direction": "Descending"}]}}
+                             "sortDefinition": {"sort": [{"field": col(C.get("sort_column", "sale_date")), "direction": "Descending"}]}}
     strip(tb); title(tb, f"Table 1: {c['label']}: accounts")
     vs.append(place(tb, "dTable", 224, 522, 1032, 440, 17000))
     filters = copy.deepcopy(base_filters) + ([stage_filter("dStage", c["stages"])] if "stages" in c else []) \

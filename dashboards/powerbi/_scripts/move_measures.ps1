@@ -103,10 +103,19 @@ foreach ($cu in $m.Cultures) {
 }
 "Q&A bindings repointed: $nq"
 
-# 5. measure-holder tables left empty
+# 5. measure-holder tables left empty: no measures and no columns, or only the placeholder column of a calculated
+#    table Row("Column", BLANK()) with no relationships (the report repoint below stops if anything still uses it)
 foreach ($t in @($m.Tables)) {
-    if ($t.Name -ne '_Measures' -and $t.Measures.Count -eq 0 -and @($t.Columns | Where-Object { $_.Type -ne 'RowNumber' }).Count -eq 0) { [void]$m.Tables.Remove($t); "dropped empty table $($t.Name)" }
+    if ($t.Name -eq '_Measures' -or $t.Measures.Count -ne 0) { continue }
+    $cols = @($t.Columns | Where-Object { $_.Type -ne 'RowNumber' })
+    $src = @($t.Partitions | ForEach-Object { [string]$_.Source.Expression }) -join ''
+    $placeholder = $cols.Count -eq 1 -and $cols[0].Name -eq 'Column' -and $src -match '^\s*Row\s*\(\s*"Column"\s*,\s*BLANK\s*\(\s*\)\s*\)\s*$' -and
+        -not @($m.Relationships | Where-Object { $_.FromTable.Name -eq $t.Name -or $_.ToTable.Name -eq $t.Name })
+    if ($cols.Count -eq 0 -or $placeholder) { [void]$m.Tables.Remove($t); "dropped empty table $($t.Name)" }
 }
+# Q&A entries bound to tables no longer in the model
+$nd = Remove-StaleQnA $m
+if ($nd) { "Q&A entries for dropped tables removed: $nd" }
 
 # 6. report, then model
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ('move_measures_' + [guid]::NewGuid().ToString('N').Substring(0, 8))
