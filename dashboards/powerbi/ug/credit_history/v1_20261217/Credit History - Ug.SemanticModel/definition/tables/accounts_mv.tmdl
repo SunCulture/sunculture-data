@@ -1261,6 +1261,23 @@ table accounts_mv
 
 		annotation SummarizationSetBy = Automatic
 
+	column isRefurb
+		dataType: int64
+		formatString: 0
+		lineageTag: 5202db5a-30b0-4e89-8f62-a068fb9bea94
+		summarizeBy: sum
+		sourceColumn: isRefurb
+
+		annotation SummarizationSetBy = Automatic
+
+	column RM
+		dataType: string
+		lineageTag: 12514ed8-02c4-4821-896a-3b4c8d1e27a8
+		summarizeBy: none
+		sourceColumn: RM
+
+		annotation SummarizationSetBy = Automatic
+
 	partition accounts_mv = m
 		mode: import
 		source =

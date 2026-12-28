@@ -1092,8 +1092,8 @@ table credit_schedule
 
 		annotation SummarizationSetBy = User
 
-	/// TRUE for months up to the plan's last installment (end_date). PAYG Overview's Schedules table only had installment months, so the transition measures count these rows only.
-	column is_within_plan = NOT ISBLANK(credit_schedule[end_date]) && credit_schedule[monthly_installment_date] <= credit_schedule[end_date]
+	/// TRUE for months up to the plan's last installment (end_date). PAYG Overview's Schedules table only had installment months, so the transition measures count these rows only. Months due after the copy was taken (as_of) are left out: the month-end copy stores them as 0 days late, which would count as retained or reactivated.
+	column is_within_plan = NOT ISBLANK(credit_schedule[end_date]) && credit_schedule[monthly_installment_date] <= credit_schedule[end_date] && credit_schedule[monthly_installment_date] <= credit_schedule[as_of]
 		lineageTag: 3e199ddf-5dbc-4d08-912c-c14c72739377
 		summarizeBy: none
 

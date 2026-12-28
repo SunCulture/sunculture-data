@@ -176,7 +176,7 @@ Smaller model and faster refresh; all steps change this dashboard's own queries,
 
 ## Cohort rate measures
 
-Display folder *Transitions*. Rows are the month joined, columns the months since each installment month. Scope: month-end copy, Kenya, from the first to the last installment month of the plan. These pages always use the month-end copy, so they have no Snapshot slicer.
+Display folder *Transitions*. Rows are the month joined, columns the months since each installment month. Scope: month-end copy, Kenya, from the first to the last installment month of the plan, leaving out installments due after the snapshot date. These pages always use the month-end copy, so they have no Snapshot slicer.
 
 | # | Measure | Counts account-months where |
 |---|---|---|

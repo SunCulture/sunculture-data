@@ -209,12 +209,11 @@ table installment_payments
 		annotation SummarizationSetBy = Automatic
 
 	column amtPaid = installment_payments[amtPaid Ledger]-installment_payments[amtRefund]
+		formatString: #,0
 		lineageTag: 946c5097-9243-4416-9d87-2e4eaada8bec
 		summarizeBy: sum
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column payment_sequence = RELATED(installment_schedules[paymentSequence])
 		formatString: 0

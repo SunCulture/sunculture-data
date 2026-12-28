@@ -45,7 +45,12 @@
 - **Added** a Total row that stays visible under Tables 2 and 3, and light backgrounds on all three tables: Advance green, Arrears amber, Current grey.
 - **Added** a COHORT ANALYSIS sidebar section: Retention Rates, Attrition Rates and Reactivation Rates, with "< 30 / < 60 / < 90 Days" buttons on the first two (7 pages, 4 of them hidden and opened by the buttons).
 - **Added** 15 measures in `_Measures` (display folder Transitions), with the Ke definitions for Uganda, and the columns `credit_schedule[months_from_installment_to_current]` and `credit_schedule[is_within_plan]`.
-- **Added** one condition the Ke measures do not have: installments due after the snapshot date are left out. The month-end copy stores them as 0 days late, so December 2026 (snapshot 30 November) would have shown 263 reactivations, against 1–21 in other months.
+- **Added** one condition the Ke measures did not have (added there on 2026-12-28): installments due after the snapshot date are left out. The month-end copy stores them as 0 days late, so December 2026 (snapshot 30 November) would have shown 263 reactivations, against 1–21 in other months.
 - **Fixed** the Region slicer on 7 pages (2 hidden): it listed only a blank, because `credit_schedule[region]` is empty on every Uganda row. It now uses `accounts_mv[Region]` (Central, Eastern, Northern, Western).
 - **Changed** chart titles to numbered ones ("Chart 1: …").
 - **Fixed** the column header "Month paid (insatllaments)" → "Month paid (installments)".
+
+## 2026-12-28 – Whole numbers on Wallet Installment Payments
+
+- **Changed** the paid amounts (`installment_payments[amtPaid]`) to whole numbers with thousands separators, in all three tables and the Total rows. They had no number format, so decimals showed.
+- **Changed** the account count and share in Table 1 to 0 decimals, as in Ke.

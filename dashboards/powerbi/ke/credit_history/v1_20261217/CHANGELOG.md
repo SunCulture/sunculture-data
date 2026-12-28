@@ -34,3 +34,12 @@
 - **Changed** the links to each page's documentation on data.sunculture.io to a "Documentation" button in the header (9 links, now also on the 60 and 90 day pages).
 - **Changed** titles to sentence case, numbered per page; months run newest first in tables and slicers.
 - **Removed** old headers, page and tab buttons, refresh cards, 11 bookmarks, 15 images, and 49 filter cards and sorts on missing fields.
+
+## 2026-12-28 – Cohort rates: installments not yet due left out
+
+- **Changed** `credit_schedule[is_within_plan]`, which every retention, attrition and reactivation measure filters on, to leave out installments due after the snapshot date. The month-end copy stores them as 0 days late, so they counted as retained or reactivated: December 2026 (snapshot 30 November) showed 7,319 reactivations, against 296–506 in the six months before.
+- **Result**: the current month no longer shows on the cohort pages; earlier months are unchanged. With no filters, retention (< 30 days) goes from 73.7% to 67.2% and reactivation from 1.8% to 1.5%. Same rule as Credit History - Ug.
+
+## 2026-12-28 – Whole numbers on Wallet Installment Payments
+
+- **Changed** the paid amounts (`installment_payments[amtPaid]`) to whole numbers with thousands separators, in all three tables and the Total rows. They had no number format, so decimals could show.
