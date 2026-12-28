@@ -16,10 +16,27 @@ updates:
           - "patch"
   - package-ecosystem: "pip"
     directories:
-      - "/"
       - "/data_engineering/total-fuelcard-etl"
+      - "/grants/clasp_gender/ocr"
+      - "/grants/clasp_gender/ocr/rejected_sales"
       - "/salesforce-scripts/leads-reshuffling"
       - "/salesforce-scripts/leads-upload"
+      - "/scripts/insurance"
+      - "/scripts/manual_data_dump"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Africa/Nairobi"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "minor"
+          - "patch"
+  - package-ecosystem: "uv"
+    directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
@@ -33,6 +50,20 @@ updates:
           - "minor"
           - "patch"
   - package-ecosystem: "docker"
+    directory: "/data_engineering/total-fuelcard-etl"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Africa/Nairobi"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "minor"
+          - "patch"
+  - package-ecosystem: "docker-compose"
     directory: "/data_engineering/total-fuelcard-etl"
     schedule:
       interval: "weekly"
