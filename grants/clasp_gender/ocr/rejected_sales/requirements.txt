@@ -3,6 +3,6 @@ openpyxl
 requests
 rapidfuzz
 easyocr
-opencv-python>=4.8
+opencv-python>=5.1.0.95
 pillow
 anthropic
