@@ -36,3 +36,16 @@
 - **Changed** `calendar3[MonthYear]` to sort by `calendar3[EndofMonth]` (it sorted alphabetically).
 - **Changed** table names to match their dataflow tables: `schedule` → `credit_schedule`, `CH` → `installment_payments`, `calendar3` → `Date`, `Last Refresh1` → `Last Refresh` (`_scripts/rename_tables.ps1`: 320 DAX references, 372 Q&A bindings, 562 report references and `layout.json` repointed; lineage tags unchanged). The Power Query column renames (`amtPaid` → `amtPaid Ledger`, `account_lifecycle_status` → `status_change`, `expected_amount` → `expected_amount_ovw`) stay.
 - **Changed** the sidebar button text from 10 to 8 pt (`nav.json` `font_size`) so the page names fit; Collection Officer Performance shows as "Officer Performance" in the sidebar (page name unchanged).
+
+## 2026-12-27 – Same design as Ke
+
+- **Changed** table text from 8 to 6 pt on every page (`layout.json` `table_font_size`), including the totals on Outstanding Receivables, which had their own 9 pt setting.
+- **Changed** the filters: the 32 that moved to the filter pane on 2026-12-17 are back on their pages, in one or two rows, except "Snapshot date" (the Snapshot slicer replaces it) and `fpd_total_paid_cum` on FPD Analysis (hidden). Filters with a saved condition stay in the pane.
+- **Added** "Table 2: Wallet installment payments by region" on Wallet Installment Payments: wallet allocation date, then region (`accounts_mv[Region]`), newest date first, largest region first. The by-account table is now Table 3. The page is taller (1280 × 1001) and scrolls.
+- **Added** a Total row that stays visible under Tables 2 and 3, and light backgrounds on all three tables: Advance green, Arrears amber, Current grey.
+- **Added** a COHORT ANALYSIS sidebar section: Retention Rates, Attrition Rates and Reactivation Rates, with "< 30 / < 60 / < 90 Days" buttons on the first two (7 pages, 4 of them hidden and opened by the buttons).
+- **Added** 15 measures in `_Measures` (display folder Transitions), with the Ke definitions for Uganda, and the columns `credit_schedule[months_from_installment_to_current]` and `credit_schedule[is_within_plan]`.
+- **Added** one condition the Ke measures do not have: installments due after the snapshot date are left out. The month-end copy stores them as 0 days late, so December 2026 (snapshot 30 November) would have shown 263 reactivations, against 1–21 in other months.
+- **Fixed** the Region slicer on 7 pages (2 hidden): it listed only a blank, because `credit_schedule[region]` is empty on every Uganda row. It now uses `accounts_mv[Region]` (Central, Eastern, Northern, Western).
+- **Changed** chart titles to numbered ones ("Chart 1: …").
+- **Fixed** the column header "Month paid (insatllaments)" → "Month paid (installments)".

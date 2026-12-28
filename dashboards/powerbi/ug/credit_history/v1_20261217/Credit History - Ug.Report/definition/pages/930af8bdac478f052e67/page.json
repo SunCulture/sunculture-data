@@ -58,38 +58,6 @@
         "ordinal": 0
       },
       {
-        "name": "b5cae192c4634f64a852",
-        "ordinal": 1,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "credit_schedule"
-              }
-            },
-            "Property": "account_ref"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
-        "name": "cd2cf674fdf047f0a8f9",
-        "ordinal": 2,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "credit_schedule"
-              }
-            },
-            "Property": "status_change"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
         "name": "ed300869b6454cfea7e8",
         "field": {
           "Column": {
@@ -103,7 +71,7 @@
         },
         "type": "Categorical",
         "howCreated": "User",
-        "ordinal": 3
+        "ordinal": 1
       }
     ]
   }

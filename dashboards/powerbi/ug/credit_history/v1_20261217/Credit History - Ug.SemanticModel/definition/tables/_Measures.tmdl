@@ -595,6 +595,96 @@ table _Measures
 		displayFolder: Report Info
 		lineageTag: 6b8380dc-d557-4778-ac2a-43aad2f38084
 
+	/// Account-months in the snapshot copy for Uganda, from the first to the last installment month of the plan. Denominator of every transition rate (as COUNT(Schedules[accountId]) in PAYG Overview).
+	measure transition_base_rows = CALCULATE(COUNTROWS(credit_schedule), KEEPFILTERS(credit_schedule[source] = "snapshot"), KEEPFILTERS(credit_schedule[company_region] = "uganda"), KEEPFILTERS(credit_schedule[period] >= 0), KEEPFILTERS(credit_schedule[period] < 100000), KEEPFILTERS(credit_schedule[is_within_plan] = TRUE()))
+		formatString: #,0
+		displayFolder: Transitions
+		lineageTag: e2781b19-ec47-4b87-9ee9-6387bf1e3247
+
+	/// Account-months at most 30 days late at both the start and the end of the month.
+	measure retention(<30) = CALCULATE(COUNTROWS(credit_schedule), KEEPFILTERS(credit_schedule[source] = "snapshot"), KEEPFILTERS(credit_schedule[company_region] = "uganda"), KEEPFILTERS(credit_schedule[period] >= 0), KEEPFILTERS(credit_schedule[period] < 100000), KEEPFILTERS(credit_schedule[is_within_plan] = TRUE()), KEEPFILTERS(credit_schedule[days_late_previous_month] <= 30), KEEPFILTERS(credit_schedule[days_late] <= 30))
+		formatString: #,0
+		displayFolder: Transitions
+		lineageTag: ec8d2c11-6502-43c7-902a-f46f8c134d9c
+
+	/// Account-months at most 60 days late at the end of the month. As in PAYG Overview, the start of the month is not checked (start lateness was only split into <=30 and >30).
+	measure retention(<60) = CALCULATE(COUNTROWS(credit_schedule), KEEPFILTERS(credit_schedule[source] = "snapshot"), KEEPFILTERS(credit_schedule[company_region] = "uganda"), KEEPFILTERS(credit_schedule[period] >= 0), KEEPFILTERS(credit_schedule[period] < 100000), KEEPFILTERS(credit_schedule[is_within_plan] = TRUE()), KEEPFILTERS(credit_schedule[days_late] <= 60))
+		formatString: #,0
+		displayFolder: Transitions
+		lineageTag: 2c1ae4fc-7816-45b7-96a9-a53d3b569fa1
+
+	/// Account-months at most 90 days late at the end of the month. As in PAYG Overview, the start of the month is not checked.
+	measure retention(<90) = CALCULATE(COUNTROWS(credit_schedule), KEEPFILTERS(credit_schedule[source] = "snapshot"), KEEPFILTERS(credit_schedule[company_region] = "uganda"), KEEPFILTERS(credit_schedule[period] >= 0), KEEPFILTERS(credit_schedule[period] < 100000), KEEPFILTERS(credit_schedule[is_within_plan] = TRUE()), KEEPFILTERS(credit_schedule[days_late] <= 90))
+		formatString: #,0
+		displayFolder: Transitions
+		lineageTag: 78ca783c-e699-4621-bd24-6c56d59b6651
+
+	/// Account-months at most 30 days late at the start and 31-60 days late at the end, from the second installment month.
+	measure attrition(<30) = CALCULATE(COUNTROWS(credit_schedule), KEEPFILTERS(credit_schedule[source] = "snapshot"), KEEPFILTERS(credit_schedule[company_region] = "uganda"), KEEPFILTERS(credit_schedule[period] >= 0), KEEPFILTERS(credit_schedule[period] < 100000), KEEPFILTERS(credit_schedule[is_within_plan] = TRUE()), KEEPFILTERS(credit_schedule[days_late_previous_month] <= 30), KEEPFILTERS(credit_schedule[days_late] > 30), KEEPFILTERS(credit_schedule[days_late] <= 60), KEEPFILTERS(credit_schedule[period] >= 1))
+		formatString: #,0
+		displayFolder: Transitions
+		lineageTag: fa274c0f-94fe-402b-b407-f2238470b72c
+
+	/// Account-months 61-90 days late at the end of the month. As in PAYG Overview, the start of the month is not checked.
+	measure attrition(<60) = CALCULATE(COUNTROWS(credit_schedule), KEEPFILTERS(credit_schedule[source] = "snapshot"), KEEPFILTERS(credit_schedule[company_region] = "uganda"), KEEPFILTERS(credit_schedule[period] >= 0), KEEPFILTERS(credit_schedule[period] < 100000), KEEPFILTERS(credit_schedule[is_within_plan] = TRUE()), KEEPFILTERS(credit_schedule[days_late] > 60), KEEPFILTERS(credit_schedule[days_late] <= 90))
+		formatString: #,0
+		displayFolder: Transitions
+		lineageTag: e3eb95b7-36a7-4f46-bd9c-f580d53a9592
+
+	/// Account-months 91-120 days late at the end of the month. As in PAYG Overview, the start of the month is not checked.
+	measure attrition(<90) = CALCULATE(COUNTROWS(credit_schedule), KEEPFILTERS(credit_schedule[source] = "snapshot"), KEEPFILTERS(credit_schedule[company_region] = "uganda"), KEEPFILTERS(credit_schedule[period] >= 0), KEEPFILTERS(credit_schedule[period] < 100000), KEEPFILTERS(credit_schedule[is_within_plan] = TRUE()), KEEPFILTERS(credit_schedule[days_late] > 90), KEEPFILTERS(credit_schedule[days_late] <= 120))
+		formatString: #,0
+		displayFolder: Transitions
+		lineageTag: c6268d08-2ea5-48b0-88eb-6dc0b7ffb59e
+
+	/// Account-months more than 30 days late at the start and at most 30 days late at the end, from the third installment month.
+	measure reactivation(<30) = CALCULATE(COUNTROWS(credit_schedule), KEEPFILTERS(credit_schedule[source] = "snapshot"), KEEPFILTERS(credit_schedule[company_region] = "uganda"), KEEPFILTERS(credit_schedule[period] >= 0), KEEPFILTERS(credit_schedule[period] < 100000), KEEPFILTERS(credit_schedule[is_within_plan] = TRUE()), KEEPFILTERS(credit_schedule[days_late_previous_month] > 30), KEEPFILTERS(credit_schedule[days_late] <= 30), KEEPFILTERS(credit_schedule[period] >= 2))
+		formatString: #,0
+		displayFolder: Transitions
+		lineageTag: 222c1916-f1b1-4068-8c35-f60c86930bf3
+
+	/// [retention(<30)] / [transition_base_rows]. Migrated from PAYG Overview with the original definition.
+	measure %retention_rate(<30) = DIVIDE([retention(<30)], [transition_base_rows], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Transitions
+		lineageTag: 746f06de-106b-42d5-ac2c-0bf3223b5ed2
+
+	/// [retention(<60)] / [transition_base_rows]. Migrated from PAYG Overview with the original definition.
+	measure %retention_rate(<60) = DIVIDE([retention(<60)], [transition_base_rows], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Transitions
+		lineageTag: 1ef93f14-4df9-44fa-9e33-ed867f4370d2
+
+	/// [retention(<90)] / [transition_base_rows]. Migrated from PAYG Overview with the original definition.
+	measure %retention_rate(<90) = DIVIDE([retention(<90)], [transition_base_rows], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Transitions
+		lineageTag: da73d054-11d9-4ec2-8f93-3ae6f98ae70a
+
+	/// [attrition(<30)] / [transition_base_rows]. Migrated from PAYG Overview with the original definition.
+	measure %attrition_rate(<30) = DIVIDE([attrition(<30)], [transition_base_rows], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Transitions
+		lineageTag: 340019ca-b7e7-456a-924c-feddc7438bc4
+
+	/// [attrition(<60)] / [transition_base_rows]. Migrated from PAYG Overview with the original definition.
+	measure %attrition_rate(<60) = DIVIDE([attrition(<60)], [transition_base_rows], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Transitions
+		lineageTag: 1713e2c2-1f38-4d86-be62-c9a3acafe5f8
+
+	/// [attrition(<90)] / [transition_base_rows]. Migrated from PAYG Overview with the original definition.
+	measure %attrition_rate(<90) = DIVIDE([attrition(<90)], [transition_base_rows], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Transitions
+		lineageTag: 1f8287f9-eece-4ab6-856d-98b6855f5340
+
+	/// [reactivation(<30)] / [transition_base_rows]. Migrated from PAYG Overview with the original definition.
+	measure %reactivation_rate(<30) = DIVIDE([reactivation(<30)], [transition_base_rows], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Transitions
+		lineageTag: ba3b9145-00fe-4d07-a9b4-3e8e3f1a0979
+
 	partition _Measures = m
 		mode: import
 		source =

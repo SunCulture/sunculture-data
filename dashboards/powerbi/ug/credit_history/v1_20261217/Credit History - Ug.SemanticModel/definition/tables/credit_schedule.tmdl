@@ -1065,6 +1065,22 @@ table credit_schedule
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Months between this row's installment month and today. Column axis of the retention, attrition and reactivation pages.
+	column months_from_installment_to_current =
+			VAR d = credit_schedule[monthly_installment_date]
+			RETURN IF(ISBLANK(d) || d > TODAY(), BLANK(), DATEDIFF(d, TODAY(), MONTH))
+		lineageTag: 2ec9ff20-2ce5-4d7e-a735-ffb528ee2f89
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// TRUE for months up to the plan's last installment (end_date) and already due when the copy was taken (as_of). The month-end copy also holds later months, stored as 0 days late, which would count as retained or reactivated.
+	column is_within_plan = NOT ISBLANK(credit_schedule[end_date]) && credit_schedule[monthly_installment_date] <= credit_schedule[end_date] && credit_schedule[monthly_installment_date] <= credit_schedule[as_of]
+		lineageTag: 3d1b6668-dd93-4ef1-9c52-9ee721dcf1c0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
 	partition credit_schedule = m
 		mode: import
 		source =

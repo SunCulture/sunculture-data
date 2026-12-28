@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "credit_schedule"
+                      "Entity": "accounts_mv"
                     }
                   },
-                  "Property": "region"
+                  "Property": "Region"
                 }
               },
-              "queryRef": "credit_schedule.region",
+              "queryRef": "accounts_mv.Region",
               "nativeQueryRef": "Region",
               "active": true,
               "displayName": "Region"

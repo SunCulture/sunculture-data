@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "c8e6aaf4583d7ee8f7f3",
   "position": {
-    "x": 571.2,
+    "x": 397.6,
     "y": 86,
     "z": 7000,
-    "width": 164,
     "height": 60,
-    "tabOrder": 1571
+    "width": 164,
+    "tabOrder": 1398
   },
   "visual": {
     "visualType": "slicer",
@@ -35,7 +35,21 @@
         }
       },
       "sortDefinition": {
-        "isDefaultSort": true
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "credit_schedule"
+                  }
+                },
+                "Property": "month_started"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {

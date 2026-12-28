@@ -3,9 +3,9 @@
   "name": "bbbd36dac88b9281a93a",
   "position": {
     "x": 224,
-    "y": 158,
+    "y": 226,
     "z": 1000,
-    "height": 550,
+    "height": 482,
     "width": 1032,
     "tabOrder": 2000
   },
@@ -838,12 +838,28 @@
     "objects": {
       "values": [
         {
-          "properties": {}
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
         }
       ],
       "columnHeaders": [
         {
-          "properties": {}
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
         }
       ],
       "total": [
@@ -964,13 +980,28 @@
                   "Value": "true"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
             }
           }
         }
       ],
       "rowHeaders": [
         {
-          "properties": {}
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
         }
       ],
       "columnTotal": [

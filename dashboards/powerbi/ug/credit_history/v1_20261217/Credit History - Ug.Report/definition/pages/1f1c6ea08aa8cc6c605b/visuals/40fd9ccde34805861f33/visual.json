@@ -132,7 +132,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PAR 30 by month'"
+                  "Value": "'Chart 1: PAR 30 by month'"
                 }
               }
             }

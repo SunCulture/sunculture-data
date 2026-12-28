@@ -14,7 +14,7 @@
 
 ## Overview
 
-Monthly credit performance of the Uganda PAYG book: credit history, collection officer performance, receivables aging, amortisation, wallet installment payments, outstanding receivables, unit economics and MFR.
+Monthly credit performance of the Uganda PAYG book: credit history, collection officer performance, receivables aging, amortisation, wallet installment payments (by month, region and account), outstanding receivables, unit economics, MFR, and retention, attrition and reactivation by cohort.
 
 | | |
 |---|---|
@@ -146,7 +146,7 @@ Against [`_templates/STANDARDS.md`](../../../_templates/STANDARDS.md). v1 = the 
 
 ### Model
 
-State after this review's cleanup: 8 tables, 56 measures (all in `_Measures`), 29 calculated columns, 4 relationships, Import mode, auto date/time off.
+State after this review's cleanup: 8 tables, 71 measures (all in `_Measures`), 31 calculated columns, 4 relationships, Import mode, auto date/time off.
 
 Tables renamed 2026-12-21 to match their dataflow tables (Findings above use the old names): `schedule` → `credit_schedule`, `CH` → `installment_payments`, `calendar3` → `Date`, `Last Refresh1` → `Last Refresh`.
 
@@ -159,19 +159,20 @@ Tables renamed 2026-12-21 to match their dataflow tables (Findings above use the
 | 5 | `Date` | One row per day | Calculated; joined on `EndofMonth` → `credit_schedule[end_month]`; `MonthYear` sorts by `EndofMonth`. |
 | 6 | `analysis_type` | Lookup | Calculated (`DATATABLE`). |
 | 7 | `Last Refresh` | One row | Refresh time in EAT. |
-| 8 | `_Measures` | — | All measures, in display folders: Accounts, Collections, Portfolio at Risk, Aging, Receivables & Growth, Unit Economics, FPD, Report Info. |
+| 8 | `_Measures` | — | All measures, in display folders: Accounts, Collections, Portfolio at Risk, Aging, Receivables & Growth, Unit Economics, FPD, Transitions, Report Info. |
 
 ### Open Questions
 
-1. **Hidden pages**: keep, show or delete Cohort Status, Aging Monthly, FPD Analysis and PAR 30 Over Time? (Glossary deleted 2026-12-17.)2. **`installment_schedules`**: can the dataflow provide `expectedDate` and `paymentSequence` with the payments (or a Uganda-only view), so the 146.6 MB all-country table can go?
+1. **Hidden pages**: keep, show or delete Cohort Status, Aging Monthly, FPD Analysis and PAR 30 Over Time? (Glossary deleted 2026-12-17.)
+2. **`installment_schedules`**: can the dataflow provide `expectedDate` and `paymentSequence` with the payments (or a Uganda-only view), so the 146.6 MB all-country table can go?
 3. **Personal data in `accounts_mv`**: is any of it needed? If not, drop it in Power Query.
 4. **Owner, refresh schedule and workspace** for the Overview table.
-5. **Filter rows**: are the slicers kept on each page the right ones? The rest (32) are in the filter pane. To change them, edit [`layout.json`](layout.json) and rerun `_scripts/layout.py`.
-6. **Customer names**: keep the Customer name slicer (Wallet Installment Payments) and Table 2 by customer (Collection Officer Performance), or show account references only?
-7. **Refresh time upstream**: the dataflows are shared with Credit History - Ke, so they cannot be filtered to one country. Which of these is possible?
+5. **Customer names**: keep the Customer name slicer (Wallet Installment Payments) and Table 2 by customer (Collection Officer Performance), or show account references only?
+6. **Refresh time upstream**: the dataflows are shared with Credit History - Ke, so they cannot be filtered to one country. Which of these is possible?
 	1. Turn on the enhanced compute engine for the dataflows (a workspace setting), so the Uganda filter and column list fold into the dataflow and only those rows and columns download.
 	2. Add Uganda-only tables next to the shared ones (in the same dataflow, or a small new one that reads from it); Ke keeps the shared tables unchanged.
 	3. Incremental refresh once published (helps the Service refresh, not Desktop).
+7. **Months across the top**: Receivables Aging Monthly, Credit & Unit Economics (Table 1) and MFR Analysis (Tables 2 and 3) show the oldest month first. The newest-first order is saved in the report, but Desktop does not apply it to matrix columns.
 
 ### To Do
 

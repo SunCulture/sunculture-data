@@ -14,6 +14,11 @@
     ]},
     {"label": "ACCOUNTS", "pages": [
       {"page": "Amortization Schedule", "icon": "file-text"}
+    ]},
+    {"label": "COHORT ANALYSIS", "pages": [
+      {"page": "Retention Rates", "also": ["Retention < 60 Days", "Retention < 90 Days"], "icon": "shield-check"},
+      {"page": "Attrition Rates", "also": ["Attrition < 60 Days", "Attrition < 90 Days"], "icon": "alert-triangle"},
+      {"page": "Reactivation Rates", "icon": "undo"}
     ]}
   ]
 }

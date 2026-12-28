@@ -169,6 +169,9 @@ def size_table_text(v):
             base = {"properties": {}}
             entries.insert(0, base)
         base.setdefault("properties", {})["fontSize"] = lit(f"{size}D")
+        for e in entries:   # sizes set for one column or total only
+            if "fontSize" in e.get("properties", {}):
+                e["properties"]["fontSize"] = lit(f"{size}D")
 
 
 def ref_of(f):

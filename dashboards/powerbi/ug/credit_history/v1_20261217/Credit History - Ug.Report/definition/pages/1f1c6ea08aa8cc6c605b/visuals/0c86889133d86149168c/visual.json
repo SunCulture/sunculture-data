@@ -129,7 +129,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PAR 30 vs collection rate by month'"
+                  "Value": "'Chart 2: PAR 30 vs collection rate by month'"
                 }
               }
             }

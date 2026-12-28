@@ -58,54 +58,6 @@
         "ordinal": 0
       },
       {
-        "name": "c714281a31eb47f5aaa1",
-        "ordinal": 1,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "credit_schedule"
-              }
-            },
-            "Property": "tranche"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
-        "name": "ce565c1fedfc461da4df",
-        "ordinal": 2,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "credit_schedule"
-              }
-            },
-            "Property": "account_ref"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
-        "name": "08ffc5ce988641a1aa7c",
-        "ordinal": 3,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "credit_schedule"
-              }
-            },
-            "Property": "status_change"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
         "name": "5c1dba81c9df49d79da7",
         "field": {
           "Column": {
@@ -119,7 +71,7 @@
         },
         "type": "Categorical",
         "howCreated": "User",
-        "ordinal": 4
+        "ordinal": 1
       }
     ]
   },

@@ -3,9 +3,9 @@
   "name": "69ef0e80c02d0e519602",
   "position": {
     "x": 224,
-    "y": 439,
+    "y": 473,
     "z": 1000,
-    "height": 269,
+    "height": 235,
     "width": 1032,
     "tabOrder": 1000
   },
@@ -741,7 +741,7 @@
               },
               "queryRef": "Sum(credit_schedule.month_payment)",
               "nativeQueryRef": "Month paid (insatllaments)",
-              "displayName": "Month paid (insatllaments)"
+              "displayName": "Month paid (installments)"
             },
             {
               "field": {
@@ -974,7 +974,15 @@
     "objects": {
       "values": [
         {
-          "properties": {}
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
         },
         {
           "properties": {
@@ -1554,6 +1562,13 @@
                   "Value": "'Left'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
             }
           }
         }
@@ -1839,13 +1854,28 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
             }
           }
         }
       ],
       "rowHeaders": [
         {
-          "properties": {}
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
         }
       ],
       "grid": [

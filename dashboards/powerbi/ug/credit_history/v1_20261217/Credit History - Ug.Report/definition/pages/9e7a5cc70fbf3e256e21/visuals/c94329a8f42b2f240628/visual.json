@@ -156,7 +156,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PAR 30, 60, 90 and 120 by month'"
+                  "Value": "'Chart 1: PAR 30, 60, 90 and 120 by month'"
                 }
               }
             }
